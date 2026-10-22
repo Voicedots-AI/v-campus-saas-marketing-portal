@@ -109,3 +109,6 @@ Navbar chevron refinement: replaced baseline-dependent text glyphs with centered
 ### Homepage bento — 23 October 2026
 
 All eight module links remain mapped to their existing module routes. Three custom AI-generated photos are optimized as WebP (194,048 bytes combined), loaded lazily with intrinsic dimensions. Desktop 1440px review confirmed loaded images and eight cards; 768px uses two columns; 320px uses one column with no document or card overflow. Product visuals are decorative and sample profiles are labeled. Reduced-motion CSS disables hover translations and zoom. Vite production build passed (539 modules). Captures: [desktop](../qa/module-bento-desktop.png), [mobile](../qa/module-bento-mobile.png).
+
+
+Bento artwork refinement: replaced the three human photographs with custom AI-generated abstract glass document, interview waveform and placement-network illustrations. Optimized WebP assets loaded successfully on desktop; 1440px and 390px reviews found no horizontal overflow. Existing module copy, links and animations retained. Production build passed. Capture: [AI artwork](../qa/module-bento-ai-art.png).

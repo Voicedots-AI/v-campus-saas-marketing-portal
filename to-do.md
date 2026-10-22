@@ -121,3 +121,5 @@ Historical phase-boundary approvals and superseded banner/animation experiments 
 - [x] Keep navbar dropdown chevrons beside labels and rotate in place; check all four desktop menus and mobile navigation.
 
 - [x] Replace the homepage generic module cards with a responsive bento grid, custom AI-generated photography and module-specific product illustrations. Verify all eight routes and desktop/tablet/mobile layouts.
+
+- [x] Replace human photography in the homepage bento cards with abstract AI artwork using glass, data signals and connected platforms in the brand palette.

@@ -6,7 +6,7 @@ import pages from '../data/pages.json';
 import './module-bento.css';
 
 const labels=['PREPARE WITH PURPOSE','UNDERSTAND YOUR STRENGTHS','BUILD CONFIDENCE','SEE THE WHOLE PICTURE','YOUR NEXT BEST STEP','EVIDENCE, CONNECTED','READINESS INTO ACTION','MAKE INFORMED DECISIONS'];
-const photos={0:'resume-preparation',2:'interview-practice',6:'placement-team'};
+const photos={0:'ai-resume-sculpture',2:'ai-interview-signals',6:'ai-placement-network'};
 function ProductVisual({index}){
  if(index===1)return <div className="bento-assessment"><div className="bento-mini-heading">Your assessment journey <span>Sample</span></div>{['Aptitude & reasoning','Coding & SQL','Domain knowledge'].map((t,i)=><div className="bento-progress" key={t}><span>{t}</span><i><b style={{width:[78,62,86][i]+'%'}}/></i></div>)}<div className="bento-tags"><span>Think</span><span>Solve</span><span>Demonstrate</span></div></div>;
  if(index===3)return <div className="bento-competency"><svg viewBox="0 0 200 160" aria-hidden="true">{[1,.7,.4].map(n=><polygon key={n} points="100,12 165,48 165,115 100,150 35,115 35,48" transform={`translate(${100*(1-n)} ${80*(1-n)}) scale(${n})`} fill="none" stroke="#07325f22"/>)}<path d="M100 12V150M35 48l130 67M165 48 35 115" stroke="#07325f16"/><polygon points="100,25 150,57 135,106 100,131 49,106 61,62" fill="#086ffa25" stroke="#086ffa" strokeWidth="2"/></svg><div><strong>12 dimensions.</strong><span>A fuller picture of capability.</span><small>Illustrative profile</small></div></div>;
