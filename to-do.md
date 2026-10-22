@@ -101,7 +101,8 @@ These are intentionally unticked; they cannot be supplied or approved on the use
 - [ ] Complete final user design/content review, including each product page and the experimental journey's scale/pacing.
 - [ ] Supply and approve final Privacy Notice, Terms of Use, Cookie Notice and verified business contact details.
 - [ ] Confirm real module availability, supported languages, integration scope and other operational claims before publication.
-- [ ] Choose domain/hosting and authorize publication; configure and verify that host's SPA fallback. Current delivery remains local and unpublished.
+- [x] Deploy to Vercel with user authorization, connect GitHub and verify SPA deep links and static video delivery. Production: https://v-campus-saas-marketing-portal.vercel.app.
+- [ ] Configure a custom domain if requested.
 
 Live form delivery, calendar booking, new article content and analytics are outside the agreed local UI-only scope. If requested, plan and integrate them separately rather than treating the preview as a live enquiry service.
 

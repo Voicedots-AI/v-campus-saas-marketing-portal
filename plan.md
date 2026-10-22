@@ -6,7 +6,7 @@ Updated: 23 October 2026
 
 Build a B2B SaaS marketing website that connects student career preparation, institutional placement intelligence and employer evaluation. Institutional leaders and placement teams are the primary demonstration audience, with dedicated journeys for students and employers.
 
-The current delivery is a local website preview with 19 content routes and a 404 view. Forms are UI-only. Hosting, live enquiry delivery and publication require a separate launch decision. Feature specifications belong here; completion and outstanding work belong in [to-do.md](to-do.md). Verification evidence is in [docs/verification.md](docs/verification.md).
+The website is deployed on Vercel with 19 content routes and a 404 view. Forms remain UI-only; live enquiry delivery is a separate integration. Feature specifications belong here; completion and outstanding work belong in [to-do.md](to-do.md). Verification evidence is in [docs/verification.md](docs/verification.md).
 
 Use `C:/Users/yashm/Downloads/vcampus_Corporate_Website_Content.docx` as the content authority. Preserve qualifications about configuration, integrations, language availability, readiness indicators and human oversight. Do not invent customers, testimonials, business contact information or placement outcomes.
 
@@ -122,6 +122,6 @@ Reduced-motion guards exist in CSS and Framer Motion. A real OS/browser preferen
 
 For local layout-shift observation, append `?qa=1` to a localhost URL and inspect `data-qa-cls` on the document element. This diagnostic records no user data, sends no telemetry and is inactive on non-local hosts.
 
-Before publication, obtain approved legal notices, verified contact details, operational confirmation of capabilities/languages/integrations, final design acceptance and a domain/hosting choice. Live enquiry delivery is a separate integration. Current work remains local and unpublished.
+Before publication, obtain approved legal notices, verified contact details, operational confirmation of capabilities/languages/integrations, final design acceptance and a domain/hosting choice. Live enquiry delivery is a separate integration. The user authorized Vercel deployment on 23 October 2026. Production: https://v-campus-saas-marketing-portal.vercel.app. Final legal/content acceptance and any custom domain remain outstanding.
 
 Earlier iterative plans and checklists are preserved in [docs/history](docs/history/). This file supersedes conflicting historical banner, navigation and animation experiments.
