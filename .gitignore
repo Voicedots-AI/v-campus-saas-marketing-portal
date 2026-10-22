@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .vite/
+.vercel/
 *.local
 
 # Local configuration and credentials
@@ -17,3 +18,5 @@ dist/
 *.log
 __pycache__/
 *.py[cod]
+
+.vercel
