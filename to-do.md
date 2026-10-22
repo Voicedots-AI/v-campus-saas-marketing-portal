@@ -117,3 +117,5 @@ Live form delivery, calendar booking, new article content and analytics are outs
 Historical phase-boundary approvals and superseded banner/animation experiments remain in the archive. They are not duplicated as active work here.
 
 - [x] Use the supplied v campus multicolor brand mark for the browser favicon and Apple touch icon on the website and video preview.
+
+- [x] Keep navbar dropdown chevrons beside labels and rotate in place; check all four desktop menus and mobile navigation.

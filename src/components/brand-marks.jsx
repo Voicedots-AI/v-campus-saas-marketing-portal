@@ -12,4 +12,6 @@ const paths = {
 const mark=name=>function BrandMark({size=32}){return <svg width={size} height={size} viewBox="0 0 44 44" aria-hidden="true" className="brand-mark">{paths[name]}</svg>};
 export const FileText=mark('FileText'), Brain=mark('Brain'), Mic=mark('Mic'), Compass=mark('Compass'), Sparkles=mark('Sparkles'), UserRound=mark('UserRound'), LayoutDashboard=mark('LayoutDashboard'), Briefcase=mark('Briefcase');
 const glyph=(text,kind)=>function Glyph(){return <span aria-hidden="true" className={`glyph ${kind||''}`}>{text}</span>};
-export const ArrowRight=glyph('↗','arrow'),X=glyph('×'),Menu=glyph('☰'),Check=glyph('✓'),ChevronDown=glyph('⌄');
+export const ArrowRight=glyph('↗','arrow'),X=glyph('×'),Menu=glyph('☰'),Check=glyph('✓');
+
+export function ChevronDown(){return <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>}

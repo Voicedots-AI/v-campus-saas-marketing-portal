@@ -101,3 +101,6 @@ Screenshots: `qa/journey-comparison-desktop.png` and `qa/journey-comparison-mobi
 ### Footer wave refinement — 23 October 2026
 
 Replaced the distortion effect with cursor-origin circular light waves clipped to the wordmark. Broad feathered masks create subtle blue highlights without any outlined circles or background rings. Desktop DOM inspection confirmed no pseudo-element outline, no text filter and no horizontal overflow. The 320px mobile layout keeps the complete name visible without document overflow. Touch and reduced-motion guards remain in place. Production build passed. Desktop capture: [soft circular waves](../qa/footer-soft-circular-waves.png).
+
+
+Navbar chevron refinement: replaced baseline-dependent text glyphs with centered SVG chevrons in fixed 14px boxes. At 920px, the Platform chevron retained the exact same x/y and dimensions before and after a 180-degree rotation. All four menus opened correctly; 390px mobile review confirmed chevrons stay beside their labels. Production build passed. Capture: [navbar alignment](../qa/navbar-chevron-alignment.png).
