@@ -125,3 +125,8 @@ For local layout-shift observation, append `?qa=1` to a localhost URL and inspec
 Before publication, obtain approved legal notices, verified contact details, operational confirmation of capabilities/languages/integrations, final design acceptance and a domain/hosting choice. Live enquiry delivery is a separate integration. The user authorized Vercel deployment on 23 October 2026. Production: https://v-campus-saas-marketing-portal.vercel.app. Final legal/content acceptance and any custom domain remain outstanding.
 
 Earlier iterative plans and checklists are preserved in [docs/history](docs/history/). This file supersedes conflicting historical banner, navigation and animation experiments.
+
+
+## Homepage module bento
+
+Present the eight platform modules in a varied six-column bento grid: larger resume, scorecard and placement cards, balanced interview/competency cards, and compact assessment, coaching and recruitment cards. Use custom AI-generated editorial imagery for resume preparation, interview practice and placement collaboration, paired with real HTML/SVG product illustrations for the other modules. Keep module descriptions and links accessible, mark sample data, use navy/blue with restrained green, amber and warm accents, and retain the shared shadcn-style Card primitive. Optimized WebP photos load lazily with reserved image dimensions. Collapse to two columns on tablet and one on phones; disable hover motion for reduced motion preferences.

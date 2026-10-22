@@ -104,3 +104,8 @@ Replaced the distortion effect with cursor-origin circular light waves clipped t
 
 
 Navbar chevron refinement: replaced baseline-dependent text glyphs with centered SVG chevrons in fixed 14px boxes. At 920px, the Platform chevron retained the exact same x/y and dimensions before and after a 180-degree rotation. All four menus opened correctly; 390px mobile review confirmed chevrons stay beside their labels. Production build passed. Capture: [navbar alignment](../qa/navbar-chevron-alignment.png).
+
+
+### Homepage bento — 23 October 2026
+
+All eight module links remain mapped to their existing module routes. Three custom AI-generated photos are optimized as WebP (194,048 bytes combined), loaded lazily with intrinsic dimensions. Desktop 1440px review confirmed loaded images and eight cards; 768px uses two columns; 320px uses one column with no document or card overflow. Product visuals are decorative and sample profiles are labeled. Reduced-motion CSS disables hover translations and zoom. Vite production build passed (539 modules). Captures: [desktop](../qa/module-bento-desktop.png), [mobile](../qa/module-bento-mobile.png).

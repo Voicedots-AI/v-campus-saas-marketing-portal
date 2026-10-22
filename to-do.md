@@ -119,3 +119,5 @@ Historical phase-boundary approvals and superseded banner/animation experiments 
 - [x] Use the supplied v campus multicolor brand mark for the browser favicon and Apple touch icon on the website and video preview.
 
 - [x] Keep navbar dropdown chevrons beside labels and rotate in place; check all four desktop menus and mobile navigation.
+
+- [x] Replace the homepage generic module cards with a responsive bento grid, custom AI-generated photography and module-specific product illustrations. Verify all eight routes and desktop/tablet/mobile layouts.
