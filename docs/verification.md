@@ -96,3 +96,8 @@ The homepage now defaults to the 60-second film, with the original animation sel
 - The chaptered player and transcript links remain available. Reduced-motion visitors still receive the original static/stacked animation fallback, and the film always requires an explicit play action. Actual OS preference testing remains in the existing manual acceptance list.
 
 Screenshots: `qa/journey-comparison-desktop.png` and `qa/journey-comparison-mobile.png`.
+
+
+### Footer wave refinement — 23 October 2026
+
+Replaced the distortion effect with cursor-origin circular light waves clipped to the wordmark. Broad feathered masks create subtle blue highlights without any outlined circles or background rings. Desktop DOM inspection confirmed no pseudo-element outline, no text filter and no horizontal overflow. The 320px mobile layout keeps the complete name visible without document overflow. Touch and reduced-motion guards remain in place. Production build passed. Desktop capture: [soft circular waves](../qa/footer-soft-circular-waves.png).

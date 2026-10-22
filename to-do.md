@@ -66,7 +66,7 @@ The local website implementation is complete. Verified local checks are recorded
 
 ## Phase 6 — Local quality and delivery
 
-- [x] Add outward circular ripples originating at the cursor over the footer wordmark, with steady lettering and passing blue highlights; stop emissions on leave, guard reduced motion/touch, and tighten the final CTA/footer spacing. Review desktop origins/cleanup and the 320px layout.
+- [x] Add outward circular ripples originating at the cursor over the footer wordmark, with steady lettering and soft, feathered blue highlights clipped to the glyphs, without ring borders; stop emissions on leave, guard reduced motion/touch, and tighten the final CTA/footer spacing. Review desktop origins/cleanup and the 320px layout.
 - [x] Build the production output successfully and split React, motion and UI chunks without bundle-size warnings.
 - [x] Review the router advisories and release requirements; update React Router to 7.18.4.
 - [x] Run the dependency audit after the update: zero reported vulnerabilities.

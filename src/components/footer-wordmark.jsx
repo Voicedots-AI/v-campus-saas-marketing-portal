@@ -1,33 +1,38 @@
-import { useId, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export function FooterWordmark() {
-  const filterId = `footer-water-${useId().replace(/:/g, '')}`;
-  const reducedMotion = useReducedMotion();
+  const reduced = useReducedMotion();
   const [hovered, setHovered] = useState(false);
-  const active = hovered && !reducedMotion;
-
-  return (
-    <div
-      className={`footer-wordmark${active ? ' footer-wordmark-rippling' : ''}`}
-      aria-hidden="true"
-      onPointerEnter={event => setHovered(event.pointerType === 'mouse')}
-      onPointerLeave={() => setHovered(false)}
-      onPointerCancel={() => setHovered(false)}
-    >
-      <svg className="footer-water-defs" width="0" height="0" focusable="false">
-        <defs>
-          <filter id={filterId} x="-10%" y="-20%" width="120%" height="140%" colorInterpolationFilters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency=".004 .012" numOctaves="1" seed="12" result="water">
-              {active && <animate attributeName="baseFrequency" values=".004 .012;.006 .018;.004 .012" dur="3.6s" repeatCount="indefinite" />}
-            </feTurbulence>
-            <feDisplacementMap in="SourceGraphic" in2="water" scale="0" xChannelSelector="R" yChannelSelector="G">
-              {active && <animate attributeName="scale" values="0;12;8;14;0" keyTimes="0;.2;.5;.8;1" dur="3.6s" repeatCount="indefinite" />}
-            </feDisplacementMap>
-          </filter>
-        </defs>
-      </svg>
-      <span className="footer-wordmark-ink" style={{ filter: active ? `url(#${filterId})` : undefined }}>v campus</span>
-    </div>
-  );
+  const [ripples, setRipples] = useState([]);
+  const pointer = useRef(null), lastEmission = useRef(0), sequence = useRef(0);
+  const emit = useCallback(() => {
+    if (!pointer.current) return;
+    lastEmission.current = performance.now();
+    const wave = { ...pointer.current, id: ++sequence.current };
+    setRipples(previous => [...previous.slice(-4), wave]);
+  }, []);
+  useEffect(() => {
+    if (!hovered || reduced) return;
+    const timer = window.setInterval(emit, 900);
+    return () => window.clearInterval(timer);
+  }, [hovered, reduced, emit]);
+  function track(event, entering = false) {
+    if (event.pointerType !== 'mouse' || reduced) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointer.current = { x: event.clientX - bounds.left, y: event.clientY - bounds.top, radius: Math.min(520, Math.hypot(bounds.width, bounds.height)) };
+    if (entering) setHovered(true);
+    if (entering || performance.now() - lastEmission.current > 300) emit();
+  }
+  function stop() { setHovered(false); pointer.current = null; }
+  return <div className="footer-wordmark" aria-hidden="true" onPointerEnter={event => track(event, true)} onPointerMove={track} onPointerLeave={stop} onPointerCancel={stop}>
+    <span className="footer-wordmark-ink">v campus</span>
+    {!reduced && ripples.map(wave => <motion.span key={wave.id} className="footer-water-ripple"
+      style={{ '--ripple-x': `${wave.x}px`, '--ripple-y': `${wave.y}px` }}
+      initial={{ '--ripple-radius': '0px', opacity: 0 }}
+      animate={{ '--ripple-radius': `${wave.radius}px`, opacity: [0, .34, .24, 0] }}
+      transition={{ duration: 3.2, ease: 'linear' }}
+      onAnimationComplete={() => setRipples(previous => previous.filter(item => item.id !== wave.id))}
+    ><span className="footer-water-highlight">v campus</span></motion.span>)}
+  </div>;
 }
