@@ -123,3 +123,5 @@ Historical phase-boundary approvals and superseded banner/animation experiments 
 - [x] Replace the homepage generic module cards with a responsive bento grid, custom AI-generated photography and module-specific product illustrations. Verify all eight routes and desktop/tablet/mobile layouts.
 
 - [x] Replace human photography in the homepage bento cards with abstract AI artwork using glass, data signals and connected platforms in the brand palette.
+
+- [x] Restore realistic human imagery for AI Interview Intelligence and Placement Command Center, retaining abstract Resume Intelligence artwork.
