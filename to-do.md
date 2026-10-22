@@ -115,3 +115,5 @@ Live form delivery, calendar booking, new article content and analytics are outs
 - [Earlier plan](docs/history/plan-before-final-review.md)
 
 Historical phase-boundary approvals and superseded banner/animation experiments remain in the archive. They are not duplicated as active work here.
+
+- [x] Use the supplied v campus multicolor brand mark for the browser favicon and Apple touch icon on the website and video preview.
