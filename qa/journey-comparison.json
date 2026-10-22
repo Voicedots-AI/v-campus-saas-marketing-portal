@@ -1,0 +1,42 @@
+[
+  {
+    "height": 740,
+    "overflow": false,
+    "railHeight": 91.5,
+    "tabsClipped": false,
+    "uniqueJourneyAnchor": true,
+    "videoFrameWidth": 274.32501220703125,
+    "videoPreload": "none",
+    "width": 320
+  },
+  {
+    "height": 1024,
+    "overflow": false,
+    "railHeight": 76.4000015258789,
+    "tabsClipped": false,
+    "uniqueJourneyAnchor": true,
+    "videoFrameWidth": 647.4249877929688,
+    "videoPreload": "none",
+    "width": 768
+  },
+  {
+    "height": 700,
+    "overflow": false,
+    "railHeight": 76.4000015258789,
+    "tabsClipped": false,
+    "uniqueJourneyAnchor": true,
+    "videoFrameWidth": 1160,
+    "videoPreload": "none",
+    "width": 1440
+  },
+  {
+    "height": 1000,
+    "overflow": false,
+    "railHeight": 76.4000015258789,
+    "tabsClipped": false,
+    "uniqueJourneyAnchor": true,
+    "videoFrameWidth": 1160,
+    "videoPreload": "none",
+    "width": 1440
+  }
+]

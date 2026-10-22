@@ -1,0 +1,14 @@
+/* Shared semantic component surfaces and focus tokens. */
+.button-primary{color:var(--primary-foreground)}
+.button-outline{background:var(--background);color:var(--foreground);border-color:var(--border)}
+.button-ghost{background:transparent;color:var(--foreground)}
+.button-ghost:hover{background:var(--accent);color:var(--accent-foreground)}
+.dialog{background:var(--popover);color:var(--popover-foreground)}
+.faq-item{border-color:var(--border)}
+.form-field input,.form-field select,.form-field textarea{border-color:var(--input);background:var(--background);color:var(--foreground)}
+.form-field [aria-invalid=true]{border-color:var(--destructive)}
+.field-error{color:var(--destructive)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+main:focus:not(:focus-visible){outline:none}
+.card{border-color:var(--border)}
+.faq-plus{background:var(--secondary);color:var(--primary)}

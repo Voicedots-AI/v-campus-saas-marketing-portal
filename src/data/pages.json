@@ -1,0 +1,370 @@
+[
+  {
+    "name": "Platform",
+    "path": "/platform",
+    "headline": "One platform for the journey from campus to corporate",
+    "intro": "v campus connects the information that career development teams need: student profiles, resumes, assessment evidence, interview performance, coaching priorities and recruitment progress.",
+    "sections": [
+      {
+        "heading": "A continuous cycle of development",
+        "paragraphs": [],
+        "features": [
+          "Discover — Capture career interests, skills and target roles.",
+          "Prepare — Develop resumes and practise for role expectations.",
+          "Assess — Evaluate knowledge, applied skills and demonstrated competencies.",
+          "Improve — Translate evidence into coaching and development priorities.",
+          "Connect — Align candidate profiles with employer requirements.",
+          "Advance — Track placement activity and continue reviewing development."
+        ]
+      },
+      {
+        "heading": "The right view for every role",
+        "paragraphs": [
+          "Students access preparation and progress. Placement officers coordinate cohorts and drives. Institutional leaders review readiness and outcomes. Employers evaluate relevant candidate evidence. Assessment administrators and career coaches support structured delivery."
+        ],
+        "features": []
+      },
+      {
+        "heading": "A profile that develops with the student",
+        "paragraphs": [
+          "Bring professional identity, assessment history, interview findings and development priorities into a connected candidate profile. Review how capabilities change across assessment rounds rather than relying on a single result."
+        ],
+        "features": []
+      },
+      {
+        "heading": "Work with your institutional environment",
+        "paragraphs": [
+          "Plan connections with student portals, ERP systems, employer portals, ATS and HRMS environments through approved integrations. Channel and integration availability are defined during solution scoping."
+        ],
+        "features": []
+      }
+    ],
+    "cta": "Explore Your Institutional Workflow",
+    "seoTitle": "Career and Placement AI Platform | v campus",
+    "seoDescription": "Bring student profiles, assessments, interview evidence, coaching and placement activity into one connected career development workflow."
+  },
+  {
+    "name": "AI Resume Intelligence",
+    "path": "/solutions/ai-resume-intelligence",
+    "headline": "Present every candidate with greater clarity",
+    "intro": "Help students turn their experience, projects and skills into structured resumes aligned with the opportunities they want to pursue.",
+    "sections": [
+      {
+        "heading": "From student profile to application ready resume",
+        "paragraphs": [
+          "Start with candidate information, analyse the job description, map relevant skills and create a focused resume. Review structure, keyword alignment and content quality before exporting for applications."
+        ],
+        "features": [
+          "AI Resume Builder — Organize candidate information into a clear professional structure.",
+          "Job Description Based Generation — Tailor emphasis to the requirements of a selected role.",
+          "ATS Friendly Optimization — Review formatting and keyword alignment for applicant tracking workflows.",
+          "Resume and Job Match Analysis — Highlight relevant evidence and areas requiring attention.",
+          "Resume Quality Review — Improve clarity, relevance and the presentation of measurable contributions.",
+          "Career Specific Versions — Prepare targeted versions for different roles, industries and employers.",
+          "AI Content Enhancement — Refine language using candidate supplied information without inventing credentials.",
+          "Export and Sharing — Prepare resumes in PDF or DOCX for recruitment workflows."
+        ]
+      },
+      {
+        "heading": "Make every revision purposeful",
+        "paragraphs": [
+          "Give students actionable improvements instead of leaving them to interpret a score alone. Connect resume guidance with career interests, portfolio evidence and target job descriptions.",
+          "ATS alignment helps improve structure and relevance; it does not guarantee selection or compatibility with every employer system."
+        ],
+        "features": []
+      }
+    ],
+    "cta": "See Resume Intelligence in Action",
+    "seoTitle": "AI Resume Intelligence | v campus",
+    "seoDescription": "Help students create structured resumes, review job alignment and improve relevance with AI supported resume intelligence."
+  },
+  {
+    "name": "AI Assessments",
+    "path": "/solutions/ai-assessments",
+    "headline": "Understand what students know and how they apply it",
+    "intro": "Bring aptitude, reasoning, coding and role-specific knowledge into a structured assessment journey. Use the findings to guide preparation and inform further evaluation.",
+    "sections": [
+      {
+        "heading": "Assess capabilities across multiple contexts",
+        "paragraphs": [],
+        "features": [
+          "Knowledge — Review subject understanding and relevant fundamentals.",
+          "Reasoning — Explore logical and analytical thinking.",
+          "Problem Solving — Evaluate approaches to practical, role-based problems.",
+          "Situational Judgment — Examine decisions in realistic workplace scenarios.",
+          "Coding — Assess programming capability through coding tasks.",
+          "Domain Assessment — Explore knowledge relevant to the target job family.",
+          "Technical Interviews — Review understanding, application and explanation.",
+          "Practical Tasks — Evaluate task performance and the resulting work."
+        ]
+      },
+      {
+        "heading": "Connect assessment findings to preparation",
+        "paragraphs": [
+          "Use assessment evidence alongside interview findings and job requirements to identify where support is needed. Build focused preparation plans for individual students or groups with similar development priorities."
+        ],
+        "features": []
+      },
+      {
+        "heading": "Review progress across rounds",
+        "paragraphs": [
+          "Compare repeated assessments using consistent criteria where appropriate. Distinguish demonstrated progress from areas that need more evidence or further practice."
+        ],
+        "features": []
+      }
+    ],
+    "cta": "Discuss Your Assessment Requirements",
+    "seoTitle": "AI Assessments for Career Readiness | v campus",
+    "seoDescription": "Explore aptitude, reasoning, coding and domain assessments that support focused preparation and evidence based review."
+  },
+  {
+    "name": "AI Interview Intelligence",
+    "path": "/solutions/ai-interviews",
+    "headline": "Make every interview a step towards readiness",
+    "intro": "Help students practise realistic interviews while giving institutional teams structured evidence of performance. Connect questions, follow-ups, evaluation and coaching in one workflow.",
+    "sections": [
+      {
+        "heading": "An interview shaped around the role",
+        "paragraphs": [
+          "Start with the candidate resume and target job role. Generate an interview blueprint, conduct a voice or video session and use contextual follow-ups to explore responses in greater depth."
+        ],
+        "features": [
+          "Resume and job description based questions.",
+          "Technical, domain, HR and behavioural interview formats.",
+          "Scenario based questions that explore judgment and application.",
+          "Adaptive follow-ups informed by candidate responses.",
+          "Multilingual interview experiences, subject to configured language support.",
+          "Structured scoring against defined evaluation rubrics.",
+          "Consent based recording and immediate AI feedback.",
+          "Practice pathways and support for live recruitment workflows."
+        ]
+      },
+      {
+        "heading": "Feedback students can use",
+        "paragraphs": [
+          "Bring relevant response evidence into competency reports. Show what was demonstrated, where responses were incomplete and which areas deserve further practice. Connect feedback with targeted coaching and reassessment."
+        ],
+        "features": []
+      },
+      {
+        "heading": "Evidence for reviewers",
+        "paragraphs": [
+          "AI findings support human evaluation. Reviewers retain responsibility for interpreting interview evidence and making selection decisions."
+        ],
+        "features": []
+      }
+    ],
+    "cta": "Experience an AI Interview Demonstration",
+    "seoTitle": "AI Interview Intelligence | v campus",
+    "seoDescription": "Explore voice and video interview practice with role relevant questions, contextual follow-ups and structured feedback."
+  },
+  {
+    "name": "Competency Intelligence",
+    "path": "/solutions/competency-intelligence",
+    "headline": "Understand readiness through demonstrated capability",
+    "intro": "Explore how students reason, communicate, collaborate and respond to workplace situations. v campus connects competency aligned questions with observable response evidence and structured rubrics.",
+    "sections": [
+      {
+        "heading": "A 12 dimensional competency framework",
+        "paragraphs": [],
+        "features": [
+          "Problem Solving — Logic and practical solutions.",
+          "Decision Making — Options, risks and trade-offs.",
+          "Accountability — Ownership and commitment.",
+          "Adaptability — Responses to change and ambiguity.",
+          "Learning Orientation — Feedback, curiosity and improvement.",
+          "Collaboration — Teamwork and coordination.",
+          "Interpersonal Judgment — Awareness of stakeholder perspectives.",
+          "Self Management — Priorities and organization.",
+          "Ethical Judgment — Integrity and confidentiality.",
+          "Communication — Clarity and structure.",
+          "Leadership — Initiative and influence.",
+          "Work Motivation — Expressed interests and role goals."
+        ]
+      },
+      {
+        "heading": "A transparent evidence trail",
+        "paragraphs": [
+          "Follow the progression from question to response, contextual follow-up, evidence identification, rubric based evaluation and report. Findings distinguish demonstrated capability, partial demonstration and insufficient evidence."
+        ],
+        "features": []
+      },
+      {
+        "heading": "Readiness in context",
+        "paragraphs": [
+          "Review competencies against role requirements, across departments and batches, and over successive assessments. Apply role-specific weightage where appropriate.",
+          "Behavioural intelligence refers to evidence in candidate responses. It does not infer personality, emotions or inherent potential from appearance or voice."
+        ],
+        "features": []
+      }
+    ],
+    "cta": "Explore the Competency Framework",
+    "seoTitle": "Student Competency Intelligence | v campus",
+    "seoDescription": "Review demonstrated skills through a 12 dimensional competency framework with evidence linked reporting and role context."
+  },
+  {
+    "name": "AI Career Coach",
+    "path": "/solutions/ai-career-coach",
+    "headline": "Give every student a practical next step",
+    "intro": "Turn assessment findings into focused development. v campus connects coaching with interview evidence, target job requirements and the student’s development history.",
+    "sections": [
+      {
+        "heading": "Guidance connected to real preparation needs",
+        "paragraphs": [],
+        "features": [
+          "Career pathway guidance aligned with interests and target roles.",
+          "Skill gap review against job descriptions.",
+          "Interview preparation and communication practice.",
+          "STAR based coaching for structured examples and answers.",
+          "Learning resource recommendations.",
+          "Short and long term development roadmaps.",
+          "Conversational assistance during preparation.",
+          "Reassessment to review development over time."
+        ]
+      },
+      {
+        "heading": "A clear development cycle",
+        "paragraphs": [
+          "Assess current evidence. Identify gaps. Plan priorities. Coach with relevant guidance. Practise through learning and mock interviews. Reassess to review progress."
+        ],
+        "features": []
+      },
+      {
+        "heading": "Support individual journeys and institutional programmes",
+        "paragraphs": [
+          "Help students focus their effort while enabling career teams to organize preparation around common needs. Use development history to make follow-up conversations more specific and productive."
+        ],
+        "features": []
+      }
+    ],
+    "cta": "Discover Personalized Career Coaching",
+    "seoTitle": "AI Career Coach for Students | v campus",
+    "seoDescription": "Connect assessment findings with targeted practice, career guidance and personalized development priorities."
+  },
+  {
+    "name": "Candidate Scorecard",
+    "path": "/solutions/candidate-scorecard",
+    "headline": "Bring the candidate story into one evidence based profile",
+    "intro": "Combine professional identity, resume intelligence, interview findings and development progress in a structured candidate scorecard. Help students communicate their capabilities and reviewers navigate the evidence.",
+    "sections": [
+      {
+        "heading": "A connected view of readiness",
+        "paragraphs": [],
+        "features": [
+          "Professional identity and career profile.",
+          "Resume relevance and improvement priorities.",
+          "Interview performance and supporting evidence.",
+          "Competency analysis across the assessment framework.",
+          "Technical and domain assessment findings.",
+          "Communication evaluation.",
+          "Career readiness indicators.",
+          "Development priorities and progress timeline."
+        ]
+      },
+      {
+        "heading": "Make sharing purposeful",
+        "paragraphs": [
+          "Use permission controlled sharing and approved export formats, including PDF and Excel where configured. Provide employers with relevant information for the evaluation stage and access permissions in use."
+        ],
+        "features": []
+      },
+      {
+        "heading": "Interpret scores with context",
+        "paragraphs": [
+          "Readiness indicators summarize evidence against defined criteria. Review the underlying findings and assessment context; a score is not a guarantee of employment or a measure of a person’s potential."
+        ],
+        "features": []
+      }
+    ],
+    "cta": "Explore the Candidate Scorecard",
+    "seoTitle": "Candidate Scorecard and Readiness | v campus",
+    "seoDescription": "Bring resume insights, interview findings, competencies and development progress into a structured candidate profile."
+  },
+  {
+    "name": "Placement Command Center",
+    "path": "/solutions/placement-command-center",
+    "headline": "Give placement teams a connected view of progress",
+    "intro": "Bring student preparation, assessment participation, recruitment activity and placement status into one institutional workspace. Move from disconnected updates to a structured view of the placement journey.",
+    "sections": [
+      {
+        "heading": "Track the pipeline from registration to placement",
+        "paragraphs": [
+          "Registered → Assessed → Career Ready → Placement Participating → Offers Received → Confirmed Placements"
+        ],
+        "features": []
+      },
+      {
+        "heading": "The indicators your teams need to review",
+        "paragraphs": [],
+        "features": [
+          "Eligible and assessed students.",
+          "Readiness indicators by job family.",
+          "AI interview participation.",
+          "Resume alignment and recurring skill gaps.",
+          "Recruitment drives and participation.",
+          "Offers received and confirmed placements.",
+          "Candidate feedback and satisfaction.",
+          "Development and readiness trends over time."
+        ]
+      },
+      {
+        "heading": "Explore the detail behind the overview",
+        "paragraphs": [
+          "Filter by institution, campus, department, course, batch, job role, assessment type, competency, employer and placement status. Compare relevant cohorts and identify where targeted preparation may be valuable."
+        ],
+        "features": []
+      },
+      {
+        "heading": "Turn visibility into coordinated action",
+        "paragraphs": [
+          "Plan preparation campaigns, prioritize candidate support and review curriculum related insights. Share configurable alerts and PDF or Excel reports with authorized stakeholders.",
+          "Predictive readiness indicators are for planning and require validation against outcomes and monitoring for fairness. They do not determine access to opportunities or guarantee placement."
+        ],
+        "features": []
+      }
+    ],
+    "cta": "View the Placement Command Center",
+    "seoTitle": "Placement Command Center | v campus",
+    "seoDescription": "Review student readiness, recruitment activity, offers and placement status across campuses, departments and batches."
+  },
+  {
+    "name": "Recruitment Intelligence",
+    "path": "/solutions/recruitment-intelligence",
+    "headline": "Connect role requirements with candidate evidence",
+    "intro": "Support recruitment teams with job description intelligence, candidate discovery and explainable matching. Bring assessment evidence into shortlist discussions while keeping people responsible for hiring decisions.",
+    "sections": [
+      {
+        "heading": "Coordinate the recruitment workflow",
+        "paragraphs": [
+          "Application → Assessment → Interview → Review → Offer → Joining"
+        ],
+        "features": [
+          "Job description analysis and role requirements mapping.",
+          "Candidate discovery and talent pool management.",
+          "Recruiter shortlist support with transparent matching reasons.",
+          "Campaign management and automated invitations.",
+          "Recruiter workspace and multi interviewer review.",
+          "Recruitment analytics across the selection process.",
+          "ATS and HRMS integration, subject to agreed scope."
+        ]
+      },
+      {
+        "heading": "Explain the match",
+        "paragraphs": [
+          "Compare the skills, competencies and experience required by a role with the candidate evidence available. Highlight aligned requirements and gaps that need further review rather than presenting a match indicator without context."
+        ],
+        "features": []
+      },
+      {
+        "heading": "Support more focused evaluation",
+        "paragraphs": [
+          "Give recruiters a consistent place to review profiles, interview findings and assessment results. Use human review to consider role context and information that an automated assessment may not capture."
+        ],
+        "features": []
+      }
+    ],
+    "cta": "Discuss Your Recruitment Workflow",
+    "seoTitle": "Recruitment Intelligence | v campus",
+    "seoDescription": "Connect job requirements with candidate evidence through explainable matching, shortlist support and coordinated recruitment workflows."
+  }
+]

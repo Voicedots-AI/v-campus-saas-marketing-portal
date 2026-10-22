@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:06,000
+v campus connects students, college placement teams, and recruiters through one career-readiness platform.
+
+2
+00:00:06,000 --> 00:00:11,000
+AI Resume Intelligence connects student projects with role-relevant resumes.
+
+3
+00:00:11,000 --> 00:00:16,000
+AI Assessments evaluate aptitude, reasoning, coding, and domain knowledge.
+
+4
+00:00:16,000 --> 00:00:21,000
+AI Interview Intelligence combines realistic practice with evidence-linked feedback.
+
+5
+00:00:21,000 --> 00:00:26,000
+Competency Intelligence maps demonstrated capabilities across twelve dimensions.
+
+6
+00:00:26,000 --> 00:00:31,000
+AI Career Coach turns feedback into focused development plans.
+
+7
+00:00:31,000 --> 00:00:36,000
+Candidate Scorecard connects resume, assessment, and interview evidence.
+
+8
+00:00:36,000 --> 00:00:43,000
+College placement teams review cohort readiness, skill gaps, and placement activity through the Placement Command Center.
+
+9
+00:00:43,000 --> 00:00:50,000
+Recruitment Intelligence connects role requirements with evidence. Recruiters review candidates, coordinate interviews, and make hiring decisions.
+
+10
+00:00:50,000 --> 00:00:55,000
+Students prepare, institutions guide, and recruiters review one connected evidence journey.
+
+11
+00:00:55,000 --> 00:01:00,000
+Connect preparation to opportunity with v campus. Book a demo now.

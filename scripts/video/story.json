@@ -1,0 +1,144 @@
+[
+  {
+    "duration": 6,
+    "label": "THE CONNECTED CAREER ECOSYSTEM",
+    "title": "From potential\nto possibility.",
+    "accent": "One platform. Three perspectives.",
+    "points": [
+      "Students prepare with direction",
+      "Institutions guide readiness",
+      "Recruiters review the evidence"
+    ],
+    "narration": "Vee Campus connects students, college placement teams, and recruiters through one career-readiness platform.",
+    "kind": "ecosystem"
+  },
+  {
+    "duration": 5,
+    "label": "01 / STUDENT PREPARATION",
+    "title": "AI Resume\nIntelligence",
+    "accent": "Make experience relevant.",
+    "points": [
+      "Build a structured resume",
+      "Connect projects to a target role",
+      "Review alignment with requirements"
+    ],
+    "narration": "AI Resume Intelligence connects student projects with role-relevant resumes.",
+    "kind": "resume"
+  },
+  {
+    "duration": 5,
+    "label": "02 / STRUCTURED EVALUATION",
+    "title": "AI Assessments",
+    "accent": "Understand demonstrated skills.",
+    "points": [
+      "Aptitude and reasoning",
+      "Coding and domain knowledge",
+      "Evidence for the next practice cycle"
+    ],
+    "narration": "AI Assessments evaluate aptitude, reasoning, coding, and domain knowledge.",
+    "kind": "assessment"
+  },
+  {
+    "duration": 5,
+    "label": "03 / INTERVIEW PRACTICE",
+    "title": "AI Interview\nIntelligence",
+    "accent": "Practise the conversation.",
+    "points": [
+      "Role-relevant interview practice",
+      "Contextual follow-up questions",
+      "Evidence-linked feedback"
+    ],
+    "narration": "AI Interview Intelligence combines realistic practice with evidence-linked feedback.",
+    "kind": "interview"
+  },
+  {
+    "duration": 5,
+    "label": "04 / CAPABILITY INSIGHTS",
+    "title": "Competency\nIntelligence",
+    "accent": "Bring strengths into focus.",
+    "points": [
+      "A 12-dimensional framework",
+      "Observable response evidence",
+      "Strengths and development priorities"
+    ],
+    "narration": "Competency Intelligence maps demonstrated capabilities across twelve dimensions.",
+    "kind": "competency"
+  },
+  {
+    "duration": 5,
+    "label": "05 / PERSONALISED GUIDANCE",
+    "title": "AI Career Coach",
+    "accent": "Turn feedback into action.",
+    "points": [
+      "Connect findings to target roles",
+      "Build a focused development plan",
+      "Practise, reassess and improve"
+    ],
+    "narration": "AI Career Coach turns feedback into focused development plans.",
+    "kind": "coach"
+  },
+  {
+    "duration": 5,
+    "label": "06 / CONNECTED CANDIDATE EVIDENCE",
+    "title": "Candidate\nScorecard",
+    "accent": "More than a basic resume.",
+    "points": [
+      "Resume and project evidence",
+      "Assessment and interview findings",
+      "Development progress in one profile"
+    ],
+    "narration": "Candidate Scorecard connects resume, assessment, and interview evidence.",
+    "kind": "scorecard"
+  },
+  {
+    "duration": 7,
+    "label": "07 / COLLEGE PLACEMENT TEAM",
+    "title": "Placement\nCommand Center",
+    "accent": "See readiness early. Act together.",
+    "points": [
+      "Cohort and department comparisons",
+      "Skill-gap insights for intervention",
+      "A shared view of placement activity"
+    ],
+    "narration": "College placement teams review cohort readiness, skill gaps, and placement activity through the Placement Command Center.",
+    "kind": "placement"
+  },
+  {
+    "duration": 7,
+    "label": "08 / RECRUITER WORKSPACE",
+    "title": "Recruitment\nIntelligence",
+    "accent": "Give human review better evidence.",
+    "points": [
+      "Define role requirements",
+      "Review explainable candidate matches",
+      "Coordinate interviews and decisions"
+    ],
+    "narration": "Recruitment Intelligence connects role requirements with evidence. Recruiters review candidates, coordinate interviews, and make hiring decisions.",
+    "kind": "recruitment"
+  },
+  {
+    "duration": 5,
+    "label": "ONE CONTINUOUS JOURNEY",
+    "title": "Preparation.\nProgress. Opportunity.",
+    "accent": "Connected by evidence.",
+    "points": [
+      "Students prepare",
+      "Institutions guide",
+      "Recruiters review"
+    ],
+    "narration": "Students prepare, institutions guide, and recruiters review one connected evidence journey.",
+    "kind": "connected"
+  },
+  {
+    "duration": 5,
+    "label": "CAMPUS TO CORPORATE AI",
+    "title": "See preparation\nbecome progress.",
+    "accent": "Book a demo now.",
+    "points": [
+      "Explore a workflow shaped around",
+      "your institutionâ€™s priorities."
+    ],
+    "narration": "Connect preparation to opportunity with Vee Campus. Book a demo now.",
+    "kind": "cta"
+  }
+]

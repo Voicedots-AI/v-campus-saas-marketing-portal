@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.vite/
+*.local
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Video-production intermediates and earlier root-level review screenshots.
+# Runtime media in public/media and curated evidence in qa remain tracked.
+/video-production/
+/*.png
+*.log
+__pycache__/
+*.py[cod]

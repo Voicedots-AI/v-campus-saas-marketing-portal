@@ -1,0 +1,19 @@
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import { motion, useReducedMotion } from 'framer-motion';
+import pages from '../data/pages.json';
+import { Button } from './ui/button';
+import { Card } from './ui/card';
+import { ArrowRight } from './brand-marks';
+
+export function ModulePageLayout({page,onDemo}) {
+ const reduced=useReducedMotion();
+ return <main id="main" className="product-page"><Helmet><title>{page.seoTitle}</title><meta name="description" content={page.seoDescription}/></Helmet>
+ <section className="product-hero"><div className="breadcrumb"><Link to="/">Home</Link><span>/</span>{page.path!=='/platform'&&<><Link to="/platform">Platform</Link><span>/</span></>}<span>{page.name}</span></div><div className="eyebrow">CAMPUS TO CORPORATE AI · {page.name.toUpperCase()}</div><motion.h1 key={page.path} initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}}>{page.headline}</motion.h1><p>{page.intro}</p><div className="actions"><Button onClick={onDemo}>{page.cta||'Schedule a demonstration'} <ArrowRight/></Button><Button variant="outline" asChild><Link to={page.path==='/platform'?'/#solutions':'/platform'}>{page.path==='/platform'?'Explore the modules':'See the whole platform'} <ArrowRight/></Link></Button></div><div className="product-hero-note">Evidence-linked insights. Purposeful preparation. Human-led decisions.</div></section>
+ <div className="product-sections">{page.sections.map((section,i)=><section className={'product-section '+(i%2?'tinted':'')} key={section.heading}><div className="section-number">{String(i+1).padStart(2,'0')} / {page.name}</div><h2>{section.heading}</h2><div className="product-copy">{section.paragraphs.map(p=><p key={p}>{p}</p>)}</div>{section.features.length>0&&<div className="feature-grid">{section.features.map((feature,j)=>{const parts=feature.split(' — ');return <Card key={feature} className="feature-card"><span className="feature-number">{String(j+1).padStart(2,'0')}</span>{parts.length>1?<><h3>{parts[0]}</h3><p>{parts.slice(1).join(' — ')}</p></>:<p>{feature}</p>}</Card>})}</div>}</section>)}</div>
+ {page.path==='/platform'&&<section className="section solutions"><div className="eyebrow">EXPLORE THE ECOSYSTEM</div><h2>Connected modules.<br/>A continuous career journey.</h2><div className="feature-grid">{pages.slice(1).map((module,i)=><Card className="feature-card" key={module.path}><span className="feature-number">0{i+1}</span><h3><Link to={module.path}>{module.name}</Link></h3><p>{module.intro}</p><Link className="explore" to={module.path}>Explore module <ArrowRight/></Link></Card>)}</div></section>}
+ <section className="closing"><div className="eyebrow">LET’S MAKE IT RELEVANT TO YOUR INSTITUTION</div><h2>Explore your next step.</h2><p>Discuss your priorities, the relevant modules and an appropriate implementation scope.</p><Button onClick={onDemo}>{page.cta||'Schedule a 30 Minute Demo'} <ArrowRight/></Button></section>
+ <aside className="related-modules"><strong>Continue exploring</strong>{pages.filter(p=>p.path!==page.path).slice(0,3).map(p=><Link key={p.path} to={p.path}>{p.name} ↗</Link>)}</aside>
+ </main>;
+}
+export function NotFound(){return <main id="main" className="closing"><Helmet><title>Page not found | v campus</title><meta name="robots" content="noindex"/><meta name="description" content="This page may have moved. Return to the v campus homepage or explore the Campus to Corporate AI platform."/></Helmet><div className="eyebrow">404</div><h1>Let’s get you back on track.</h1><p>The page you are looking for may have moved. Explore the platform or return to the homepage.</p><div className="actions"><Button asChild><Link to="/">Back to Home</Link></Button><Button asChild variant="outline"><Link to="/platform">Explore the Platform</Link></Button></div></main>}

@@ -1,0 +1,408 @@
+{
+  "badTargets": [],
+  "records": [
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/book-demo",
+      "targets": [
+        "/book-demo",
+        "/",
+        "/faq",
+        "/implementation",
+        "/platform",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/resources",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/platform",
+      "targets": [
+        "/platform",
+        "/book-demo",
+        "/",
+        "/solutions/ai-resume-intelligence",
+        "/solutions/ai-assessments",
+        "/solutions/ai-interviews",
+        "/solutions/competency-intelligence",
+        "/solutions/ai-career-coach",
+        "/solutions/candidate-scorecard",
+        "/solutions/placement-command-center",
+        "/solutions/recruitment-intelligence",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/solutions/ai-career-coach",
+      "targets": [
+        "/solutions/ai-career-coach",
+        "/book-demo",
+        "/",
+        "/platform",
+        "/solutions/ai-resume-intelligence",
+        "/solutions/ai-assessments",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/solutions/ai-resume-intelligence",
+      "targets": [
+        "/solutions/ai-resume-intelligence",
+        "/book-demo",
+        "/",
+        "/platform",
+        "/solutions/ai-assessments",
+        "/solutions/ai-interviews",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/solutions/ai-interviews",
+      "targets": [
+        "/solutions/ai-interviews",
+        "/book-demo",
+        "/",
+        "/platform",
+        "/solutions/ai-resume-intelligence",
+        "/solutions/ai-assessments",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/solutions/competency-intelligence",
+      "targets": [
+        "/solutions/competency-intelligence",
+        "/book-demo",
+        "/",
+        "/platform",
+        "/solutions/ai-resume-intelligence",
+        "/solutions/ai-assessments",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/solutions/placement-command-center",
+      "targets": [
+        "/solutions/placement-command-center",
+        "/book-demo",
+        "/",
+        "/platform",
+        "/solutions/ai-resume-intelligence",
+        "/solutions/ai-assessments",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/solutions/ai-assessments",
+      "targets": [
+        "/solutions/ai-assessments",
+        "/book-demo",
+        "/",
+        "/platform",
+        "/solutions/ai-resume-intelligence",
+        "/solutions/ai-interviews",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/solutions/candidate-scorecard",
+      "targets": [
+        "/solutions/candidate-scorecard",
+        "/book-demo",
+        "/",
+        "/platform",
+        "/solutions/ai-resume-intelligence",
+        "/solutions/ai-assessments",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/solutions/recruitment-intelligence",
+      "targets": [
+        "/solutions/recruitment-intelligence",
+        "/book-demo",
+        "/",
+        "/platform",
+        "/solutions/ai-resume-intelligence",
+        "/solutions/ai-assessments",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/for-institutions",
+      "targets": [
+        "/for-institutions",
+        "/book-demo",
+        "/",
+        "/solutions/placement-command-center",
+        "/solutions/competency-intelligence",
+        "/implementation",
+        "/platform",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/for-students",
+      "targets": [
+        "/for-students",
+        "/book-demo",
+        "/",
+        "/contact",
+        "/solutions/ai-resume-intelligence",
+        "/solutions/ai-career-coach",
+        "/solutions/candidate-scorecard",
+        "/platform",
+        "/for-institutions",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/for-employers",
+      "targets": [
+        "/for-employers",
+        "/book-demo",
+        "/",
+        "/contact",
+        "/solutions/recruitment-intelligence",
+        "/solutions/ai-interviews",
+        "/solutions/candidate-scorecard",
+        "/platform",
+        "/for-institutions",
+        "/for-students",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/about",
+      "targets": [
+        "/about",
+        "/book-demo",
+        "/",
+        "/platform",
+        "/implementation",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/implementation",
+      "targets": [
+        "/implementation",
+        "/book-demo",
+        "/",
+        "/faq",
+        "/platform",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/resources",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/resources",
+      "targets": [
+        "/resources",
+        "/book-demo",
+        "/",
+        "/solutions/competency-intelligence",
+        "/implementation",
+        "/faq",
+        "/platform",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/contact"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/faq",
+      "targets": [
+        "/faq",
+        "/book-demo",
+        "/",
+        "/contact",
+        "/platform",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/contact",
+      "targets": [
+        "/contact",
+        "/book-demo",
+        "/",
+        "/faq",
+        "/implementation",
+        "/platform",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/resources"
+      ]
+    },
+    {
+      "h1": 1,
+      "missingAlt": 0,
+      "overflow": false,
+      "path": "/this-page-does-not-exist",
+      "targets": [
+        "/this-page-does-not-exist",
+        "/book-demo",
+        "/",
+        "/platform",
+        "/for-institutions",
+        "/for-students",
+        "/for-employers",
+        "/about",
+        "/implementation",
+        "/resources",
+        "/faq",
+        "/contact"
+      ]
+    }
+  ]
+}
