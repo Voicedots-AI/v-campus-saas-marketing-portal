@@ -1,0 +1,353 @@
+{
+  "date": "2026-10-23",
+  "layoutChecks": [
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 6,
+      "h1": "360° AI Interview, Competency Analysis and Behavioural Insights",
+      "overflow": false,
+      "path": "/platform",
+      "width": 1440
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "h1": "Present every candidate with greater clarity",
+      "overflow": false,
+      "path": "/solutions/ai-resume-intelligence",
+      "width": 1440
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "h1": "Understand what students know and how they apply it",
+      "overflow": false,
+      "path": "/solutions/ai-assessments",
+      "width": 1440
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "h1": "Make every interview a step towards readiness",
+      "overflow": false,
+      "path": "/solutions/ai-interviews",
+      "width": 1440
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 12,
+      "h1": "Understand readiness through demonstrated capability",
+      "overflow": false,
+      "path": "/solutions/competency-intelligence",
+      "width": 1440
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "h1": "Give every student a practical next step",
+      "overflow": false,
+      "path": "/solutions/ai-career-coach",
+      "width": 1440
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "h1": "Bring the candidate story into one evidence based profile",
+      "overflow": false,
+      "path": "/solutions/candidate-scorecard",
+      "width": 1440
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "h1": "Give placement teams a connected view of progress",
+      "overflow": false,
+      "path": "/solutions/placement-command-center",
+      "width": 1440
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 7,
+      "h1": "Connect role requirements with candidate evidence",
+      "overflow": false,
+      "path": "/solutions/recruitment-intelligence",
+      "width": 1440
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 6,
+      "overflow": false,
+      "path": "/platform",
+      "width": 390
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "overflow": false,
+      "path": "/solutions/ai-resume-intelligence",
+      "width": 390
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "overflow": false,
+      "path": "/solutions/ai-assessments",
+      "width": 390
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "overflow": false,
+      "path": "/solutions/ai-interviews",
+      "width": 390
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 12,
+      "overflow": false,
+      "path": "/solutions/competency-intelligence",
+      "width": 390
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "overflow": false,
+      "path": "/solutions/ai-career-coach",
+      "width": 390
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "overflow": false,
+      "path": "/solutions/candidate-scorecard",
+      "width": 390
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 8,
+      "overflow": false,
+      "path": "/solutions/placement-command-center",
+      "width": 390
+    },
+    {
+      "brokenImages": [],
+      "clipped": [],
+      "features": 7,
+      "overflow": false,
+      "path": "/solutions/recruitment-intelligence",
+      "width": 390
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/platform",
+      "width": 320
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/solutions/ai-resume-intelligence",
+      "width": 320
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/solutions/ai-assessments",
+      "width": 320
+    },
+    {
+      "clipped": [],
+      "images": [
+        {
+          "loaded": false,
+          "src": "/images/interview-practice.webp"
+        }
+      ],
+      "overflow": false,
+      "path": "/solutions/ai-interviews",
+      "width": 320
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/solutions/competency-intelligence",
+      "width": 320
+    },
+    {
+      "clipped": [],
+      "images": [
+        {
+          "loaded": false,
+          "src": "/images/resume-preparation.webp"
+        }
+      ],
+      "overflow": false,
+      "path": "/solutions/ai-career-coach",
+      "width": 320
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/solutions/candidate-scorecard",
+      "width": 320
+    },
+    {
+      "clipped": [],
+      "images": [
+        {
+          "loaded": true,
+          "src": "/images/placement-team.webp"
+        }
+      ],
+      "overflow": false,
+      "path": "/solutions/placement-command-center",
+      "width": 320
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/solutions/recruitment-intelligence",
+      "width": 320
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/platform",
+      "width": 768
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/solutions/ai-resume-intelligence",
+      "width": 768
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/solutions/ai-assessments",
+      "width": 768
+    },
+    {
+      "clipped": [],
+      "images": [
+        {
+          "loaded": true,
+          "src": "/images/interview-practice.webp"
+        }
+      ],
+      "overflow": false,
+      "path": "/solutions/ai-interviews",
+      "width": 768
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/solutions/competency-intelligence",
+      "width": 768
+    },
+    {
+      "clipped": [],
+      "images": [
+        {
+          "loaded": true,
+          "src": "/images/resume-preparation.webp"
+        }
+      ],
+      "overflow": false,
+      "path": "/solutions/ai-career-coach",
+      "width": 768
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/solutions/candidate-scorecard",
+      "width": 768
+    },
+    {
+      "clipped": [],
+      "images": [
+        {
+          "loaded": true,
+          "src": "/images/placement-team.webp"
+        }
+      ],
+      "overflow": false,
+      "path": "/solutions/placement-command-center",
+      "width": 768
+    },
+    {
+      "clipped": [],
+      "images": [],
+      "overflow": false,
+      "path": "/solutions/recruitment-intelligence",
+      "width": 768
+    }
+  ],
+  "photoRecheck": "320px interview and career coach images loaded successfully after navigation settled; early observations preceded image decode.",
+  "demoChecks": [
+    {
+      "path": "/platform",
+      "demo": "http://127.0.0.1:5180/book-demo"
+    },
+    {
+      "path": "/solutions/ai-resume-intelligence",
+      "demo": "http://127.0.0.1:5180/book-demo"
+    },
+    {
+      "path": "/solutions/ai-assessments",
+      "demo": "http://127.0.0.1:5180/book-demo"
+    },
+    {
+      "path": "/solutions/ai-interviews",
+      "demo": "http://127.0.0.1:5180/book-demo"
+    },
+    {
+      "path": "/solutions/competency-intelligence",
+      "demo": "http://127.0.0.1:5180/book-demo"
+    },
+    {
+      "path": "/solutions/ai-career-coach",
+      "demo": "http://127.0.0.1:5180/book-demo"
+    },
+    {
+      "path": "/solutions/candidate-scorecard",
+      "demo": "http://127.0.0.1:5180/book-demo"
+    },
+    {
+      "path": "/solutions/placement-command-center",
+      "demo": "http://127.0.0.1:5180/book-demo"
+    },
+    {
+      "path": "/solutions/recruitment-intelligence",
+      "demo": "http://127.0.0.1:5180/book-demo"
+    }
+  ]
+}

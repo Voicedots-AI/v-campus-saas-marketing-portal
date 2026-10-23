@@ -95,11 +95,11 @@ export function JourneyComparison({ onDemo }) {
     <section className="journey-comparison" aria-labelledby="journey-comparison-title">
       <div className="journey-comparison-intro">
         <div><div className="eyebrow">FROM CAMPUS TO CORPORATE</div><h2 id="journey-comparison-title">See preparation become progress.</h2></div>
-        <p>Follow the student’s journey—and see how institutions and recruiters connect.</p>
+        <p>See how institutions guide career readiness and employers review connected candidate evidence.</p>
       </div>
       <div className="journey-switch-anchor" ref={anchorRef} aria-hidden="true" />
       <div className="journey-mode-rail">
-        <div className="journey-mode-tabs" role="tablist" aria-label="Choose how to explore the student journey">
+        <div className="journey-mode-tabs" role="tablist" aria-label="Choose how to explore the readiness and recruitment journey">
           {views.map((view, index) => <button
             key={view.id}
             ref={element => { tabsRef.current[index] = element; }}

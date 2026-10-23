@@ -112,3 +112,26 @@ All eight module links remain mapped to their existing module routes. Three cust
 
 
 Bento artwork refinement: replaced the three human photographs with custom AI-generated abstract glass document, interview waveform and placement-network illustrations. Optimized WebP assets loaded successfully on desktop; 1440px and 390px reviews found no horizontal overflow. Existing module copy, links and animations retained. Production build passed. Capture: [AI artwork](../qa/module-bento-ai-art.png).
+
+
+## Founder positioning update — 23 October 2026
+
+- Hero: “360° AI Interview, Competency Analysis and Behavioural Insights”, with three linked capability cards.
+- Primary audience messaging, navigation, footer and homepage cards now target institutions and employers. Removed student-access enquiry option and promotional prompt; retained the legacy student information URL with institution-managed access guidance.
+- Persistent positioning saved in AGENTS.md and reflected in README.md and plan.md.
+- `npm run build` passed. Initial output cleanup hit a transient OneDrive ENOTEMPTY error; the subsequent standard build succeeded.
+- Local preview returned HTTP 200. Browser QA confirmed desktop headline and two-audience navigation; 390px mobile viewport showed all three feature cards and no horizontal overflow. Contact options were checked without submitting a form.
+- Screenshots: `qa/institution-employer-hero.png` and `qa/institution-employer-hero-mobile.png`.
+- This positioning update was verified locally; no Vercel publication was performed in this chat. Other concurrent workspace changes were preserved.
+
+### Feature page variation — 23 October 2026
+
+Updated Platform and all eight module pages with distinct product-specific hero visuals and capability layouts. Resume uses a paper-and-review composition; assessments use task tiles; interviews use realistic photography and a practice prompt; competencies use a 12-dimension matrix; coaching uses photography and a development plan; scorecards use an evidence dossier; placement uses a pipeline overview; recruitment uses a role-evidence table. Existing navy/blue/white branding and restrained green/gold accents are preserved. All source feature copy and organizational demo routes remain intact. Illustrative records and previews are labeled.
+
+- Production build passed (542 modules). Git diff whitespace check passed.
+- All nine routes checked at 320, 390, 768 and 1440px (36 route/viewport combinations): no document overflow or horizontally clipped headings/cards.
+- Existing WebP photography loads successfully. Two initial 320px observations preceded image decode; settled rechecks confirmed both loaded.
+- All nine primary demo buttons navigate to `/book-demo`; desktop details anchor updates to `#module-details`.
+- Fixed React 18 image attribute casing warning with `fetchpriority`. Reduced-motion visitors retain the global motion override and unrotated resume sheet.
+- QA evidence: `qa/feature-page-variation.json`; final screenshot: `qa/feature-interview-desktop.jpg`.
+- Changes are local; production deployment was not performed in this task.

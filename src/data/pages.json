@@ -2,8 +2,8 @@
   {
     "name": "Platform",
     "path": "/platform",
-    "headline": "One platform for the journey from campus to corporate",
-    "intro": "v campus connects the information that career development teams need: student profiles, resumes, assessment evidence, interview performance, coaching priorities and recruitment progress.",
+    "headline": "360° AI Interview, Competency Analysis and Behavioural Insights",
+    "intro": "v campus helps institutions guide career readiness and employers evaluate candidates. Bring interview evidence, competency analysis, behavioural insights and recruitment progress into one connected workflow.",
     "sections": [
       {
         "heading": "A continuous cycle of development",
@@ -39,9 +39,9 @@
         "features": []
       }
     ],
-    "cta": "Explore Your Institutional Workflow",
+    "cta": "Explore Your Organization’s Workflow",
     "seoTitle": "Career and Placement AI Platform | v campus",
-    "seoDescription": "Bring student profiles, assessments, interview evidence, coaching and placement activity into one connected career development workflow."
+    "seoDescription": "AI interviews, competency analysis and behavioural insights for institutions and employers. Connect readiness, assessment evidence and recruitment workflows."
   },
   {
     "name": "AI Resume Intelligence",

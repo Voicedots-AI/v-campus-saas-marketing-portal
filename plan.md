@@ -4,7 +4,7 @@ Updated: 23 October 2026
 
 ## Purpose and scope
 
-Build a B2B SaaS marketing website that connects student career preparation, institutional placement intelligence and employer evaluation. Institutional leaders and placement teams are the primary demonstration audience, with dedicated journeys for students and employers.
+Build a B2B SaaS marketing website for institutions and employers. Lead with “360° AI Interview, Competency Analysis and Behavioural Insights”. Institutional leaders, placement teams and employer hiring teams are the primary demonstration audiences. Student participation is institution-managed; individual student registrations are not a marketing focus. See AGENTS.md for persistent founder-approved positioning.
 
 The website is deployed on Vercel with 19 content routes and a 404 view. Forms remain UI-only; live enquiry delivery is a separate integration. Feature specifications belong here; completion and outstanding work belong in [to-do.md](to-do.md). Verification evidence is in [docs/verification.md](docs/verification.md).
 
@@ -32,7 +32,7 @@ The compact header exposes Platform, Solutions, Who we help, Company and Request
 
 - Platform includes overview, capabilities and audience views, plus links to Platform and the homepage journey.
 - Solutions exposes all eight modules, grouped into Preparation, Evidence & coaching, and Placement & recruitment.
-- Who we help links to Institutions, Students and Employers.
+- Who we help links to Institutions and Employers. The legacy student information page remains available by direct URL without an access-enquiry CTA.
 - Company groups About, Implementation and Contact; Help & resources contains FAQ, Resources and Demo booking.
 
 Menus support keyboard category selection, selected/expanded state, Escape with focus return, outside dismissal and closing on navigation. Mobile uses a labeled hamburger, visible category controls and bounded scrolling.
@@ -45,15 +45,15 @@ Below the legal row, add an oversized decorative **v campus** wordmark inspired 
 
 | Section | Intended behavior |
 | --- | --- |
-| Hero | Student-potential headline, career-readiness message, supporting copy, 30 minute demo CTA and Platform link. A subtle SVG striped pattern blends all five brand colors behind the copy with a radial fade; it is decorative and cannot intercept clicks. Text reveals slowly in sequence, followed by the dashboard; reduced-motion users bypass entrances. |
+| Hero | 360° AI Interview, Competency Analysis and Behavioural Insights headline, institution/employer value proposition, three-capability feature banner, 30 minute demo CTA and Platform link. A subtle SVG striped pattern blends all five brand colors behind the copy with a radial fade; it is decorative and cannot intercept clicks. Text reveals slowly in sequence, followed by the dashboard; reduced-motion users bypass entrances. |
 | Interactive dashboard | Overview, Student readiness, Assessments, AI interviews and Recruitment views change illustrative metrics, charts, readiness rings and insights in place. Previous/Current controls compare sample rounds; bars support pointer, keyboard and click inspection. |
 | Dashboard clarity | Keep text flat without scaling or 3D tilt. Put pointer motion on the decorative frame glow. Use readable label sizes, stronger secondary-text contrast and narrow-phone wrapping. |
 | Career journey | Default to the 60-second film with a clear play button; offer the original winding-road animation in a second tab for comparison. Mount only the selected view. Keep the older retired product-panel experiment unmounted. |
 | Solutions | Eight module cards with short descriptions and direct product-page links. |
-| Audiences | Institutional, student and employer perspectives linked to their dedicated pages. |
+| Audiences | Institutional and employer perspectives linked to their dedicated pages. |
 | Assessment to action | Keep the evidence-led message and add a compact animated connection diagram: Resume, Assessments, Interviews and Competencies feed the v campus hub; coaching, scorecards, placement and recruitment connect on the other side. Module nodes link to product pages and the hub links to Platform. Brand-colored beams move only while visible, pause for keyboard inspection, and become static with reduced motion. |
 | Feature ribbon | Two opposite-moving rows of capability links. Hover pauses movement; keyboard focus creates a stationary wrapping list. Hide decorative copies from accessibility navigation and respect reduced motion. There is no visible pause/resume button. |
-| Closing CTA | Invite institutions to a focused demonstration and route to `/book-demo`. |
+| Closing CTA | Invite institutions and employers to a focused demonstration and route to `/book-demo`. |
 
 All names, metrics, graphs and outcomes in previews are visibly illustrative. The marketing site does not implement student records, assessment delivery or recruitment operations.
 

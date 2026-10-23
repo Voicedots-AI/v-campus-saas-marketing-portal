@@ -34,7 +34,7 @@ export function Layout({modules,pages,children}) {
  },[location.pathname,location.hash]);
 
  return <>
-  <Helmet><title>v campus | Campus to Corporate AI</title><meta name="description" content="Connect AI resumes, interviews, competency assessment, career coaching and placement intelligence. Explore v campus for your institution."/></Helmet>
+  <Helmet><title>v campus | Campus to Corporate AI</title><meta name="description" content="360° AI Interview, Competency Analysis and Behavioural Insights for institutions and employers. Connect career readiness with evidence-based candidate evaluation."/></Helmet>
   <a className="skip" href="#main">Skip to content</a>
   <Link className="announcement announcement-promo" to="/book-demo" aria-label="Book a demo now"><span className="announcement-copy">Book a demo now</span><span className="announcement-arrow" aria-hidden="true">↗</span></Link>
   <Navbar ref={headerRef} modules={modules} pages={pages} onDemo={onDemo}/>
