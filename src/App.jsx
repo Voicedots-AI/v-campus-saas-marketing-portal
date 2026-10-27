@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { Layout } from './components/layout';
 import { HomePage } from './components/home-page';
 import { modules } from './data/modules';
@@ -9,7 +10,7 @@ import { EnquiryPage } from './components/enquiry-page';
 import { ModulePageLayout, NotFound } from './components/module-page-layout';
 
 export default function App(){
- return <Layout modules={modules} pages={pages}>{({onDemo,onPolicy})=><Routes>
+ return <><Layout modules={modules} pages={pages}>{({onDemo,onPolicy})=><Routes>
   <Route path="/" element={<HomePage onDemo={onDemo}/>}/>
   {pages.map(page=><Route key={page.path} path={page.path} element={<ModulePageLayout page={page} onDemo={onDemo}/>}/>)}
   {audiences.map(page=><Route key={page.path} path={page.path} element={<AudiencePage page={page}/>}/>)}
@@ -20,5 +21,5 @@ export default function App(){
   <Route path="/contact" element={<EnquiryPage key="contact" onPolicy={()=>onPolicy()}/>}/>
   <Route path="/book-demo" element={<EnquiryPage key="demo" demo onPolicy={()=>onPolicy()}/>}/>
   <Route path="*" element={<NotFound/>}/>
- </Routes>}</Layout>;
+ </Routes>}</Layout><Analytics/></>;
 }
