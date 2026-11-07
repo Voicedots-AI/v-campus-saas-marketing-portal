@@ -1,0 +1,57 @@
+{
+  "desktop": [
+    {
+      "columns": "314.6px 314.6px 314.6px 314.6px",
+      "modules": 8,
+      "overflow": false,
+      "roles": [
+        {
+          "name": "Institutions",
+          "path": "/for-institutions"
+        },
+        {
+          "name": "Placement Officers",
+          "path": "/solutions/placement-command-center"
+        },
+        {
+          "name": "Students",
+          "path": "/for-students"
+        },
+        {
+          "name": "Recruiters",
+          "path": "/for-employers"
+        }
+      ],
+      "width": 1440
+    }
+  ],
+  "destinations": [
+    {
+      "name": "Institutions",
+      "url": "http://127.0.0.1:5182/for-institutions",
+      "heading": "Make career readiness an institutional capability.",
+      "menuClosed": true
+    },
+    {
+      "name": "Placement Officers",
+      "url": "http://127.0.0.1:5182/solutions/placement-command-center",
+      "heading": "Give placement teams a connected view of progress",
+      "menuClosed": true
+    },
+    {
+      "name": "Students",
+      "url": "http://127.0.0.1:5182/for-students",
+      "heading": "Build the confidence that comes from preparation.",
+      "menuClosed": true
+    },
+    {
+      "name": "Recruiters",
+      "url": "http://127.0.0.1:5182/for-employers",
+      "heading": "Discover candidates through evidence that matters to the role.",
+      "menuClosed": true
+    }
+  ],
+  "mobileWidth": 480,
+  "escapeReturnsFocus": true,
+  "consoleErrors": 0
+}

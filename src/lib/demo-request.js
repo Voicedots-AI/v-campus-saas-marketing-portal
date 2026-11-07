@@ -32,11 +32,35 @@ export function demoPayload(values) {
   };
 }
 
-export async function sendDemoRequest(values, fetcher = fetch) {
+export function contactPayload(values) {
+  return {
+    _subject: 'v campus — contact enquiry',
+    _template: 'table',
+    name: values.get('fullName'),
+    email: values.get('email'),
+    Organization: values.get('organization'),
+    Designation: values.get('designation') || 'Not provided',
+    Phone: values.get('phone') || 'Not provided',
+    'Enquiry type': values.get('enquiryType'),
+    Message: values.get('requirements'),
+    'Contact consent': values.has('consent') ? 'Yes' : 'No',
+    'Product updates': values.has('marketing') ? 'Yes' : 'No',
+  };
+}
+
+export function sendDemoRequest(values, fetcher = fetch) {
+  return sendPayload(demoPayload(values), fetcher);
+}
+
+export function sendContactRequest(values, fetcher = fetch) {
+  return sendPayload(contactPayload(values), fetcher);
+}
+
+async function sendPayload(payload, fetcher) {
   const response = await fetcher(DEMO_ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(demoPayload(values)),
+    body: JSON.stringify(payload),
     signal: AbortSignal.timeout(20000),
   });
   const data = await response.json();

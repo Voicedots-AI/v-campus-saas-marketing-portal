@@ -34,3 +34,51 @@ export function ModuleShowcase({kind}) {
 export function ModuleJourney({design}) {
  return <div className="module-journey" aria-label="Module workflow"><span>{design.label}</span><ol>{design.steps.map((step,i)=><li key={step}><span>{String(i+1).padStart(2,'0')}</span>{step}</li>)}</ol><a href="#module-details">Explore the details ↓</a></div>;
 }
+
+const evidenceExamples = {
+ interview: ['From an answer to useful feedback', [
+  ['Question', 'How did you resolve competing requests in a team project?'],
+  ['Response excerpt', 'I listed the deadlines, checked dependencies with the team and proposed an order.'],
+  ['Rubric criterion', 'Problem solving: identifies constraints and explains a reasoned approach.'],
+  ['Feedback', 'The answer explains prioritization. Ask for the outcome and the trade-offs considered.'],
+ ]],
+ competency: ['Evidence before interpretation', [
+  ['Target role', 'Graduate software engineer'],
+  ['Demonstrated criterion', 'Explains constraints and a practical approach in the project response.'],
+  ['Further evidence needed', 'No example of resolving a disagreement has been assessed in this sample.'],
+  ['Reviewer next step', 'Explore collaboration in a follow-up. Missing evidence is not a low score.'],
+ ]],
+ coach: ['A plan that can be reviewed', [
+  ['Starting point', 'The first answer describes a task but leaves the individual contribution unclear.'],
+  ['Chosen practice', 'Prepare one situation, task, action and result example; adjust the schedule with the coach.'],
+  ['Reattempt evidence', 'The revised answer identifies the action taken. The result still needs supporting detail.'],
+  ['Next step', 'Review the feedback and choose further practice under institutional reattempt rules.'],
+ ]],
+ scorecard: ['A connected candidate record', [
+  ['Profile context', 'Graduate software engineer; project details provided by the participant.'],
+  ['Assessed evidence', 'An interview response demonstrates a structured approach to prioritization.'],
+  ['Outstanding evidence', 'Project impact and collaboration examples need further review.'],
+  ['Sharing context', 'Recipient access and export permissions depend on the configured sharing workflow.'],
+ ]],
+ placement: ['From a cohort trend to coordinated support', [
+  ['Cohort view', 'A placement officer reviews communication feedback for a sample department.'],
+  ['Support priority', 'Invite a mentor to review answer structure with participants who need support.'],
+  ['Follow-through', 'Compare practice participation and reassessment evidence before the next drive.'],
+  ['Outcome review', 'Track offers and confirmed joining separately from readiness indicators.'],
+ ]],
+ recruitment: ['A review trail through recruitment rounds', [
+  ['Role criteria', 'Problem solving, relevant technical knowledge and clear explanation.'],
+  ['Assessment round', 'Review candidate responses and record questions needing follow-up.'],
+  ['Interview round', 'Authorized reviewers add role context and discuss the evidence.'],
+  ['Selection review', 'People decide progression and record the outcome in the agreed workflow.'],
+ ]],
+};
+
+export function EvidenceExample({ kind }) {
+ const example = evidenceExamples[kind];
+ if (!example) return null;
+ return <section className="section evidence-example" aria-label="Illustrative workflow example">
+  <div><div className="eyebrow">ILLUSTRATIVE EXAMPLE</div><h2>{example[0]}</h2><p>Synthetic content showing how information connects. This is not a live assessment or candidate record.</p></div>
+  <ol>{example[1].map(([label, copy], i) => <li key={label}><span>0{i + 1}</span><div><h3>{label}</h3><p>{copy}</p></div></li>)}</ol>
+ </section>;
+}

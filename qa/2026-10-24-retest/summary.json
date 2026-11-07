@@ -1,0 +1,18 @@
+{
+  "domain": "https://vcampus.si",
+  "date": "2026-10-24",
+  "deploymentId": "dpl_4ZPKLxLJ1uu4rQsqEwSw82BWU3Uw",
+  "entry": "index-qz-VHwyv.js",
+  "routeViewportCases": 80,
+  "structureFailures": 0,
+  "productCopyItems": 153,
+  "missingProductCopy": [],
+  "automatedTests": {
+    "pass": 16,
+    "fail": 0
+  },
+  "legalApproval": "Deferred by owner; operational wording corrected",
+  "liveEmailsSent": 0,
+  "localEntry": "index-BtYYwBCr.js",
+  "faqAnswersPresent": 14
+}

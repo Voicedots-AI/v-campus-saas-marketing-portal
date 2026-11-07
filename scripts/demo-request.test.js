@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DEMO_ENDPOINT, DemoRequestError, demoPayload, sendDemoRequest } from '../src/lib/demo-request.js';
+import { DEMO_ENDPOINT, DemoRequestError, demoPayload, contactPayload, sendDemoRequest, sendContactRequest } from '../src/lib/demo-request.js';
 
 function enquiry() {
   const data = new FormData();
@@ -39,6 +39,23 @@ test('optional fields have readable defaults and marketing consent is opt-in', (
   assert.equal(payload['Solutions of interest'], 'Not specified');
   assert.equal(payload['Product updates'], 'Yes');
   assert.equal(payload['Contact consent'], 'No');
+});
+
+test('contact enquiries send the actual message and type to the same recipient', async () => {
+  const values = enquiry();
+  values.set('enquiryType', 'Employer participation');
+  const payload = contactPayload(values);
+  assert.equal(payload.Message, 'Discuss assessment workflows.');
+  assert.equal(payload['Enquiry type'], 'Employer participation');
+  assert.equal(payload._subject, 'v campus — contact enquiry');
+  assert.equal(payload['Contact consent'], 'Yes');
+  assert.equal(payload.Duration, undefined);
+  await sendContactRequest(values, async (url, options) => {
+    assert.equal(url, DEMO_ENDPOINT);
+    assert.deepEqual(JSON.parse(options.body), payload);
+    return Response.json({ success: 'true' });
+  });
+  await assert.rejects(sendContactRequest(values, async () => Response.json({ success: 'false' })));
 });
 
 test('request uses only the fixed recipient and preserves reply email', async () => {

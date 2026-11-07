@@ -1,6 +1,6 @@
 # v campus implementation checklist
 
-Updated: 23 October 2026
+Updated: 24 October 2026
 
 The local website implementation is complete. Verified local checks are recorded below; launch approvals and checks that require other devices/settings remain open. Feature descriptions are in [plan.md](plan.md), and evidence and testing limits are in [docs/verification.md](docs/verification.md).
 
@@ -57,12 +57,12 @@ The local website implementation is complete. Verified local checks are recorded
 - [x] Build About and the six-stage Implementation page.
 - [x] Build all 14 FAQ answers with an accessible Accordion and category filters.
 - [x] Build Resources with the supplied empty state and useful existing-page links; do not publish proposed articles.
-- [x] Build Contact and Demo UI-only forms with all supplied demo fields.
+- [x] Build Contact and Demo forms with all supplied fields and FormSubmit email delivery.
 - [x] Validate required fields, email, numeric inputs, date/time pairing and timezone selection.
 - [x] Require enquiry consent and keep optional marketing consent unchecked.
-- [x] Provide inline errors, a focusable summary, field focus and honest preview completion with continued editing.
-- [x] Preserve student/employer enquiry presets and link policy previews.
-- [x] Verify required/email/consent/date-time validation, valid preview completion, dialog focus trapping, Escape and focus return.
+- [x] Provide inline errors, a focusable summary, field focus, provider-confirmed submission status and retry/direct-email recovery.
+- [x] Preserve employer enquiry presets and link the policy dialogs; keep student participation institution-managed.
+- [x] Verify required/email/consent/date-time validation, provider response handling, dialog focus trapping, Escape and focus return.
 
 ## Phase 6 — Local quality and delivery
 
@@ -101,10 +101,10 @@ These are intentionally unticked; they cannot be supplied or approved on the use
 - [ ] Complete final user design/content review, including each product page and the experimental journey's scale/pacing.
 - [ ] Supply and approve final Privacy Notice, Terms of Use, Cookie Notice and verified business contact details.
 - [ ] Confirm real module availability, supported languages, integration scope and other operational claims before publication.
-- [x] Deploy to Vercel with user authorization, connect GitHub and verify SPA deep links and static video delivery. Production: https://v-campus-saas-marketing-portal.vercel.app.
-- [ ] Configure a custom domain if requested.
+- [x] Deploy to Vercel with user authorization, connect GitHub and verify SPA deep links and static video delivery. Production: https://vcampus.si.
+- [x] Configure the custom domain https://vcampus.si.
 
-Live form delivery, calendar booking, new article content and analytics are outside the agreed local UI-only scope. If requested, plan and integrate them separately rather than treating the preview as a live enquiry service.
+Contact and demo delivery use FormSubmit. Calendar booking, new article content and analytics remain outside the current implementation. Actual mailbox receipt, physical-device/accessibility checks and final legal/business approvals remain human acceptance tasks.
 
 ## Evidence and history
 
@@ -125,3 +125,22 @@ Historical phase-boundary approvals and superseded banner/animation experiments 
 - [x] Replace human photography in the homepage bento cards with abstract AI artwork using glass, data signals and connected platforms in the brand palette.
 
 - [x] Restore realistic human imagery for AI Interview Intelligence and Placement Command Center, retaining abstract Resume Intelligence artwork.
+
+## 24 October QA fixes
+
+- [x] Replace misleading no-transmission/preview wording with an accurate FormSubmit disclosure; final policies remain pending.
+- [x] Validate optional phone format, non-negative safe integer counts and future date/time in the chosen timezone.
+- [x] Use organization/team wording in shared product and FAQ conversion copy.
+- [x] Reconcile active scope and production links with the deployed custom domain.
+- [ ] Owner review and approval of final Privacy Notice, Terms of Use, Cookie Notice and verified business contact details (explicitly deferred by owner).
+
+
+## Changes plan execution — 7 November 2026
+
+- [x] Six homepage pillars, existing eight-module catalogue, improved organizational positioning.
+- [x] Interview/coach/competency/scorecard/placement/recruitment examples and copy.
+- [x] Audience-oriented illustrative dashboard views and qualified integration/governance content.
+- [x] Production build and 26 automated checks across existing forms, footer, SEO and new content.
+- [ ] Approved screenshots, policies, company contact details, articles and evidence-backed case studies.
+- [ ] Confirm optional innovation names, live product coverage and analytics configuration.
+- [ ] Browser visual/interaction QA, production deployment when requested, Search Console and host routing verification.

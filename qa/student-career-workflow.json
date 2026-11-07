@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "stagesTested": 11,
+      "manualSelection": true,
+      "keyboardHome": true,
+      "autoplay": true,
+      "pause": true
+    },
+    {
+      "overflow": false,
+      "stageClipping": false,
+      "stageCount": 11,
+      "width": 480
+    },
+    {
+      "overflow": false,
+      "stageClipping": false,
+      "stageCount": 11,
+      "width": 768
+    },
+    {
+      "overflow": false,
+      "stageClipping": false,
+      "stageCount": 11,
+      "width": 1024
+    },
+    {
+      "overflow": false,
+      "stageClipping": false,
+      "stageCount": 11,
+      "width": 1440
+    }
+  ],
+  "keyboardEndAndWrap": true,
+  "coachingDetailsToggle": true,
+  "consoleErrors": 0,
+  "reducedMotion": "Source guards present; OS preference was not changed",
+  "consoleFix": "Corrected duplicate homepage audience keys by using unique audience names."
+}

@@ -1,11 +1,13 @@
+import { COMPANY_NAME } from '../data/company';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { PageHead } from './page-head';
 import { Navbar } from './navbar';
 import { Footer } from './footer';
 import { Button } from './ui/button';
 import * as Dialog from './ui/dialog';
 import { X } from './brand-marks';
+import { DEMO_RECIPIENT } from '../lib/demo-request';
 
 export function Layout({modules,pages,children}) {
  const location=useLocation(),navigate=useNavigate();
@@ -34,7 +36,7 @@ export function Layout({modules,pages,children}) {
  },[location.pathname,location.hash]);
 
  return <>
-  <Helmet><title>v campus | Campus to Corporate AI</title><meta name="description" content="360° AI Interview, Competency Analysis and Behavioural Insights for institutions and employers. Connect career readiness with evidence-based candidate evaluation."/></Helmet>
+  {location.pathname==='/'&&<PageHead/>}
   <a className="skip" href="#main">Skip to content</a>
   <Link className="announcement announcement-promo" to="/book-demo" aria-label="Book a demo now"><span className="announcement-copy">Book a demo now</span><span className="announcement-arrow" aria-hidden="true">↗</span></Link>
   <Navbar ref={headerRef} modules={modules} pages={pages} onDemo={onDemo}/>
@@ -44,7 +46,7 @@ export function Layout({modules,pages,children}) {
    <Dialog.Portal><Dialog.Overlay/><Dialog.Content onCloseAutoFocus={event=>{event.preventDefault();const opener=openerRef.current;if(opener?.getClientRects().length)opener.focus();else headerRef.current?.querySelector('[data-nav-trigger]')?.focus()}}>
     <Dialog.Close className="dialog-close" aria-label="Close"><X/></Dialog.Close>
     <div className="eyebrow">V CAMPUS</div><Dialog.Title>{policy}</Dialog.Title>
-    <Dialog.Description>Final policy content is pending and will be added before launch. This local preview does not send or store enquiry data or use marketing cookies.</Dialog.Description>
+    <Dialog.Description>v campus is operated by {COMPANY_NAME}. Final {policy} content is awaiting approval. Contact and demo requests are sent through FormSubmit to {DEMO_RECIPIENT}. For questions about your enquiry, email this address.</Dialog.Description>
     <Dialog.Close asChild><Button variant="outline">Continue exploring</Button></Dialog.Close>
    </Dialog.Content></Dialog.Portal>
   </Dialog.Root>

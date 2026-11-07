@@ -1,0 +1,165 @@
+{
+  "method": "Whitespace-normalized text presence, with exact feature label/description pieces checked separately. This is content coverage, not a screenshot or byte-for-byte document comparison.",
+  "products": [
+    {
+      "path": "/platform",
+      "checks": 16,
+      "missingFromLive": [],
+      "differsFromOriginalPack": [
+        [
+          "headline",
+          "360° AI Interview, Competency Analysis and Behavioural Insights"
+        ],
+        [
+          "intro",
+          "v campus helps institutions guide career readiness and employers evaluate candidates. Bring interview evidence, competency analysis, behavioural insights and recruitment progress into one connected workflow."
+        ],
+        [
+          "cta",
+          "Explore Your Organization’s Workflow"
+        ]
+      ]
+    },
+    {
+      "path": "/solutions/ai-resume-intelligence",
+      "checks": 16,
+      "missingFromLive": [],
+      "differsFromOriginalPack": []
+    },
+    {
+      "path": "/solutions/ai-assessments",
+      "checks": 16,
+      "missingFromLive": [],
+      "differsFromOriginalPack": []
+    },
+    {
+      "path": "/solutions/ai-interviews",
+      "checks": 17,
+      "missingFromLive": [],
+      "differsFromOriginalPack": []
+    },
+    {
+      "path": "/solutions/competency-intelligence",
+      "checks": 21,
+      "missingFromLive": [],
+      "differsFromOriginalPack": []
+    },
+    {
+      "path": "/solutions/ai-career-coach",
+      "checks": 16,
+      "missingFromLive": [],
+      "differsFromOriginalPack": []
+    },
+    {
+      "path": "/solutions/candidate-scorecard",
+      "checks": 16,
+      "missingFromLive": [],
+      "differsFromOriginalPack": []
+    },
+    {
+      "path": "/solutions/placement-command-center",
+      "checks": 19,
+      "missingFromLive": [],
+      "differsFromOriginalPack": []
+    },
+    {
+      "path": "/solutions/recruitment-intelligence",
+      "checks": 16,
+      "missingFromLive": [],
+      "differsFromOriginalPack": []
+    }
+  ],
+  "audiences": [
+    {
+      "path": "/for-institutions",
+      "checks": 13,
+      "missingFromLive": []
+    },
+    {
+      "path": "/for-students",
+      "checks": 17,
+      "missingFromLive": []
+    },
+    {
+      "path": "/for-employers",
+      "checks": 11,
+      "missingFromLive": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is v campus?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "Who is it designed for?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "How does AI interview evaluation work?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "What competencies can be assessed?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "Does it assess personality or emotions?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "Can students receive personalized guidance?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "Does a readiness score guarantee placement?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "Does AI make hiring decisions?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "Can the platform support multiple departments or campuses?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "Can v campus connect with existing systems?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "Are multilingual interviews available?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "Can reports be downloaded or shared?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "What does the platform cost?",
+      "questionPresent": true,
+      "answerPresent": true
+    },
+    {
+      "question": "How do we begin?",
+      "questionPresent": true,
+      "answerPresent": true
+    }
+  ],
+  "links": {
+    "uniqueHrefs": 26,
+    "unresolvedRoutes": []
+  }
+}

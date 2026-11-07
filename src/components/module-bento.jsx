@@ -1,17 +1,25 @@
 import { Link } from 'react-router-dom';
 import { Card } from './ui/card';
 import { ArrowRight } from './brand-marks';
-import { modules } from '../data/modules';
-import pages from '../data/pages.json';
+import { careerPillars } from '../data/site-content';
 import './module-bento.css';
 
-const labels=['PREPARE WITH PURPOSE','UNDERSTAND YOUR STRENGTHS','BUILD CONFIDENCE','SEE THE WHOLE PICTURE','YOUR NEXT BEST STEP','EVIDENCE, CONNECTED','READINESS INTO ACTION','MAKE INFORMED DECISIONS'];
-const photos={0:'ai-resume-sculpture',2:'interview-practice',6:'placement-team'};
+const photos = {0: 'ai-resume-sculpture', 1: 'interview-practice', 5: 'placement-team'};
+const photoLabels = {0: 'From potential to a purposeful profile', 1: 'Practice today. Show up with confidence.', 5: 'A shared view. A clearer way forward.'};
 function ProductVisual({index}){
  if(index===1)return <div className="bento-assessment"><div className="bento-mini-heading">Your assessment journey <span>Sample</span></div>{['Aptitude & reasoning','Coding & SQL','Domain knowledge'].map((t,i)=><div className="bento-progress" key={t}><span>{t}</span><i><b style={{width:[78,62,86][i]+'%'}}/></i></div>)}<div className="bento-tags"><span>Think</span><span>Solve</span><span>Demonstrate</span></div></div>;
- if(index===3)return <div className="bento-competency"><svg viewBox="0 0 200 160" aria-hidden="true">{[1,.7,.4].map(n=><polygon key={n} points="100,12 165,48 165,115 100,150 35,115 35,48" transform={`translate(${100*(1-n)} ${80*(1-n)}) scale(${n})`} fill="none" stroke="#07325f22"/>)}<path d="M100 12V150M35 48l130 67M165 48 35 115" stroke="#07325f16"/><polygon points="100,25 150,57 135,106 100,131 49,106 61,62" fill="#086ffa25" stroke="#086ffa" strokeWidth="2"/></svg><div><strong>12 dimensions.</strong><span>A fuller picture of capability.</span><small>Illustrative profile</small></div></div>;
  if(index===4)return <div className="bento-coach"><span className="bento-spark">✦</span><small>AI CAREER COACH</small><strong>Small steps.<br/>Meaningful progress.</strong><p>Practise structured answers. Build a role-specific project.</p><span className="bento-coach-pill">Your development plan ↗</span></div>;
- if(index===5)return <div className="bento-score"><div className="bento-person"><span>AS</span><div><strong>Aarav Sharma</strong><small>Target role · Frontend Engineer</small></div><em>Sample profile</em></div><div className="bento-evidence">{[['Resume','Role relevance'],['Assessment','Problem solving'],['Interview','Communication']].map(([a,b])=><div key={a}><i>✓</i><strong>{a}</strong><small>{b}</small></div>)}</div><div className="bento-score-note"><span/> Evidence that tells a connected story.</div></div>;
  return <div className="bento-match"><small>FRONTEND ENGINEER</small><div className="bento-match-line"><span>Role</span><i>↔</i><span>Evidence</span></div><div className="bento-tags"><span>React projects</span><span>Problem solving</span><span>Interview insights</span></div><p>Explainable matches.<br/>Human decisions.</p></div>;
 }
-export function ModuleBento(){return <div className="module-bento">{modules.map(([name,desc],i)=><Card asChild key={name}><Link className={`bento-card bento-card-${i} ${photos[i]?'bento-photo-card':''}`} to={pages[i+1].path}>{photos[i]?<div className="bento-photo"><img src={`/images/${photos[i]}.webp`} alt="" width="1100" height="733" loading="lazy" decoding="async"/><span className="bento-photo-label">{i===0?'From potential to a purposeful profile':i===2?'Practice today. Show up with confidence.':'A shared view. A clearer way forward.'}</span></div>:<div className="bento-product" aria-hidden="true"><ProductVisual index={i}/></div>}<div className="bento-copy"><small>{labels[i]}</small><h3>{name}</h3><p>{desc}</p><span className="bento-explore">Explore module <ArrowRight/></span></div></Link></Card>)}</div>}
+
+export function ModuleBento() {
+ return <div className="module-bento">{careerPillars.map(([title, copy, to, label], i) =>
+  <Card asChild key={title}><Link className={`bento-card bento-card-${i}`} to={to}>
+   {photos[i] ? <div className="bento-photo"><img src={`/images/${photos[i]}.webp`} alt="" width="1100" height="733" loading="lazy" decoding="async"/><span className="bento-photo-label">{photoLabels[i]}</span></div>
+    : <div className="bento-product" aria-hidden="true"><ProductVisual index={i === 2 ? 1 : i === 3 ? 4 : 7}/></div>}
+   <div className="bento-copy"><small>0{i + 1} / {label}</small><h3>{title}</h3><p>{copy}</p>
+    <span className="bento-explore">Explore capability <ArrowRight size={18}/></span>
+   </div>
+  </Link></Card>
+ )}<Link className="career-catalogue-link" to="/platform">Explore all eight platform modules <ArrowRight size={18}/></Link></div>;
+}

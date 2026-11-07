@@ -1,37 +1,74 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Button } from './ui/button';
-import { ArrowRight, ChevronDown, Menu, X, Sparkles } from './brand-marks';
+import { ArrowRight, ChevronDown, Menu, X } from './brand-marks';
 
-const platformTabs=['Platform overview','Capabilities','Institutions & employers'];
-const solutionTabs=['All modules','Preparation','Evidence & coaching','Placement & recruitment'];
-const groups=[[0,1,2,3,4,5,6,7],[0,1,2],[3,4,5],[6,7]];
+// Each module has one home in navigation; overview and audience links stay separate.
+const solutionGroups = [
+ { name: 'Preparation', indices: [0, 1, 2] },
+ { name: 'Evidence & coaching', indices: [3, 4, 5] },
+ { name: 'Placement & recruitment', indices: [6, 7] }
+];
+const audienceLinks = [
+ ['For institutions', 'Coordinate preparation, competency development and placement progress.', '/for-institutions'],
+ ['For employers', 'Review candidate evidence and support structured human hiring decisions.', '/for-employers']
+];
+const solutionAudienceLinks = [
+ ['Institutions', 'Connect preparation, assessment and placement across your institution.', '/for-institutions'],
+ ['Placement Officers', 'Coordinate student readiness, recruitment drives and placement progress.', '/solutions/placement-command-center'],
+ ['Students', 'Explore preparation and development through your institution.', '/for-students'],
+ ['Recruiters', 'Review candidate evidence and coordinate human hiring decisions.', '/for-employers']
+];
+const companyLinks = [
+ ['About v campus', 'Our mission and approach to career readiness.', '/about'],
+ ['Implementation', 'Plan configuration, integrations and rollout.', '/implementation'],
+ ['Resources', 'Guidance for readiness and placement teams.', '/resources'],
+ ['Frequently asked questions', 'Answers about the platform and getting started.', '/#footer-faq'],
+ ['Contact us', 'Discuss adoption, partnerships or support.', '/contact']
+];
 
-export const Navbar=forwardRef(function Navbar({modules,pages,onDemo},forwardedRef){
- const [open,setOpen]=useState(null),[tab,setTab]=useState(0),[mobile,setMobile]=useState(false);const root=useRef(null),triggers=useRef({}),toggle=useRef(null),location=useLocation(),reduced=useReducedMotion();
- const close=()=>{setOpen(null);setMobile(false)};
- const show=name=>{setTab(0);setOpen(value=>value===name?null:name)};
- useEffect(()=>{close()},[location.pathname,location.hash]);
- useEffect(()=>{root.current?.querySelector('.nav-mega')?.scrollTo({top:0,behavior:'instant'})},[tab,open]);
- useEffect(()=>{const dismiss=e=>{if(e.type==='keydown'){if(e.key!=='Escape'||document.querySelector('[role=dialog]'))return;if(open){triggers.current[open]?.focus();setOpen(null)}else if(mobile){toggle.current?.focus();setMobile(false)}}else if(!root.current?.contains(e.target))close()};document.addEventListener('pointerdown',dismiss);document.addEventListener('keydown',dismiss);return()=>{document.removeEventListener('pointerdown',dismiss);document.removeEventListener('keydown',dismiss)}},[open,mobile]);
- const tabs=open==='Platform'?platformTabs:open==='Solutions'?solutionTabs:open==='Who we help'?['Institutions & employers']:['Company','Help & resources'];
- const items=open==='Solutions'?groups[tab]:(tab===0?[0,2,4,6]:groups[0]);
- const moduleLinks=indices=><div className="nav-module-grid">{indices.map(i=>{const [name,description,Icon]=modules[i];return <Link className="nav-module" to={pages[i+1].path} key={name} onClick={close}><span className={`nav-brand-icon nav-brand-${i%4}`}><Icon size={26}/></span><div><strong>{name}</strong><p>{description}</p></div><span className="nav-link-arrow" aria-hidden="true">↗</span></Link>})}</div>;
- return <header className="site-navbar" ref={node=>{root.current=node;if(typeof forwardedRef==='function')forwardedRef(node);else if(forwardedRef)forwardedRef.current=node}} onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))close()}}>
-  <Link to="/" aria-label="v campus home" onClick={close}><img src="/vcampus-logo.jpg" className="logo" width="768" height="282" alt="v campus — Campus to Corporate AI"/></Link>
-  <nav className={`site-nav-links ${mobile?'mobile-open':''}`} id="main-navigation" aria-label="Main navigation">
-   {['Platform','Solutions','Who we help','Company'].map(name=><button key={name} type="button" className={`nav-trigger ${open===name?'nav-trigger-active':''}`} data-nav-trigger ref={node=>triggers.current[name]=node} aria-expanded={open===name} aria-controls="primary-mega-panel" onClick={()=>show(name)} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setTab(0);setOpen(name);requestAnimationFrame(()=>root.current?.querySelector('.nav-category')?.focus())}}}>{name}<span className="nav-chevron"><ChevronDown/></span></button>)}
-
+export const Navbar = forwardRef(function Navbar({ modules, pages, onDemo }, forwardedRef) {
+ const [open, setOpen] = useState(null), [mobile, setMobile] = useState(false);
+ const root = useRef(null), triggers = useRef({}), toggle = useRef(null);
+ const location = useLocation(), reduced = useReducedMotion();
+ const close = () => { setOpen(null); setMobile(false); };
+ useEffect(() => { close(); }, [location.pathname, location.hash]);
+ useEffect(() => {
+  const dismiss = e => {
+   if (e.type === 'keydown') {
+    if (e.key !== 'Escape' || document.querySelector('[role=dialog]')) return;
+    if (open) { triggers.current[open]?.focus(); setOpen(null); }
+    else if (mobile) { toggle.current?.focus(); setMobile(false); }
+   } else if (!root.current?.contains(e.target)) close();
+  };
+  document.addEventListener('pointerdown', dismiss);
+  document.addEventListener('keydown', dismiss);
+  return () => { document.removeEventListener('pointerdown', dismiss); document.removeEventListener('keydown', dismiss); };
+ }, [open, mobile]);
+ const trigger = name => <button key={name} type="button" className={`nav-trigger ${open === name ? 'nav-trigger-active' : ''}`} data-nav-trigger ref={node => triggers.current[name] = node} aria-expanded={open === name} aria-controls={open === name ? 'primary-mega-panel' : undefined} onClick={() => setOpen(value => value === name ? null : name)} onKeyDown={e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(name); requestAnimationFrame(() => root.current?.querySelector('.nav-mega a')?.focus()); }
+ }}>{name}<span className="nav-chevron"><ChevronDown/></span></button>;
+ const renderLinks = links => <div className={`nav-role-grid ${open === 'Who we help' ? 'nav-buyer-grid' : 'company-nav-grid'}`}>
+  {links.map(([name, desc, to]) => <Link to={to} onClick={close} key={to}><strong>{name}</strong><p>{desc}</p><span className="nav-role-action">Explore <span aria-hidden="true">&rarr;</span></span></Link>)}
+ </div>;
+ return <header className="site-navbar" ref={node => { root.current = node; if (typeof forwardedRef === 'function') forwardedRef(node); else if (forwardedRef) forwardedRef.current = node; }} onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close(); }}>
+  <Link to="/" aria-label="v campus home" onClick={close}><img src="/vcampus-logo.jpg" className="logo" width="768" height="282" alt="v campus - Campus to Corporate AI"/></Link>
+  <nav className={`site-nav-links ${mobile ? 'mobile-open' : ''}`} id="main-navigation" aria-label="Main navigation">
+   <NavLink to="/platform" onClick={close}>Platform</NavLink>
+   {trigger('Solutions')}
+   {trigger('Who we help')}
+   <NavLink to="/blogs" onClick={close}>Blogs</NavLink>
+   {trigger('Company')}
   </nav>
-  <Button size="sm" className="nav-demo" onClick={()=>{close();onDemo()}}>Request a demo <span className="nav-demo-arrow"><ArrowRight/></span></Button>
-  <button type="button" className="nav-mobile-toggle" aria-label={mobile?'Close navigation':'Open navigation'} aria-expanded={mobile} aria-controls="main-navigation" ref={toggle} onClick={()=>{setMobile(v=>!v);setOpen(null)}}>{mobile?<X/>:<Menu/>}</button>
-  <AnimatePresence>{open&&<motion.div key="mega" id="primary-mega-panel" className={`nav-mega ${mobile?'nav-mega-mobile':''}`} role="region" aria-label={`${open} navigation`} initial={reduced?false:{opacity:0,y:-6}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-4}} transition={{duration:reduced?0:.18}}>
-   <div className="nav-category-rail" role="tablist" aria-label={`${open} categories`} aria-orientation="vertical">{tabs.map((name,i)=><button type="button" role="tab" className="nav-category" key={name} id={`nav-category-${i}`} aria-selected={tab===i} aria-controls="nav-category-content" tabIndex={tab===i?0:-1} onClick={()=>setTab(i)} onKeyDown={e=>{let next;if(e.key==='ArrowDown'||e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;if(next!==undefined){e.preventDefault();setTab(next);root.current?.querySelector(`#nav-category-${next}`)?.focus()}}}>{name}<span aria-hidden="true">↗</span></button>)}<div className="nav-rail-note"><span>Campus to Corporate AI</span><p>Every stage.<br/>One connected journey.</p></div></div>
-   <div id="nav-category-content" role="tabpanel" aria-labelledby={`nav-category-${tab}`} className="nav-category-content">
-    {open==='Platform'&&tab===0&&<div className="nav-platform-feature"><div className="nav-feature-copy"><span className="nav-feature-mark"><Sparkles size={34}/></span><div><small>THE V CAMPUS PLATFORM</small><h3>One ecosystem. Every next step.</h3><p>Connect AI interviews, competency analysis and behavioural insights for your organization.</p><Link to="/platform" onClick={close}>Explore the platform <span aria-hidden="true">→</span></Link></div></div><Link to="/#career-journey" className="nav-journey-card" onClick={close}><span>Campus to corporate,<br/>connected.</span><i aria-hidden="true">↗</i><small>Explore the journey</small></Link></div>}
-    {open==='Who we help'||(open==='Platform'&&tab===2)?<div className="nav-role-grid nav-buyer-grid">{[['Institutions','Coordinate AI interviews, competency development and placement progress.'],['Employers','Review interview evidence, competencies and behavioural insights with human oversight.']].map(([name,desc],i)=><Link to={['/for-institutions','/for-employers'][i]} onClick={close} key={name}><span className="nav-role-number">0{i+1}</span><strong>For {name.toLowerCase()}</strong><p>{desc}</p><span className="nav-role-action">Explore audience →</span></Link>)}</div>:open==='Company'?<div className="nav-role-grid company-nav-grid">{(tab===0?[["About v campus","Our mission, vision and approach to career readiness.","/about"],["Implementation","Shape a scope around your institution.","/implementation"],["Contact us","Discuss adoption, access, partnerships or support.","/contact"]]:[["Frequently asked questions","Answers about the platform, evidence and getting started.","/faq"],["Resources","Guidance for readiness and placement teams.","/resources"],["Book a demo","Explore your priorities in a 30 minute demonstration.","/book-demo"]]).map(([name,desc,to],i)=><Link to={to} onClick={close} key={to}><span className="nav-role-number">0{i+1}</span><strong>{name}</strong><p>{desc}</p><span className="nav-role-action">Explore →</span></Link>)}</div>:<>{open==='Solutions'&&<div className="nav-content-heading"><span>{solutionTabs[tab]}</span><Link to="/platform" onClick={close}>View the platform →</Link></div>}{moduleLinks(items)}</>}
-   </div><button type="button" className="nav-panel-close" aria-label="Close dropdown" onClick={()=>{triggers.current[open]?.focus();setOpen(null)}}>×</button>
+  <Button size="sm" className="nav-demo" onClick={() => { close(); onDemo(); }}>Request a demo <span className="nav-demo-arrow"><ArrowRight/></span></Button>
+  <button type="button" className="nav-mobile-toggle" aria-label={mobile ? 'Close navigation' : 'Open navigation'} aria-expanded={mobile} aria-controls="main-navigation" ref={toggle} onClick={() => { setMobile(v => !v); setOpen(null); }}>{mobile ? <X/> : <Menu/>}</button>
+  <AnimatePresence>{open && <motion.div key="mega" id="primary-mega-panel" className={`nav-mega nav-mega-simple ${mobile ? 'nav-mega-mobile' : ''}`} role="region" aria-label={`${open} navigation`} initial={reduced ? false : { opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .18 }}>
+   {open === 'Solutions' ? <><div className="nav-solution-groups">{solutionGroups.map(group => <section className="nav-solution-group" key={group.name} aria-label={group.name}>
+    <h2>{group.name}</h2>
+    {group.indices.map(i => { const [name, description, Icon] = modules[i]; return <Link className="nav-module" to={pages[i + 1].path} key={name} onClick={close}><span className={`nav-brand-icon nav-brand-${i % 4}`}><Icon size={26}/></span><div><strong>{name}</strong><p>{description}</p></div></Link>; })}
+   </section>)}</div><section className="nav-solution-audiences" aria-labelledby="solution-audiences-title"><h2 id="solution-audiences-title">Solutions for every role</h2>{renderLinks(solutionAudienceLinks)}</section></> : renderLinks(open === 'Who we help' ? audienceLinks : companyLinks)}
+   <button type="button" className="nav-panel-close" aria-label="Close dropdown" onClick={() => { triggers.current[open]?.focus(); setOpen(null); }}><X/></button>
   </motion.div>}</AnimatePresence>
  </header>;
 });

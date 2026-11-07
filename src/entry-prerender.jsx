@@ -1,0 +1,14 @@
+import { renderToString } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
+import App from './App';
+import pages from './data/pages.json';
+import { audiences } from './data/site-content';
+
+export const routes = ['/', ...pages.map(p => p.path), ...audiences.map(p => p.path), '/about', '/implementation', '/blogs', '/resources', '/contact', '/book-demo'];
+export function render(url) {
+  const context = {};
+  const body = renderToString(<HelmetProvider context={context}><StaticRouter location={url}><App/></StaticRouter></HelmetProvider>);
+  const { helmet } = context;
+  return { body, head: [helmet.title, helmet.meta, helmet.link, helmet.script].map(part => part.toString()).join('\n') };
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "date": "2026-10-23",
+    "time": "12:00",
+    "errors": "Please check 2 fields.\nPreferred demonstration date: Choose today or a future date in your selected timezone.\nContact consent: Please agree to enquiry contact consent to continue."
+  },
+  {
+    "date": "2026-10-25",
+    "time": "",
+    "errors": "Please check 2 fields.\nContact consent: Please agree to enquiry contact consent to continue.\nPreferred time: Add a time for your preferred date."
+  },
+  {
+    "date": "",
+    "time": "12:00",
+    "errors": "Please check 2 fields.\nContact consent: Please agree to enquiry contact consent to continue.\nPreferred demonstration date: Add a date for your preferred time."
+  },
+  {
+    "check": "negative fractional length",
+    "errors": "Please check 4 fields.\nFull name: Use 120 characters or fewer.\nNumber of campuses: Enter a whole number from 0 to 9,007,199,254,740,991.\nStudent or candidate volume: Enter a whole number from 0 to 9,007,199,254,740,991.\nContact consent: Please agree to enquiry contact consent to continue."
+  }
+]
