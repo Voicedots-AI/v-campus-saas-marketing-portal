@@ -44,7 +44,9 @@ test('the blog page is an honest empty state without fabricated articles',()=>{
 });
 
 test('legacy FAQ URLs redirect to the footer and Blogs has a route',()=>{
- const routes=App().props.children({onDemo:()=>{},onPolicy:()=>{}});
+ const layout=React.Children.toArray(App().props.children).find(child=>typeof child.props.children==='function');
+ assert.ok(layout);
+ const routes=layout.props.children({onDemo:()=>{},onPolicy:()=>{}});
  const entries=React.Children.toArray(routes.props.children);
  const faq=entries.find(entry=>entry.props.path==='/faq');
  assert.equal(faq.props.element.props.to,'/#footer-faq');

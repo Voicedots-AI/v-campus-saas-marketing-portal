@@ -82,3 +82,26 @@ export function EvidenceExample({ kind }) {
   <ol>{example[1].map(([label, copy], i) => <li key={label}><span>0{i + 1}</span><div><h3>{label}</h3><p>{copy}</p></div></li>)}</ol>
  </section>;
 }
+
+export function InterviewFormats() {
+ const formats = [
+  ['Mock interviews', 'Practise HR, technical and behavioural questions with feedback before the next attempt.'],
+  ['Role simulations', 'Use the job description to shape scenarios, questions and contextual follow-ups.'],
+  ['Live interviews', 'Support configured recruitment sessions with structured rubrics and evidence for authorized reviewers.'],
+ ];
+ return <section className="interview-formats" aria-label="Interview formats">
+  {formats.map(([name, copy]) => <article key={name}><h3>{name}</h3><p>{copy}</p></article>)}
+ </section>;
+}
+
+export function CoachSchedule() {
+ const activities = [
+  ['Monday · Review the feedback', 'Pick one competency to improve and identify the response evidence behind it.'],
+  ['Wednesday · Practise a revised answer', 'Work through an approved prompt. Use a concrete example to explain your contribution.'],
+  ['Friday · Reassess', 'Compare a new attempt against the same criterion and adjust the next week’s plan.'],
+ ];
+ return <section className="section coach-schedule" aria-labelledby="coach-schedule-title">
+  <div><div className="eyebrow">ILLUSTRATIVE PRACTICE SCHEDULE</div><h2 id="coach-schedule-title">A week from feedback to reassessment.</h2><p>The coach can suggest a schedule. Students can adjust it around their availability and institutional reattempt rules.</p></div>
+  <ol>{activities.map(([name, copy]) => <li key={name}><strong>{name}</strong><p>{copy}</p></li>)}</ol>
+ </section>;
+}

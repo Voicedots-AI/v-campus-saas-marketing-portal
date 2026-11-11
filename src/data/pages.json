@@ -6,18 +6,6 @@
     "intro": "v campus helps institutions guide career readiness and employers evaluate candidates. Bring interview evidence, competency analysis, behavioural insights and recruitment progress into one connected workflow.",
     "sections": [
       {
-        "heading": "A continuous cycle of development",
-        "paragraphs": [],
-        "features": [
-          "Discover — Capture career interests, skills and target roles.",
-          "Prepare — Develop resumes and practise for role expectations.",
-          "Assess — Evaluate knowledge, applied skills and demonstrated competencies.",
-          "Improve — Translate evidence into coaching and development priorities.",
-          "Connect — Align candidate profiles with employer requirements.",
-          "Advance — Track placement activity and continue reviewing development."
-        ]
-      },
-      {
         "heading": "The right view for every role",
         "paragraphs": [
           "Students access preparation and progress. Placement officers coordinate cohorts and drives. Institutional leaders review readiness and outcomes. Employers evaluate relevant candidate evidence. Assessment administrators and career coaches support structured delivery."
@@ -28,13 +16,6 @@
         "heading": "A profile that develops with the student",
         "paragraphs": [
           "Bring professional identity, assessment history, interview findings and development priorities into a connected candidate profile. Review how capabilities change across assessment rounds rather than relying on a single result."
-        ],
-        "features": []
-      },
-      {
-        "heading": "Work with your institutional environment",
-        "paragraphs": [
-          "Plan connections with student portals, ERP systems, employer portals, ATS and HRMS environments through approved integrations. Channel and integration availability are defined during solution scoping."
         ],
         "features": []
       },
@@ -75,12 +56,9 @@
         ],
         "features": [
           "AI Resume Builder — Organize candidate information into a clear professional structure.",
-          "Job Description Based Generation — Tailor emphasis to the requirements of a selected role.",
+          "Role-specific versions — Compare resume evidence against job requirements and tailor versions for different roles and employers.",
           "ATS Friendly Optimization — Review formatting and keyword alignment for applicant tracking workflows.",
-          "Resume and Job Match Analysis — Highlight relevant evidence and areas requiring attention.",
-          "Resume Quality Review — Improve clarity, relevance and the presentation of measurable contributions.",
-          "Career Specific Versions — Prepare targeted versions for different roles, industries and employers.",
-          "AI Content Enhancement — Refine language using candidate supplied information without inventing credentials.",
+          "Content and quality review — Refine wording and clarify measurable contributions using candidate-supplied evidence.",
           "Export and Sharing — Prepare resumes in PDF or DOCX for recruitment workflows."
         ]
       },
@@ -107,12 +85,10 @@
         "heading": "Assess capabilities across multiple contexts",
         "paragraphs": [],
         "features": [
-          "Knowledge — Review subject understanding and relevant fundamentals.",
-          "Reasoning — Explore logical and analytical thinking.",
-          "Problem Solving — Evaluate approaches to practical, role-based problems.",
+          "Subject and domain knowledge — Review fundamentals and concepts relevant to the target job family.",
+          "Reasoning and problem solving — Explore how candidates analyze practical problems and explain an approach.",
           "Situational Judgment — Examine decisions in realistic workplace scenarios.",
           "Coding — Assess programming capability through coding tasks.",
-          "Domain Assessment — Explore knowledge relevant to the target job family.",
           "Technical Interviews — Review understanding, application and explanation.",
           "Practical Tasks — Evaluate task performance and the resulting work."
         ]
@@ -143,45 +119,22 @@
     "intro": "Help students practise realistic interviews while giving institutional teams structured evidence of performance. Connect questions, follow-ups, evaluation and coaching in one workflow.",
     "sections": [
       {
-        "heading": "An interview shaped around the role",
+        "heading": "Set up the session and review permissions",
         "paragraphs": [
-          "Start with the candidate resume and target job role. Generate an interview blueprint, conduct a voice or video session and use contextual follow-ups to explore responses in greater depth."
+          "Configure voice or video delivery and confirm supported languages before rollout. Use the candidate’s resume to ground follow-up questions in their experience."
         ],
         "features": [
-          "Resume and job description based questions.",
-          "Technical, domain, HR and behavioural interview formats.",
-          "Scenario based questions that explore judgment and application.",
-          "Adaptive follow-ups informed by candidate responses.",
-          "Multilingual interview experiences, subject to configured language support.",
-          "Structured scoring against defined evaluation rubrics.",
-          "Consent based recording and immediate AI feedback.",
-          "Practice pathways and support for live recruitment workflows."
+          "Adaptive follow-ups — Ask about reasoning or trade-offs based on the response.",
+          "Consent-based recording — Confirm who may record, view and use interview evidence."
         ]
       },
       {
         "heading": "Feedback students can use",
         "paragraphs": [
-          "Bring relevant response evidence into competency reports. Show what was demonstrated, where responses were incomplete and which areas deserve further practice. Connect feedback with targeted coaching and reassessment."
-        ],
-        "features": []
-      },
-      {
-        "heading": "Evidence for reviewers",
-        "paragraphs": [
+          "Bring relevant response evidence into competency reports. Show what was demonstrated, where responses were incomplete and which areas deserve further practice. Connect feedback with targeted coaching and reassessment.",
           "AI findings support human evaluation. Reviewers retain responsibility for interpreting interview evidence and making selection decisions."
         ],
         "features": []
-      },
-      {
-        "heading": "Prepare for the role, then examine the evidence",
-        "paragraphs": [
-          "Use role requirements to focus HR, technical, domain and situational practice. Contextual follow-ups explore how a candidate reached an answer; reviewers can interpret the response against the relevant criteria."
-        ],
-        "features": [
-          "Role alignment — Connect job requirements to interview topics and competency criteria.",
-          "Evidence review — Bring the question, answer, rubric and reviewer observations into the same discussion.",
-          "Delivery scope — Confirm available practice and live-interview workflows, languages and interview formats for your deployment."
-        ]
       }
     ],
     "cta": "Experience an AI Interview Demonstration",
@@ -215,7 +168,8 @@
       {
         "heading": "A transparent evidence trail",
         "paragraphs": [
-          "Follow the progression from question to response, contextual follow-up, evidence identification, rubric based evaluation and report. Findings distinguish demonstrated capability, partial demonstration and insufficient evidence."
+          "Follow the progression from question to response, contextual follow-up, evidence identification, rubric based evaluation and report. Findings distinguish demonstrated capability, partial demonstration and insufficient evidence.",
+          "Distinguish criteria that have yet to be assessed from demonstrated development needs."
         ],
         "features": []
       },
@@ -226,17 +180,6 @@
           "Behavioural intelligence refers to evidence in candidate responses. It does not infer personality, emotions or inherent potential from appearance or voice."
         ],
         "features": []
-      },
-      {
-        "heading": "Read the evidence behind an indicator",
-        "paragraphs": [
-          "A readiness indicator needs a target role, assessment context and supporting evidence. Review which criteria were demonstrated, where further assessment is needed and what may have changed since an earlier attempt."
-        ],
-        "features": [
-          "Transparent criteria — Explain how observed responses relate to the competency rubric.",
-          "Missing evidence — Distinguish an unassessed criterion from a demonstrated development need.",
-          "Human interpretation — Review the context before planning support or evaluating a candidate."
-        ]
       }
     ],
     "cta": "Explore the Competency Framework",
@@ -250,27 +193,16 @@
     "intro": "Turn assessment findings into focused development. v campus connects coaching with interview evidence, target job requirements and the student’s development history.",
     "sections": [
       {
-        "heading": "From interview evidence to a focused plan",
+        "heading": "When coaching starts",
         "paragraphs": [
-          "When an AI Avatar Interview is complete, show the student their score and competency evidence. If the result is below the institution’s configured coaching threshold, offer an AI Coach conversation. The student chooses whether to accept the invitation.",
-          "Use the nine connected screens to make the next step clear, from interview completion through coaching, practice, reattempts and a contextual readiness view."
+          "When an AI Avatar Interview is complete, show the student their score and competency evidence. If the result is below the institution’s configured coaching threshold, offer an AI Coach conversation. The student chooses whether to accept the invitation."
         ],
-        "features": [
-          "01 · AI Avatar Interview Completion — Bring the finished interview and its feedback into the student’s journey.",
-          "02 · Interview Score & Competency Analysis — Explain demonstrated strengths and improvement areas against a clear rubric.",
-          "03 · AI Coach Invitation — Offer a coach conversation below the institution’s configured threshold; coaching is optional.",
-          "04 · Personalized Improvement Plan — Discuss the student’s goals and choose practical development priorities.",
-          "05 · Daily Coaching Schedule — Suggest a routine around the student’s availability, which they can adjust.",
-          "06 · Learning Resources & Practice — Recommend syllabus-linked resources, approved questions, technical exercises, communication practice and mock interviews.",
-          "07 · Interview Reattempts — Let students schedule up to three attempts under institutional rules.",
-          "08 · Daily Progress & Performance — Record completed practice and compare competency evidence after each reattempt.",
-          "09 · Placement Readiness & Achievement — Show the starting score, improvement activities, reattempt results and current readiness in context."
-        ]
+        "features": []
       },
       {
         "heading": "Ground coaching in the student’s study and target role",
         "paragraphs": [
-          "Connect coaching suggestions to the student’s interview assessment, syllabus and topics, question bank, and placement-drive or role requirements. The relevant data and integrations depend on institutional configuration."
+          "The practice activities available to students depend on the sources and integrations their institution configures."
         ],
         "features": [
           "Interview assessment — Use the questions, responses and competency feedback to choose a useful next practice activity.",
@@ -282,28 +214,16 @@
       {
         "heading": "Make feedback clear, specific and evidence based",
         "paragraphs": [
-          "Use transparent scoring rubrics for technical knowledge, problem solving, communication, domain knowledge and answer quality. Explain what evidence supports each feedback point. Do not infer personality or emotional traits."
+          "Feedback links to a rubric and the relevant response evidence. Reviewers can distinguish a gap in technical or domain knowledge from a gap in reasoning, communication or answer completeness."
         ],
-        "features": [
-          "Technical knowledge — Review role-relevant concepts and explanations.",
-          "Problem solving — Consider the student’s approach, reasoning and explanation.",
-          "Communication — Give actionable feedback on clarity and answer structure.",
-          "Domain knowledge — Relate responses to the relevant subject or role.",
-          "Answer quality — Review completeness and supporting examples against the rubric."
-        ]
+        "features": []
       },
       {
         "heading": "Track improvement while keeping placement decisions human",
         "paragraphs": [
-          "Bring the initial interview score, completed improvement activities and results from each reattempt into one progress view. Students can review their development; placement teams can use readiness information to plan support.",
-          "Readiness does not automatically determine eligibility for a placement drive. Institutions remain responsible for eligibility rules and placement decisions."
+          "Compare the original interview with later attempts against the same criteria. Institutions can configure up to three reattempts and use the results to plan support. Placement eligibility remains an institutional decision."
         ],
-        "features": [
-          "Student control — Invite students to choose or adjust their goals and daily schedule.",
-          "Up to three reattempts — Apply institution-defined rules and show competency comparisons after each attempt.",
-          "Progress in context — Distinguish practice activity, assessment evidence and placement outcomes.",
-          "Human oversight — Use readiness to inform support, not to make an automatic eligibility or placement decision."
-        ]
+        "features": []
       }
     ],
     "cta": "Discover Personalized Career Coaching",
@@ -340,20 +260,10 @@
       {
         "heading": "Interpret scores with context",
         "paragraphs": [
-          "Readiness indicators summarize evidence against defined criteria. Review the underlying findings and assessment context; a score is not a guarantee of employment or a measure of a person’s potential."
+          "Readiness indicators summarize evidence against defined criteria. Review the underlying findings and assessment context; a score is not a guarantee of employment or a measure of a person’s potential.",
+          "Distinguish assessed responses, participant-provided information and separately verified records when interpreting a score."
         ],
         "features": []
-      },
-      {
-        "heading": "A profile that develops with the participant",
-        "paragraphs": [
-          "Connect academic context, projects, role targets, interview evidence and coaching history. Compare assessment rounds without presenting practice activity as a verified achievement."
-        ],
-        "features": [
-          "Role-specific view — Review relevant evidence and outstanding questions for the target role.",
-          "Sharing scope — Discuss participant consent, authorized recipients and configured export permissions.",
-          "Evidence status — Distinguish assessed responses, participant-provided information and any separately verified records."
-        ]
       }
     ],
     "cta": "Explore the Candidate Scorecard",
@@ -397,21 +307,10 @@
       {
         "heading": "Turn visibility into coordinated action",
         "paragraphs": [
-          "Plan preparation campaigns, prioritize candidate support and review curriculum related insights. Share configurable alerts and PDF or Excel reports with authorized stakeholders.",
+          "Plan preparation campaigns, assign mentor follow-up and review curriculum-related findings. Share configurable alerts and PDF or Excel reports with authorized stakeholders.",
           "Predictive readiness indicators are for planning and require validation against outcomes and monitoring for fairness. They do not determine access to opportunities or guarantee placement."
         ],
         "features": []
-      },
-      {
-        "heading": "Coordinate support before the next drive",
-        "paragraphs": [
-          "Use department and batch views to identify preparation needs, assign appropriate mentor follow-up and review progress before upcoming recruitment activity. Keep participation, assessment evidence and confirmed placement outcomes distinct."
-        ],
-        "features": [
-          "Placement officers — Track drives, participation, pending actions and offers.",
-          "Institutional leaders — Review cohort trends and intervention priorities in context.",
-          "Mentors — Follow development plans and reassessment evidence with authorized access."
-        ]
       }
     ],
     "cta": "View the Placement Command Center",
@@ -434,7 +333,7 @@
           "Candidate discovery and talent pool management.",
           "Recruiter shortlist support with transparent matching reasons.",
           "Campaign management and automated invitations.",
-          "Recruiter workspace and multi interviewer review.",
+          "Multi-interviewer review — Coordinate reviewer access and keep their notes with the relevant recruitment round.",
           "Recruitment analytics across the selection process.",
           "ATS and HRMS integration, subject to agreed scope."
         ]
@@ -449,20 +348,10 @@
       {
         "heading": "Support more focused evaluation",
         "paragraphs": [
-          "Give recruiters a consistent place to review profiles, interview findings and assessment results. Use human review to consider role context and information that an automated assessment may not capture."
+          "Give recruiters a consistent place to review profiles, interview findings and assessment results. Use human review to consider role context and information that an automated assessment may not capture.",
+          "Authorized reviewers decide shortlisting and progression through each round."
         ],
         "features": []
-      },
-      {
-        "heading": "Keep every round connected",
-        "paragraphs": [
-          "Coordinate candidate review across assessment, interview, shortlist discussion and offer stages. Discuss scheduling, invitations and interviewer access as part of the agreed deployment."
-        ],
-        "features": [
-          "Recruiter workspace — Review role requirements alongside consented candidate evidence.",
-          "Round-by-round review — Preserve the context of reviewer notes and outstanding questions.",
-          "Accountable progression — People decide shortlisting and selection; AI supports review."
-        ]
       }
     ],
     "cta": "Discuss Your Recruitment Workflow",

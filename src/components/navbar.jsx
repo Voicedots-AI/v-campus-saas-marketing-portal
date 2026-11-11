@@ -2,9 +2,14 @@ import { forwardRef, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Button } from './ui/button';
-import { ArrowRight, ChevronDown, Menu, X } from './brand-marks';
+import { ArrowRight, ChevronDown, Menu, Sparkles, X } from './brand-marks';
 
-// Each module has one home in navigation; overview and audience links stay separate.
+const studio = 'AI Studio';
+const studioLinks = [
+ ['AI Interview', 'Explore mock and live interviews, role simulations and assessment evidence.', '/solutions/ai-interviews'],
+ ['AI Career Coach', 'See how feedback becomes a practice schedule and reassessment plan.', '/solutions/ai-career-coach'],
+ ['Career Intelligence', 'Explore CareerTwin, ReadyScore, CareerPass and role alignment.', '/career-intelligence']
+];
 const solutionGroups = [
  { name: 'Preparation', indices: [0, 1, 2] },
  { name: 'Evidence & coaching', indices: [3, 4, 5] },
@@ -46,9 +51,9 @@ export const Navbar = forwardRef(function Navbar({ modules, pages, onDemo }, for
   document.addEventListener('keydown', dismiss);
   return () => { document.removeEventListener('pointerdown', dismiss); document.removeEventListener('keydown', dismiss); };
  }, [open, mobile]);
- const trigger = name => <button key={name} type="button" className={`nav-trigger ${open === name ? 'nav-trigger-active' : ''}`} data-nav-trigger ref={node => triggers.current[name] = node} aria-expanded={open === name} aria-controls={open === name ? 'primary-mega-panel' : undefined} onClick={() => setOpen(value => value === name ? null : name)} onKeyDown={e => {
+ const trigger = name => <button key={name} type="button" className={`nav-trigger ${open === name ? 'nav-trigger-active' : ''}${name === studio ? ' nav-ai-studio' : ''}`} data-nav-trigger ref={node => triggers.current[name] = node} aria-expanded={open === name} aria-controls={open === name ? 'primary-mega-panel' : undefined} onClick={() => setOpen(value => value === name ? null : name)} onKeyDown={e => {
   if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(name); requestAnimationFrame(() => root.current?.querySelector('.nav-mega a')?.focus()); }
- }}>{name}<span className="nav-chevron"><ChevronDown/></span></button>;
+ }}>{name === studio && <Sparkles size={16}/>}<span>{name}</span><span className="nav-chevron"><ChevronDown/></span></button>;
  const renderLinks = links => <div className={`nav-role-grid ${open === 'Who we help' ? 'nav-buyer-grid' : 'company-nav-grid'}`}>
   {links.map(([name, desc, to]) => <Link to={to} onClick={close} key={to}><strong>{name}</strong><p>{desc}</p><span className="nav-role-action">Explore <span aria-hidden="true">&rarr;</span></span></Link>)}
  </div>;
@@ -56,6 +61,7 @@ export const Navbar = forwardRef(function Navbar({ modules, pages, onDemo }, for
   <Link to="/" aria-label="v campus home" onClick={close}><img src="/vcampus-logo.jpg" className="logo" width="768" height="282" alt="v campus - Campus to Corporate AI"/></Link>
   <nav className={`site-nav-links ${mobile ? 'mobile-open' : ''}`} id="main-navigation" aria-label="Main navigation">
    <NavLink to="/platform" onClick={close}>Platform</NavLink>
+   {trigger(studio)}
    {trigger('Solutions')}
    {trigger('Who we help')}
    <NavLink to="/blogs" onClick={close}>Blogs</NavLink>
@@ -64,7 +70,7 @@ export const Navbar = forwardRef(function Navbar({ modules, pages, onDemo }, for
   <Button size="sm" className="nav-demo" onClick={() => { close(); onDemo(); }}>Request a demo <span className="nav-demo-arrow"><ArrowRight/></span></Button>
   <button type="button" className="nav-mobile-toggle" aria-label={mobile ? 'Close navigation' : 'Open navigation'} aria-expanded={mobile} aria-controls="main-navigation" ref={toggle} onClick={() => { setMobile(v => !v); setOpen(null); }}>{mobile ? <X/> : <Menu/>}</button>
   <AnimatePresence>{open && <motion.div key="mega" id="primary-mega-panel" className={`nav-mega nav-mega-simple ${mobile ? 'nav-mega-mobile' : ''}`} role="region" aria-label={`${open} navigation`} initial={reduced ? false : { opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .18 }}>
-   {open === 'Solutions' ? <><div className="nav-solution-groups">{solutionGroups.map(group => <section className="nav-solution-group" key={group.name} aria-label={group.name}>
+   {open === studio ? renderLinks(studioLinks) : open === 'Solutions' ? <><div className="nav-solution-groups">{solutionGroups.map(group => <section className="nav-solution-group" key={group.name} aria-label={group.name}>
     <h2>{group.name}</h2>
     {group.indices.map(i => { const [name, description, Icon] = modules[i]; return <Link className="nav-module" to={pages[i + 1].path} key={name} onClick={close}><span className={`nav-brand-icon nav-brand-${i % 4}`}><Icon size={26}/></span><div><strong>{name}</strong><p>{description}</p></div></Link>; })}
    </section>)}</div><section className="nav-solution-audiences" aria-labelledby="solution-audiences-title"><h2 id="solution-audiences-title">Solutions for every role</h2>{renderLinks(solutionAudienceLinks)}</section></> : renderLinks(open === 'Who we help' ? audienceLinks : companyLinks)}

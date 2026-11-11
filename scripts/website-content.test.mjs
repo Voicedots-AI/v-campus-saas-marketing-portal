@@ -51,11 +51,25 @@ test('governance belongs on implementation and is linked from platform', async (
  assert.match(await read('platform'), /href="\/implementation#governance"/);
 });
 
-test('homepage includes all twelve innovations with unique decorative SVG patterns', async () => {
+test('homepage highlights three distinct career intelligence capabilities', async () => {
  const html = await read('');
- assert.equal((html.match(/class="innovation-card"/g) || []).length, 12);
- for (const name of ['CareerTwin','ReadyScore','InterviewIQ','CoachAI','PlacementIQ','CareerPass','Job Description-to-Interview Intelligence','AI Skill Gap Forecasting','Multilingual Interview Coach','Recruiter Simulation Studio','Faculty &amp; Mentor Intervention Engine','Career Outcome Intelligence']) assert.ok(html.includes(name), name);
+ const innovations = html.match(/<section id="career-innovations"[\s\S]*?<\/section>/)?.[0];
+ assert.ok(innovations);
+ assert.equal((innovations.match(/class="innovation-card"/g) || []).length, 3);
+ for (const name of ['CareerTwin','ReadyScore','CareerPass']) assert.ok(innovations.includes(name), name);
  const ids = [...html.matchAll(/<pattern id="([^"]+)"/g)].map(match=>match[1]);
  assert.equal(ids.length, new Set(ids).size);
- assert.match(html, /verification processes and automation scope depend on the agreed deployment/);
+ assert.match(innovations, /Verification and sharing depend on the agreed deployment/);
+ assert.match(html, /class="feature-ribbon"(?:(?!<\/section>)[\s\S])*href="\/implementation"(?:(?!<\/section>)[\s\S])*<\/section><\/main><footer/);
+ assert.doesNotMatch(html, /class="ribbon-lanes"|id="approach"|class="student-journey-deep-dive"/);
+});
+
+test('AI Studio destinations render distinct content at their canonical routes', async () => {
+ const home = await read('');
+ assert.match(home, /class="nav-trigger [^"]*nav-ai-studio"[^>]*>[\s\S]*?<span>AI Studio<\/span>/);
+ assert.match(await read('solutions/ai-interviews'), /class="interview-formats"/);
+ assert.match(await read('solutions/ai-career-coach'), /id="coach-schedule-title"/);
+ const career = await read('career-intelligence');
+ assert.match(career, /rel="canonical" href="https:\/\/vcampus\.si\/career-intelligence"/);
+ for (const capability of ['CareerTwin', 'ReadyScore', 'CareerPass', 'Role alignment']) assert.ok(career.includes(capability), capability);
 });

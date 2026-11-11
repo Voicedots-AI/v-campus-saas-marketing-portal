@@ -2,24 +2,6 @@
 .student-journey-heading{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;margin-bottom:32px}
 .student-journey-heading h2{max-width:720px;margin:14px 0 0;color:var(--brand-navy);font-size:clamp(29px,3.5vw,44px);line-height:1.14;letter-spacing:-1.6px}
 .student-journey-heading>p{max-width:440px;margin:0 0 3px;color:var(--muted-foreground);font-size:14px;line-height:1.8}
-.student-journey-phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #dce7f1;border-radius:15px;background:#ffffffd9;overflow:hidden}
-.student-journey-phase{min-width:0;padding:24px 23px 21px}
-.student-journey-phase+.student-journey-phase{border-left:1px solid #e0e9f2}
-.student-phase-heading{display:flex;gap:13px;align-items:flex-start;min-height:77px;padding-bottom:18px;border-bottom:1px solid #e8eef4}
-.student-phase-heading>span{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#e8f1ff;color:#075ed4;font-size:11px;font-weight:700}
-.student-phase-heading small,.student-journey-context small{display:block;color:#68809a;font-size:8px;letter-spacing:1.2px;font-weight:700}
-.student-phase-heading h3{margin:7px 0 0;color:#07325f;font-size:17px;line-height:1.35;letter-spacing:-.35px}
-.student-journey-phase ol{list-style:none;display:grid;gap:0;margin:0;padding:0}
-.student-journey-phase li{display:grid;grid-template-columns:27px minmax(0,1fr);gap:10px;padding:17px 0;border-bottom:1px solid #edf1f5}
-.student-journey-phase li:last-child{border-bottom:0;padding-bottom:3px}
-.student-step-number{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#edf7f3;color:#24825b;font-size:9px;font-weight:700}
-.student-journey-phase h4{margin:1px 0 5px;color:#143858;font-size:12px;line-height:1.45;font-weight:650}
-.student-journey-phase li p{margin:0;color:#667d93;font-size:10px;line-height:1.7}
-.student-journey-context{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.student-journey-deep-dive{margin-top:20px;border:1px solid var(--border);border-radius:10px;background:var(--background);overflow:hidden}
-.student-journey-deep-dive>summary{display:flex;justify-content:space-between;gap:18px;min-height:60px;padding:20px 22px;color:var(--brand-navy);font-size:13px;line-height:1.6;font-weight:550;list-style:none}.student-journey-deep-dive>summary::-webkit-details-marker{display:none}.student-journey-deep-dive>summary>span{color:var(--primary);font-size:18px}.student-journey-deep-dive[open]>summary>span{transform:rotate(45deg)}.student-journey-deep-dive .student-journey-phases{border:0;border-top:1px solid var(--border);border-radius:0}
-.student-journey-context>div{padding:15px 17px;background:#fff;border:1px solid #e1eaf2;border-radius:9px}
-.student-journey-context p{margin:7px 0 0;color:#34516d;font-size:10px;line-height:1.7}
 .student-journey-link{display:inline-flex;align-items:center;gap:11px;margin-top:21px;color:#075ed4;font-size:12px;font-weight:650}
 .student-journey-link:focus-visible{outline:2px solid #086ffa;outline-offset:5px;border-radius:2px}
 .hero-feature-banner>.hero-journey-teaser{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:22px;padding:18px 24px;background:linear-gradient(100deg,#f5f9ff,#f5fbf8);border-top:1px solid #dce7f2}
@@ -30,5 +12,5 @@
 .hero-journey-copy strong i{padding-inline:5px;color:#2da556;font-style:normal}
 .hero-journey-copy>span{color:#5d748b;font-size:10px;line-height:1.6}
 .hero-feature-banner>.hero-journey-teaser>.hero-journey-action{display:flex;align-items:center;gap:8px;margin:0;flex:0 0 auto;font-size:10px}
-@media(max-width:900px){.student-journey-heading{grid-template-columns:1fr;gap:13px}.student-journey-phases{grid-template-columns:1fr}.student-journey-phase+.student-journey-phase{border-left:0;border-top:1px solid #e0e9f2}.student-phase-heading{min-height:0}.student-journey-context{grid-template-columns:1fr}}
-@media(max-width:700px){.hero-feature-banner>.hero-journey-teaser{flex-direction:column;align-items:flex-start;gap:11px;padding:17px 22px}.hero-journey-copy strong{font-size:13px}.student-journey-heading h2{font-size:31px;letter-spacing:-1px}.student-journey-phase{padding:19px 18px}.student-journey-phase li{padding:14px 0}.student-journey-phase li p{font-size:11px}.student-journey-context{gap:8px}.student-journey-context>div{padding:13px 15px}}
+@media(max-width:900px){.student-journey-heading{grid-template-columns:1fr;gap:13px}}
+@media(max-width:700px){.hero-feature-banner>.hero-journey-teaser{flex-direction:column;align-items:flex-start;gap:11px;padding:17px 22px}.hero-journey-copy strong{font-size:13px}.student-journey-heading h2{font-size:31px;letter-spacing:-1px}}
