@@ -14,13 +14,20 @@ test('student career workflow presents all eleven stages in order with playback 
  assert.match(html,/Pause workflow animation/);
  assert.match(html,/Illustrative journey/);
 });
-test('homepage presents six linked capabilities and keeps video before dashboard', async () => {
+test('homepage presents six linked capabilities without the video', async () => {
  const html = await read('');
- const cards = (html.match(/<a\b[^>]*>/g) || []).filter(tag => /class="[^"]*\bbento-card\b[^"]*"/.test(tag));
- const links = cards.map(tag => tag.match(/href="([^"]+)"/));
- assert.equal(links.length, 6);
+ const cards = [...html.matchAll(/<article class="feature-bento__card"[^>]*>([\s\S]*?)<\/article>/g)];
+ assert.equal(cards.length, 6);
+ assert.match(cards[0][0], /data-span="2"/);
+ assert.match(cards[0][1], /href="\/solutions\/ai-career-coach"/);
+ assert.ok(cards.every(([, card]) => !card.includes('href="/solutions/ai-resume-intelligence"')));
+ const links = cards.map(([, card]) => {
+  const matches = [...card.matchAll(/<a class="feature-bento__link" href="([^"]+)"/g)];
+  assert.equal(matches.length, 1);
+  return matches[0];
+ });
  for (const [, href] of links) assert.match(await read(href.slice(1)), /<h1[\s>]/);
- assert.ok(html.indexOf('sales-video-section') < html.indexOf('dashboard-preview'));
+ assert.doesNotMatch(html, /class="sales-video-section"/);
  assert.match(html, /360° AI Interview/);
  assert.doesNotMatch(html, /href="\/for-students"/);
 });
@@ -37,13 +44,13 @@ test('platform and implementation pages explain qualified integration scope', as
  assert.match(await read('implementation'), /participant consent/);
 });
 
-test('dashboard exposes five role tabs and labels demo records', async () => {
+test('homepage displays a dashboard image with side controls and no bottom toolbar', async () => {
  const html = await read('');
- for (const name of ['Student dashboard','Placement officer dashboard','Management dashboard','Recruiter dashboard','Autonomous agent activity center']) assert.ok(html.includes(name), name);
- assert.match(html, /CareerPass/);
- assert.match(html, /Interview history/);
- assert.match(html, /Coaching plan/);
- assert.match(html, /synthetic illustrations/);
+ assert.match(html, /<figure class="hero-dashboard-space"/);
+ assert.match(html, /src="\/images\/dashboard-previews\/mentor-master.webp"/);
+ assert.doesNotMatch(html, /dashboard-preview-toolbar|Choose a dashboard preview/);
+ assert.match(html, /aria-label="Previous dashboard preview"/);
+ assert.match(html, /aria-label="Next dashboard preview"/);
 });
 test('governance belongs on implementation and is linked from platform', async () => {
  const html = await read('implementation');
@@ -51,22 +58,31 @@ test('governance belongs on implementation and is linked from platform', async (
  assert.match(await read('platform'), /href="\/implementation#governance"/);
 });
 
-test('homepage highlights three distinct career intelligence capabilities', async () => {
+test('homepage presents all twelve innovations between the hero and the six pillars', async () => {
  const html = await read('');
- const innovations = html.match(/<section id="career-innovations"[\s\S]*?<\/section>/)?.[0];
+ const innovations = html.match(/<section id="career-innovations"[\s\S]*?(?=<section id="solutions")/)?.[0];
  assert.ok(innovations);
- assert.equal((innovations.match(/class="innovation-card"/g) || []).length, 3);
- for (const name of ['CareerTwin','ReadyScore','CareerPass']) assert.ok(innovations.includes(name), name);
+ assert.match(innovations, /<h2 id="career-innovations-title">Super Intelligence<\/h2>[\s\S]*?class="innovation-grid"[\s\S]*?id="student-improvement"/);
+ assert.match(html, /<section class="hero">[\s\S]*?<\/section>\s*<section id="career-innovations"/);
+ assert.ok(html.indexOf('id="career-innovations"') < html.indexOf('id="solutions"'));
+ assert.equal((innovations.match(/class="innovation-card"/g) || []).length, 12);
+ for (const name of ['CareerTwin','ReadyScore','InterviewIQ','CoachAI','PlacementIQ','CareerPass','Job Description-to-Interview Intelligence','AI Skill Gap Forecasting','Multilingual Interview Coach','Recruiter Simulation Studio','Faculty &amp; Mentor Intervention Engine','Career Outcome Intelligence']) assert.ok(innovations.includes(name), name);
  const ids = [...html.matchAll(/<pattern id="([^"]+)"/g)].map(match=>match[1]);
  assert.equal(ids.length, new Set(ids).size);
  assert.match(innovations, /Verification and sharing depend on the agreed deployment/);
- assert.match(html, /class="feature-ribbon"(?:(?!<\/section>)[\s\S])*href="\/implementation"(?:(?!<\/section>)[\s\S])*<\/section><\/main><footer/);
+ const closing = html.match(/<section class="closing home-closing"[^>]*>([\s\S]*?)<\/section><\/main><footer/)?.[1];
+ assert.ok(closing, "The demo CTA is the last homepage section");
+ assert.equal((closing.match(/<button\b/g) || []).length, 1);
+ assert.match(closing, /<button[^>]*>Schedule a 30-Minute Demo[\s\S]*?<\/button>\s*$/);
+ assert.doesNotMatch(closing, /<a\b/);
  assert.doesNotMatch(html, /class="ribbon-lanes"|id="approach"|class="student-journey-deep-dive"/);
 });
 
-test('AI Studio destinations render distinct content at their canonical routes', async () => {
+test('Intelligence destinations render distinct content at their canonical routes', async () => {
  const home = await read('');
- assert.match(home, /class="nav-trigger [^"]*nav-ai-studio"[^>]*>[\s\S]*?<span>AI Studio<\/span>/);
+ assert.match(home, /aria-label="Dark mode" aria-pressed="false"/);
+ assert.match(home, /Request a 30-Minute Live Demo/);
+ assert.match(home, /class="nav-trigger [^"]*nav-intelligence"[^>]*>[\s\S]*?<span>Intelligence<\/span>/);
  assert.match(await read('solutions/ai-interviews'), /class="interview-formats"/);
  assert.match(await read('solutions/ai-career-coach'), /id="coach-schedule-title"/);
  const career = await read('career-intelligence');

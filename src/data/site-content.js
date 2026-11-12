@@ -23,10 +23,10 @@ export const faqs = [
 export const solutionNames = ['AI Resume Intelligence','AI Assessments','AI Interview Intelligence','Competency Intelligence','AI Career Coach','Candidate Scorecard','Placement Command Center','Recruitment Intelligence'];
 
 export const careerPillars = [
- ['AI Resume Intelligence & ATS Optimization', 'Role-aligned resumes, ATS keyword recommendations, resume quality analysis and tailored professional profiles.', '/solutions/ai-resume-intelligence', 'PREPARE'],
+ ['AI Career Coach & Skill Gap Intelligence', 'Personalized coaching, gap analysis, structured improvement plans, interview retakes and progress tracking.', '/solutions/ai-career-coach', 'DEVELOP'],
  ['Personalized AI Mock & Live Interviews', 'AI avatar practice, HR, technical, behavioral and job-specific interviews, adaptive follow-ups and repeated attempts.', '/solutions/ai-interviews', 'INTERVIEW'],
  ['360° AI Interview Assessment', 'Evidence-based competency scorecards for communication, technical understanding, problem solving, response quality and role alignment.', '/solutions/ai-assessments', 'UNDERSTAND'],
- ['AI Career Coach & Skill Gap Intelligence', 'Personalized coaching, gap analysis, structured improvement plans, interview retakes and progress tracking.', '/solutions/ai-career-coach', 'DEVELOP'],
+ ['Candidate Scorecard', 'Bring interview evidence and development progress together in a candidate profile for review and approved sharing.', '/solutions/candidate-scorecard', 'SHARE'],
  ['Intelligent Placement & Multi-Round Recruitment', 'Eligibility workflows, candidate shortlisting support, recruitment rounds, interview scheduling and placement tracking.', '/solutions/recruitment-intelligence', 'CONNECT'],
  ['360° Placement Intelligence Dashboard', 'Institution, department, batch and student views, readiness trends, skill gaps, placement pipeline and downloadable reports.', '/solutions/placement-command-center', 'COORDINATE'],
 ];

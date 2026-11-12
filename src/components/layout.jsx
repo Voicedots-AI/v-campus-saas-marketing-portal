@@ -1,10 +1,11 @@
 import { COMPANY_NAME } from '../data/company';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { PageHead } from './page-head';
 import { Navbar } from './navbar';
 import { Footer } from './footer';
 import { Button } from './ui/button';
+import { Component as SiteBackground } from './ui/background-snippets';
 import * as Dialog from './ui/dialog';
 import { X } from './brand-marks';
 import { DEMO_RECIPIENT } from '../lib/demo-request';
@@ -36,9 +37,9 @@ export function Layout({modules,pages,children}) {
  },[location.pathname,location.hash]);
 
  return <>
+  <SiteBackground/>
   {location.pathname==='/'&&<PageHead/>}
   <a className="skip" href="#main">Skip to content</a>
-  <Link className="announcement announcement-promo" to="/book-demo" aria-label="Book a demo now"><span className="announcement-copy">Book a demo now</span><span className="announcement-arrow" aria-hidden="true">↗</span></Link>
   <Navbar ref={headerRef} modules={modules} pages={pages} onDemo={onDemo}/>
   {children({onDemo,onPolicy})}
   <Footer onPolicy={onPolicy}/>

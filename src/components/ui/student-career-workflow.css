@@ -36,3 +36,20 @@
 @media(max-width:900px){.career-workflow-layout{grid-template-columns:1fr}.career-workflow-detail{border-left:0;border-top:1px solid var(--border);display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 24px}.career-workflow-detail-label{grid-column:1/-1;margin-bottom:20px}.career-workflow-detail-art{grid-column:1;grid-row:2/5;height:145px;margin:0}.career-workflow-detail h3,.career-workflow-detail>p,.career-workflow-output{grid-column:2}.career-workflow-detail>p{min-height:0;margin-bottom:15px}.career-workflow-detail>.career-workflow-illustrative{grid-column:1/-1}.career-workflow-detail-art>i{display:none}}
 @media(max-width:600px){.career-workflow-toolbar{padding:14px 16px;gap:12px}.career-workflow-toolbar>span{font-size:8px;letter-spacing:.7px}.career-workflow-toolbar button{font-size:10px;min-height:44px;padding:8px 10px}.career-workflow-map{padding:22px 16px 18px}.career-workflow-map-label{font-size:7px;gap:8px}.career-workflow-map-label small{font-size:9px}.career-workflow-circuit{margin-top:22px}.career-workflow-wires{display:none}.career-workflow-stages{grid-template-columns:1fr;grid-template-rows:none;gap:15px;padding-left:16px}.career-workflow-stages:before{content:'';position:absolute;left:0;top:40px;bottom:40px;width:1px;background:var(--input)}.career-workflow-stages>li{grid-column:auto;grid-row:auto;position:relative}.career-workflow-stages>li:before{content:'';position:absolute;left:-16px;top:50%;width:16px;height:1px;background:var(--input)}.career-workflow-stage{width:100%;min-height:73px;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;padding:15px 16px}.career-workflow-node-top{gap:13px;flex-shrink:0}.career-workflow-node-top>span{order:-1}.career-workflow-stage strong{font-size:13px}.career-workflow-node-port{left:-20px;right:auto;top:calc(50% - 2px)}.career-workflow-detail{display:block;padding:23px 20px}.career-workflow-detail-label{margin-bottom:20px}.career-workflow-detail-art{height:110px;float:right;width:90px;margin:0 0 15px 18px}.career-workflow-detail-art>div{width:60px;height:60px}.career-workflow-detail-art svg{width:36px;height:36px}.career-workflow-detail h3{font-size:22px}.career-workflow-output{clear:both}.career-workflow-detail>.career-workflow-illustrative{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.career-workflow-signal{animation:none;display:none}.career-workflow-stage{transition:none}}
+
+.career-workflow-node-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.career-workflow-node-line {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.45;
+}
+@media (min-width: 601px) {
+  .career-workflow-stage { gap: 8px; min-height: 122px; }
+}
+@media (max-width: 600px) {
+  .career-workflow-node-line { font-size: 12px; }
+}
