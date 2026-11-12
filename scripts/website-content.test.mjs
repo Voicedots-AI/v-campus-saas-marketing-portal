@@ -80,7 +80,7 @@ test('homepage presents all twelve innovations between the hero and the six pill
 
 test('Intelligence destinations render distinct content at their canonical routes', async () => {
  const home = await read('');
- assert.match(home, /aria-label="Dark mode" aria-pressed="false"/);
+ assert.doesNotMatch(home, /aria-label="Dark mode"/);
  assert.match(home, /Request a 30-Minute Live Demo/);
  assert.match(home, /class="nav-trigger [^"]*nav-intelligence"[^>]*>[\s\S]*?<span>Intelligence<\/span>/);
  assert.match(await read('solutions/ai-interviews'), /class="interview-formats"/);

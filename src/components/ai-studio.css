@@ -57,13 +57,12 @@
 }
 .coach-schedule li p { margin: 4px 0 0; }
 
-.career-intelligence { background: #f4f8fd; }
+.career-intelligence { background: var(--muted); color: var(--foreground); }
 .career-intelligence-hero {
   padding: clamp(64px, 9vw, 125px) 7% clamp(94px, 13vw, 180px);
-  background: radial-gradient(ellipse at 80% 15%, #174a77, transparent 55%), #08233f;
-  color: #fff;
+  color: var(--foreground);
 }
-.career-intelligence-hero .eyebrow { color: #9ed8ff; }
+.career-intelligence-hero .eyebrow { color: var(--sales-link); }
 .career-intelligence-hero h1 {
   max-width: 15ch;
   margin: 14px 0 22px;
@@ -72,7 +71,7 @@
   letter-spacing: -.05em;
   color: inherit;
 }
-.career-intelligence-hero p { max-width: 59ch; color: #d6e7f8; }
+.career-intelligence-hero p { max-width: 59ch; color: var(--muted-foreground); }
 .career-intelligence-hero .actions { justify-content: flex-start; }
 .career-intelligence-workspace {
   position: relative;
@@ -80,24 +79,24 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   margin: -60px 7% 0;
   overflow: hidden;
-  border: 1px solid #dce8f5;
+  border: 1px solid var(--border);
   border-radius: 24px;
-  background: #fff;
+  background: var(--card);
   box-shadow: 0 20px 44px #092d5412;
 }
-.career-intelligence-profile { padding: clamp(22px, 4vw, 52px); background: #eaf3ff; }
+.career-intelligence-profile { padding: clamp(22px, 4vw, 52px); background: var(--accent); }
 .career-intelligence-profile h2 { margin: 12px 0 4px; }
 .career-intelligence-profile dl { margin: 26px 0; }
-.career-intelligence-profile dl div { padding: 13px 0; border-top: 1px solid #c9dbef; }
+.career-intelligence-profile dl div { padding: 13px 0; border-top: 1px solid var(--border); }
 .career-intelligence-profile dt { font-weight: 700; }
-.career-intelligence-profile dd { margin: 4px 0 0; color: #425b75; line-height: 1.6; }
-.career-intelligence-profile a { display: inline-flex; gap: 8px; color: #084f9f; font-weight: 650; }
+.career-intelligence-profile dd { margin: 4px 0 0; color: var(--muted-foreground); line-height: 1.6; }
+.career-intelligence-profile a { display: inline-flex; gap: 8px; color: var(--sales-link); font-weight: 650; }
 .career-intelligence-capabilities { padding: clamp(18px, 3vw, 36px); }
 .career-intelligence-capabilities article { display: flex; gap: 15px; padding: 17px 0; }
-.career-intelligence-capabilities article + article { border-top: 1px solid #e0eaf5; }
-.career-intelligence-capabilities svg { color: #1264bf; flex: none; }
+.career-intelligence-capabilities article + article { border-top: 1px solid var(--border); }
+.career-intelligence-capabilities svg { color: var(--sales-link); flex: none; }
 .career-intelligence-capabilities h3 { margin: 5px 0; }
-.career-intelligence-capabilities p { margin: 0; }
+.career-intelligence-capabilities p { margin: 0; color: var(--muted-foreground); }
 .career-intelligence-review .actions { justify-content: flex-start; flex-wrap: wrap; }
 
 @media (min-width: 901px) {

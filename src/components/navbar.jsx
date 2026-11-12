@@ -35,14 +35,6 @@ const companyLinks = [
 
 export const Navbar = forwardRef(function Navbar({ modules, pages, onDemo }, forwardedRef) {
  const [open, setOpen] = useState(null), [mobile, setMobile] = useState(false);
- const [dark, setDark] = useState(false);
- useEffect(() => { setDark(document.documentElement.dataset.theme === 'dark'); }, []);
- function toggleTheme() {
-  const theme = dark ? 'light' : 'dark';
-  document.documentElement.dataset.theme = theme;
-  setDark(theme === 'dark');
-  try { localStorage.setItem('vcampus-theme', theme); } catch {}
- }
  const root = useRef(null), triggers = useRef({}), toggle = useRef(null);
  const location = useLocation(), reduced = useReducedMotion();
  const close = () => { setOpen(null); setMobile(false); };
@@ -81,13 +73,6 @@ export const Navbar = forwardRef(function Navbar({ modules, pages, onDemo }, for
    {trigger('Resources')}
    {trigger('Company')}
   </nav>
-  <button className="theme-toggle" type="button" aria-label="Dark mode" aria-pressed={dark} title={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
-   <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    {dark
-     ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></>
-     : <path d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/>}
-   </svg>
-  </button>
   <Button size="sm" className="nav-demo" onClick={() => { close(); onDemo(); }}>Request a 30-Minute Live Demo</Button>
   <button type="button" className="nav-mobile-toggle" aria-label={mobile ? 'Close navigation' : 'Open navigation'} aria-expanded={mobile} aria-controls="main-navigation" ref={toggle} onClick={() => { setMobile(v => !v); setOpen(null); }}>{mobile ? <X/> : <Menu/>}</button>
   <AnimatePresence>{open && <motion.div key="mega" id="primary-mega-panel" className={`nav-mega nav-mega-simple ${mobile ? 'nav-mega-mobile' : ''}`} role="region" aria-label={`${open} navigation`} initial={reduced ? false : { opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .18 }}>
