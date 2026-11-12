@@ -87,14 +87,34 @@ main .editorial-hero > div > p { font-size: clamp(16px, 1.45vw, 19px); }
 .innovation-card h3 { color: var(--foreground); }
 .dashboard-preview-slide { position: relative; }
 .dashboard-preview-image-link {
-  display: block;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   border-radius: 15px;
+  background: #f1f5fa;
 }
-.dashboard-preview-image-link img {
+.dashboard-preview-artwork {
+  position: relative;
+  display: block;
+}
+.dashboard-preview-artwork img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: inherit;
+}
+.dashboard-preview-logo {
+  position: absolute;
+  border-radius: 3px;
+  background: #fff url('/vcampus-logo.jpg') center / contain no-repeat;
+  pointer-events: none;
+}
+.dashboard-preview-frame-logo {
+  top: 3%;
+  left: 3%;
+  width: 16%;
+  aspect-ratio: 768 / 282;
 }
 .dashboard-preview-arrow {
   position: absolute;

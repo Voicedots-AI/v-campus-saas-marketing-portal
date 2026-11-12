@@ -47,7 +47,7 @@ test('platform and implementation pages explain qualified integration scope', as
 test('homepage displays a dashboard image with side controls and no bottom toolbar', async () => {
  const html = await read('');
  assert.match(html, /<figure class="hero-dashboard-space"/);
- assert.match(html, /src="\/images\/dashboard-previews\/mentor-master.webp"/);
+ assert.match(html, /src="\/images\/dashboard-previews\/ai-interview-panel.png"/);
  assert.doesNotMatch(html, /dashboard-preview-toolbar|Choose a dashboard preview/);
  assert.match(html, /aria-label="Previous dashboard preview"/);
  assert.match(html, /aria-label="Next dashboard preview"/);
