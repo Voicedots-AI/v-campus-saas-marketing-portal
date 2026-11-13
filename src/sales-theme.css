@@ -86,23 +86,17 @@ main .editorial-hero > div > p { font-size: clamp(16px, 1.45vw, 19px); }
 .innovation-card, .innovation-icon { background: var(--card); border-color: var(--border); }
 .innovation-card h3 { color: var(--foreground); }
 .dashboard-preview-slide { position: relative; }
-.dashboard-preview-image-link {
-  position: relative;
-  display: grid;
-  place-items: center;
+.dashboard-preview-frame {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 15px;
   background: #f1f5fa;
 }
-.dashboard-preview-artwork {
-  position: relative;
-  display: block;
-}
-.dashboard-preview-artwork img {
+.dashboard-preview-frame img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
 }
 .dashboard-preview-arrow {
   position: absolute;

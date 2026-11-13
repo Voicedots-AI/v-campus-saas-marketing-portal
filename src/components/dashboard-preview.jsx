@@ -20,12 +20,14 @@ export function DashboardPreview() {
   const reducedMotion = useReducedMotion();
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
-  const playing = inView && !paused && !reducedMotion;
+  const [hovered, setHovered] = useState(false);
+  const finished = selected === screens.length - 1;
+  const playing = inView && !paused && !hovered && !finished && !reducedMotion;
 
   useEffect(() => {
     if (!playing) return;
     const timer = window.setTimeout(() => {
-      setSelected(current => (current + 1) % screens.length);
+      setSelected(current => Math.min(current + 1, screens.length - 1));
     }, 1500);
     return () => window.clearTimeout(timer);
   }, [selected, playing]);
@@ -33,22 +35,36 @@ export function DashboardPreview() {
   const imagePath = `/images/dashboard-previews/${slug}.png`;
 
   function changeScreen(direction) {
+    setPaused(true);
     setSelected(current => (current + direction + screens.length) % screens.length);
   }
 
+  function togglePlayback() {
+    if (finished) {
+      setSelected(0);
+      setPaused(false);
+    } else {
+      setPaused(current => !current);
+    }
+  }
+
+  const playbackLabel = finished ? 'Replay dashboard slideshow' : paused ? 'Play dashboard slideshow' : 'Pause dashboard slideshow';
+
   return (
     <figure ref={preview} className="hero-dashboard-space" aria-label="V Campus dashboard previews">
-      <div className="dashboard-preview-slide">
+      <div
+        className="dashboard-preview-slide"
+        onPointerEnter={event => { if (event.pointerType === 'mouse' || event.pointerType === 'pen') setHovered(true); }}
+        onPointerLeave={() => setHovered(false)}
+      >
         <button className="dashboard-preview-arrow dashboard-preview-previous" type="button" aria-label="Previous dashboard preview" onClick={() => changeScreen(-1)}>‹</button>
-        <a className="dashboard-preview-image-link" href={imagePath} target="_blank" rel="noopener">
-          <span className="dashboard-preview-artwork" style={{ width: `${Math.min(100, 100 * (width / height) / (16 / 10))}%` }}>
-            <img src={imagePath} width={width} height={height} fetchpriority={selected === 0 ? "high" : "auto"} alt={`${title} screenshot. Open the full-size image in a new tab.`} />
-          </span>
-        </a>
+        <div className="dashboard-preview-frame">
+          <img src={imagePath} width={width} height={height} fetchpriority={selected === 0 ? 'high' : 'auto'} alt={`${title} screenshot`} />
+        </div>
         <button className="dashboard-preview-arrow dashboard-preview-next" type="button" aria-label="Next dashboard preview" onClick={() => changeScreen(1)}>›</button>
         {!reducedMotion && (
-          <button className="dashboard-preview-playback" type="button" aria-label={paused ? 'Play dashboard slideshow' : 'Pause dashboard slideshow'} onClick={() => setPaused(current => !current)}>
-            <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
+          <button className="dashboard-preview-playback" type="button" aria-label={playbackLabel} onClick={togglePlayback}>
+            <span aria-hidden="true">{paused || finished ? '▶' : 'Ⅱ'}</span>
           </button>
         )}
       </div>
