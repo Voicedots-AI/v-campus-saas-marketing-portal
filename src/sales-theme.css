@@ -104,18 +104,6 @@ main .editorial-hero > div > p { font-size: clamp(16px, 1.45vw, 19px); }
   width: 100%;
   height: auto;
 }
-.dashboard-preview-logo {
-  position: absolute;
-  border-radius: 3px;
-  background: #fff url('/vcampus-logo.jpg') center / contain no-repeat;
-  pointer-events: none;
-}
-.dashboard-preview-frame-logo {
-  top: 3%;
-  left: 3%;
-  width: 16%;
-  aspect-ratio: 768 / 282;
-}
 .dashboard-preview-arrow {
   position: absolute;
   z-index: 1;
