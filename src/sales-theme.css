@@ -54,7 +54,7 @@ body { background: var(--background); color: var(--foreground); }
 .hero-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(24px, 2.8vw, 46px);
   max-width: 1680px;
   margin: 0 auto;
