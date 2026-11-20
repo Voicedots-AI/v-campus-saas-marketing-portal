@@ -17,8 +17,8 @@ export function HomePage({ onDemo: bookDemo }) {
   return (
     <main id="main">
       <section className="hero"><HeroIntro onDemo={bookDemo} /></section>
-      <CareerInnovations />
       <ModuleBento />
+      <CareerInnovations />
       <AutonomousInitiatives />
       <section id="audiences" aria-labelledby="home-audiences-title">
         <Reveal className="home-audiences">

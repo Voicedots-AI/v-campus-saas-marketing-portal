@@ -2,7 +2,7 @@
   --brand-navy: #12243b;
   --brand-blue: #2666c3;
   --brand-blue-dark: #174fa3;
-  --background: #f7f9fc;
+  --background: #fff;
   --foreground: #15263e;
   --card: #fff;
   --popover: #fff;
@@ -414,4 +414,9 @@ main :is(.form-submit-note, .form-errors, .enquiry-help a) {
 @media (max-width: 700px) {
   .hero-intro .actions { align-items: flex-start; }
   .hero-intro .hero-positioning-title { font-size: clamp(32px, 7.5vw, 42px); }
+}
+
+/* Confine the background accent to the homepage introduction. */
+#root main > .hero {
+  background: radial-gradient(ellipse at top right, #0068f810, transparent 65%);
 }

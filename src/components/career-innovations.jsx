@@ -55,7 +55,7 @@ const autonomousInitiatives = [
 export function AutonomousInitiatives() {
   return (
     <section className="section autonomous-initiatives" aria-labelledby="autonomous-initiatives-title">
-      <h2 id="autonomous-initiatives-title">Advanced Autonomous e Initiatives</h2>
+      <h2 id="autonomous-initiatives-title">Advanced Autonomous AI Initiatives</h2>
       <div className="innovation-grid">
         {autonomousInitiatives.map(feature => <FeatureCard feature={feature} key={feature.title} />)}
       </div>

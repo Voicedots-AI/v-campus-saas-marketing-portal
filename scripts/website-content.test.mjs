@@ -58,13 +58,13 @@ test('governance belongs on implementation and is linked from platform', async (
  assert.match(await read('platform'), /href="\/implementation#governance"/);
 });
 
-test('homepage presents all twelve innovations between the hero and the six pillars', async () => {
+test('homepage presents all twelve innovations after the six pillars', async () => {
  const html = await read('');
- const innovations = html.match(/<section id="career-innovations"[\s\S]*?(?=<section id="solutions")/)?.[0];
+ const innovations = html.match(/<section id="career-innovations"[\s\S]*?(?=<section class="section autonomous-initiatives")/)?.[0];
  assert.ok(innovations);
  assert.match(innovations, /<h2 id="career-innovations-title">Super Intelligence<\/h2>[\s\S]*?class="innovation-grid"[\s\S]*?id="student-improvement"/);
- assert.match(html, /<section class="hero">[\s\S]*?<\/section>\s*<section id="career-innovations"/);
- assert.ok(html.indexOf('id="career-innovations"') < html.indexOf('id="solutions"'));
+ assert.match(html, /<section class="hero">[\s\S]*?<\/section>\s*<section id="solutions"/);
+ assert.ok(html.indexOf('id="solutions"') < html.indexOf('id="career-innovations"'));
  assert.equal((innovations.match(/class="innovation-card"/g) || []).length, 12);
  for (const name of ['CareerTwin','ReadyScore','InterviewIQ','CoachAI','PlacementIQ','CareerPass','Job Description-to-Interview Intelligence','AI Skill Gap Forecasting','Multilingual Interview Coach','Recruiter Simulation Studio','Faculty &amp; Mentor Intervention Engine','Career Outcome Intelligence']) assert.ok(innovations.includes(name), name);
  const ids = [...html.matchAll(/<pattern id="([^"]+)"/g)].map(match=>match[1]);
