@@ -46,13 +46,13 @@
   border: 0;
   border-radius: 18px;
   overflow: hidden;
-  background: #ffffff45;
+  background: var(--border);
 }
 
 .career-innovations .innovation-grid .innovation-card {
-  --innovation-accent: #a12d43;
+  --innovation-accent: var(--brand-blue);
   border: 0;
-  background: linear-gradient(145deg, var(--card), color-mix(in srgb, #a12d43 10%, var(--card)));
+  background: var(--card);
 }
 
 .career-innovations .innovation-card h3 {
@@ -76,14 +76,6 @@
   margin-inline: auto;
 }
 
-.innovation-backdrop {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent);
-}
-
 .innovation-features {
   position: relative;
   isolation: isolate;
@@ -99,7 +91,7 @@
 
 .innovation-features-heading > p {
   margin-bottom: 8px;
-  color: #82283c;
+  color: var(--brand-blue-dark);
   font-size: clamp(17px, 1.5vw, 22px);
   font-weight: 650;
 }
@@ -112,6 +104,6 @@
 }
 
 .career-innovations .innovation-context {
-  color: #624653;
+  color: var(--muted-foreground);
   font-size: 16px;
 }

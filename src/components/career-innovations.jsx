@@ -1,5 +1,4 @@
 import { FeatureCard } from './ui/grid-feature-cards';
-import { GradientBackground } from './ui/marine-foam';
 import { StudentImprovementJourney } from './student-improvement-journey';
 import { UserRound, Brain, Sparkles, FileText, Briefcase, Mic, LayoutDashboard, Compass } from './brand-marks';
 import './career-innovations.css';
@@ -22,7 +21,6 @@ const features = [
 export function CareerInnovations() {
  return <section id="career-innovations" className="section career-innovations" aria-labelledby="career-innovations-title">
    <div className="innovation-features">
-    <div className="innovation-backdrop"><GradientBackground /></div>
     <div className="innovation-features-heading">
      <p>Signature Career Intelligence Innovations</p>
      <h2 id="career-innovations-title">Super Intelligence</h2>
