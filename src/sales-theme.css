@@ -456,3 +456,59 @@ main :is(.form-submit-note, .form-errors, .enquiry-help a) {
   .module-page > .closing > .eyebrow { margin-bottom: 18px; }
   .module-page > .closing > p { margin-block: 16px 24px; }
 }
+
+/* Give the opening message its own viewport before the capability overview. */
+#root main > .hero {
+  --hero-nav-offset: 12px;
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--nav-height) - var(--hero-nav-offset));
+  padding-block: clamp(36px, 5svh, 64px);
+}
+.hero-intro {
+  width: 100%;
+  align-items: stretch;
+}
+.hero-intro .hero-intro-content {
+  align-self: center;
+}
+.hero-intro .hero-dashboard-space {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.hero-intro .dashboard-preview-slide {
+  display: flex;
+  flex: 1;
+}
+.hero-intro .dashboard-preview-frame {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+.hero-intro .dashboard-preview-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (min-width: 901px) {
+  .hero-intro .hero-positioning-title {
+    font-size: clamp(36px, 3.5vw, 62px);
+    margin-bottom: 22px;
+  }
+  .hero-intro .hero-sub { margin-bottom: 20px; }
+  .hero-intro .hero-promise { margin-block: 20px; }
+  .hero-intro .actions { margin-top: 24px; }
+}
+@media (max-width: 900px) {
+  #root main > .hero {
+    --hero-nav-offset: 8px;
+    padding-block: 32px 40px;
+  }
+  .hero-intro .hero-dashboard-space { align-self: auto; }
+  .hero-intro .dashboard-preview-frame { aspect-ratio: 16 / 10; }
+}
