@@ -141,7 +141,7 @@ main .editorial-hero > div > p { font-size: clamp(16px, 1.45vw, 19px); }
 @media (max-width: 1050px) {
   .site-navbar { padding-inline: 16px; gap: 10px; }
   .site-navbar .logo { width: 114px; }
-  .site-navbar .nav-demo { font-size: 11px; }
+  .site-navbar .nav-demo { font-size: 13px; }
 }
 @media (max-width: 900px) {
   .site-navbar { width: calc(100% - 24px); top: 8px; margin-top: 8px; }
@@ -152,7 +152,7 @@ main .editorial-hero > div > p { font-size: clamp(16px, 1.45vw, 19px); }
 @media (max-width: 480px) {
   .site-navbar { padding-inline: 10px; gap: 6px; }
   .site-navbar .logo { width: 86px; }
-  .site-navbar .nav-demo { font-size: 10px; padding: 8px; white-space: normal; max-width: 130px; }
+  .site-navbar .nav-demo { font-size: 13px; padding: 8px; white-space: normal; max-width: 130px; }
   .hero-intro .hero-positioning-title { font-size: clamp(33px, 8.5vw, 42px); }
 }
 
@@ -355,7 +355,7 @@ main :is(.form-submit-note, .form-errors, .enquiry-help a) {
 
 @media (max-width: 960px) {
   .site-navbar .nav-demo {
-    font-size: 0.75rem;
+    font-size: 13px;
   }
 }
 
@@ -373,7 +373,7 @@ main :is(.form-submit-note, .form-errors, .enquiry-help a) {
   margin: 0 0 16px;
 }
 .hero-intro .eyebrow {
-  font-size: 12px;
+  font-size: 13px;
   margin-bottom: 16px;
 }
 .hero-intro .hero-sub {
@@ -401,7 +401,7 @@ main :is(.form-submit-note, .form-errors, .enquiry-help a) {
   padding: 13px 18px;
 }
 .hero-intro .hero-notes {
-  font-size: 11px;
+  font-size: 13px;
   gap: 10px 16px;
   margin: 16px 0 0;
 }
@@ -419,4 +419,40 @@ main :is(.form-submit-note, .form-errors, .enquiry-help a) {
 /* Confine the background accent to the homepage introduction. */
 #root main > .hero {
   background: radial-gradient(ellipse at top right, #0068f810, transparent 65%);
+}
+
+/* Give product-page closing messages a readable vertical rhythm. */
+.module-page > .closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+.module-page > .closing > .eyebrow {
+  max-width: 60ch;
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+.module-page > .closing > h2 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.module-page > .closing > p {
+  max-width: 62ch;
+  margin: 20px 0 30px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.module-page > .closing > .button {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.5;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .module-page > .closing > .eyebrow { margin-bottom: 18px; }
+  .module-page > .closing > p { margin-block: 16px 24px; }
 }

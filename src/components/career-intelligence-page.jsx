@@ -15,14 +15,14 @@ export function CareerIntelligencePage({ onDemo }) {
   return <main id="main" className="career-intelligence">
     <PageHead title="Career Intelligence | v campus" description="Explore CareerTwin, ReadyScore, CareerPass and role alignment for evidence-based career development and candidate review."/>
     <section className="career-intelligence-hero">
+      <div className="career-intelligence-hero-copy">
       <div className="eyebrow">CAREER INTELLIGENCE</div>
       <h1>See the evidence behind career readiness.</h1>
       <p>Connect what students have done, what a role requires and what reviewers still need to learn. Use that evidence to plan development and support recruitment decisions.</p>
       <div className="actions">
         <Button onClick={onDemo}>Explore Career Intelligence in a demo <ArrowRight/></Button>
       </div>
-    </section>
-    <section className="career-intelligence-workspace" aria-labelledby="career-workspace-title">
+      </div>
       <div className="career-intelligence-profile">
         <div className="eyebrow">ILLUSTRATIVE PROFILE</div>
         <h2 id="career-workspace-title">Aarav Sharma</h2>
@@ -34,6 +34,8 @@ export function CareerIntelligencePage({ onDemo }) {
         </dl>
         <Link to="/solutions/competency-intelligence">Explore the competency framework <ArrowRight/></Link>
       </div>
+    </section>
+    <section className="career-intelligence-workspace" aria-label="Career intelligence capabilities">
       <div className="career-intelligence-capabilities">
         {capabilities.map(([name, heading, copy, Icon]) => <article key={name}>
           <Icon size={28}/>

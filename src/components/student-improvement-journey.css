@@ -2,16 +2,16 @@
 .student-journey-heading{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;margin-bottom:32px}
 .student-journey-heading h2{max-width:720px;margin:14px 0 0;color:var(--brand-navy);font-size:clamp(29px,3.5vw,44px);line-height:1.14;letter-spacing:-1.6px}
 .student-journey-heading>p{max-width:440px;margin:0 0 3px;color:var(--muted-foreground);font-size:14px;line-height:1.8}
-.student-journey-link{display:inline-flex;align-items:center;gap:11px;margin-top:21px;color:#075ed4;font-size:12px;font-weight:650}
+.student-journey-link{display:inline-flex;align-items:center;gap:11px;margin-top:21px;color:#075ed4;font-size:13px;font-weight:650}
 .student-journey-link:focus-visible{outline:2px solid #086ffa;outline-offset:5px;border-radius:2px}
 .hero-feature-banner>.hero-journey-teaser{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:22px;padding:18px 24px;background:linear-gradient(100deg,#f5f9ff,#f5fbf8);border-top:1px solid #dce7f2}
 .hero-feature-banner>.hero-journey-teaser:hover{background:linear-gradient(100deg,#edf5ff,#eff9f5)}
 .hero-journey-copy{display:grid;gap:5px;min-width:0}
-.hero-journey-copy small{margin:0;color:#52728e;font-size:8px;letter-spacing:1.2px}
+.hero-journey-copy small{margin:0;color:#52728e;font-size:13px;letter-spacing:1.2px}
 .hero-journey-copy strong{color:#07325f;font-size:15px;line-height:1.45}
 .hero-journey-copy strong i{padding-inline:5px;color:#2da556;font-style:normal}
-.hero-journey-copy>span{color:#5d748b;font-size:10px;line-height:1.6}
-.hero-feature-banner>.hero-journey-teaser>.hero-journey-action{display:flex;align-items:center;gap:8px;margin:0;flex:0 0 auto;font-size:10px}
+.hero-journey-copy>span{color:#5d748b;font-size:13px;line-height:1.6}
+.hero-feature-banner>.hero-journey-teaser>.hero-journey-action{display:flex;align-items:center;gap:8px;margin:0;flex:0 0 auto;font-size:13px}
 @media(max-width:900px){.student-journey-heading{grid-template-columns:1fr;gap:13px}}
 @media(max-width:700px){.hero-feature-banner>.hero-journey-teaser{flex-direction:column;align-items:flex-start;gap:11px;padding:17px 22px}.hero-journey-copy strong{font-size:13px}.student-journey-heading h2{font-size:31px;letter-spacing:-1px}}
 

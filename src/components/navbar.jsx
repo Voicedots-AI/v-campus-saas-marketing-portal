@@ -8,7 +8,6 @@ const studio = 'Intelligence';
 const studioLinks = [
  ['Platform', 'Explore the v campus platform.', '/platform'],
  ['AI Interview', 'Explore mock and live interviews, role simulations and assessment evidence.', '/solutions/ai-interviews'],
- ['AI Career Coach', 'See how feedback becomes a practice schedule and reassessment plan.', '/solutions/ai-career-coach'],
  ['Career Intelligence', 'Explore CareerTwin, ReadyScore, CareerPass and role alignment.', '/career-intelligence']
 ];
 const solutionGroups = [
