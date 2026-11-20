@@ -30,35 +30,28 @@ export function CareerInnovations() {
     </div>
     <p className="innovation-context">Verification and sharing depend on the agreed deployment. Readiness indicators require human review.</p>
    </div>
-   <StudentImprovementJourney />
+   <StudentImprovementJourney compact />
  </section>;
 }
 
-const autonomousInitiatives = [
-  {
-    title: 'Autonomous AI Placement Agent',
-    icon: Sparkles,
-    description: 'With consent and institutional permissions, monitor readiness, recommend suitable opportunities, prepare students for drives, coordinate reminders and surface pending actions. Human approval is required for consequential external actions.',
-  },
-  {
-    title: 'AI Corporate Recruitment Intelligence',
-    icon: Briefcase,
-    description: 'Analyze publicly available or institution-provided job descriptions and recruitment requirements to recommend company- and role-specific preparation pathways.',
-  },
-  {
-    title: 'Career Outcome Prediction & Intervention',
-    icon: Brain,
-    description: 'Use validated, explainable risk signals to recommend additional support and resource allocation; never use predictions as automatic hiring or exclusion decisions.',
-  },
-];
 
 export function AutonomousInitiatives() {
-  return (
-    <section className="section autonomous-initiatives" aria-labelledby="autonomous-initiatives-title">
-      <h2 id="autonomous-initiatives-title">Advanced Autonomous AI Initiatives</h2>
-      <div className="innovation-grid">
-        {autonomousInitiatives.map(feature => <FeatureCard feature={feature} key={feature.title} />)}
-      </div>
-    </section>
-  );
+ return (
+  <section className="section autonomous-initiatives" aria-labelledby="autonomous-initiatives-title">
+   <div className="placement-coordination-card">
+    <div className="placement-coordination-copy">
+     <span className="placement-coordination-mark"><Sparkles size={28}/></span>
+   <h2 id="autonomous-initiatives-title">AI-assisted placement coordination</h2>
+   <p className="autonomous-summary">Help placement teams coordinate preparation, opportunities and follow-ups. Use job requirements to recommend role-specific practice, identify students who may benefit from mentor support, and surface reminders and pending actions.</p>
+
+    </div>
+    <ul className="placement-coordination-actions">
+     <li><span className="placement-coordination-action-icon"><Briefcase size={24}/></span><div><h3>Role-specific preparation</h3><p>Connect job requirements to focused practice.</p></div></li>
+     <li><span className="placement-coordination-action-icon"><UserRound size={24}/></span><div><h3>Timely mentor support</h3><p>Identify where guidance can help students progress.</p></div></li>
+     <li><span className="placement-coordination-action-icon"><LayoutDashboard size={24}/></span><div><h3>Clear next actions</h3><p>Bring reminders and pending follow-ups into view.</p></div></li>
+    </ul>
+    <p className="autonomous-summary autonomous-summary-note">Recommendations use consented data and institutional permissions. People review consequential external actions and recruitment decisions.</p>
+   </div>
+  </section>
+ );
 }

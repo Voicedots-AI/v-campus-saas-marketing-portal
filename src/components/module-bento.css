@@ -10,12 +10,12 @@
 
 .feature-bento__canvas > .pillar-photo {
   display: block;
-  width: 86%;
-  max-width: 390px;
-  height: 132px;
+  width: auto;
+  max-width: 86%;
+  height: auto;
+  max-height: 132px;
   border-radius: 12px;
-  object-fit: cover;
-  object-position: center 43%;
+  object-fit: contain;
 }
 
 .pillar-preview {

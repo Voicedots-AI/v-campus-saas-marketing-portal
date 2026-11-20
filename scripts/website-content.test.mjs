@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const read = route => readFile(`dist/${route ? `${route}/` : ''}index.html`, 'utf8');
 test('student career workflow presents all eleven stages in order with playback controls', async () => {
- const html = await read('');
+ const html = await read('career-intelligence');
  const workflow=html.match(/<ol[^>]*class="career-workflow-stages"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
  assert.ok(workflow, 'The career workflow is rendered before JavaScript loads');
  const stages=['Profile &amp; aspirations','Resume intelligence','Role requirements','AI interview','Evidence-based assessment','Skill gap analysis','AI coaching','Reassessment','Career readiness','Placement workflows','Outcome insights'];

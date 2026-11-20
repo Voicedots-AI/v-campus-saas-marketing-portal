@@ -1,3 +1,4 @@
+import { StudentImprovementJourney } from './student-improvement-journey';
 import { Link } from 'react-router-dom';
 import { PageHead } from './page-head';
 import { Button } from './ui/button';
@@ -40,6 +41,7 @@ export function CareerIntelligencePage({ onDemo }) {
         </article>)}
       </div>
     </section>
+    <StudentImprovementJourney />
     <section className="section career-intelligence-review">
       <div>
         <h2>Give every reviewer a starting point.</h2>
