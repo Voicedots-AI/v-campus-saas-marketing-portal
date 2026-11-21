@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { HeroIntro } from './hero-intro';
+import { PostInterviewSection } from './placement-sentiment';
 import { AutonomousInitiatives, CareerInnovations } from './career-innovations';
 import { ModuleBento } from './module-bento';
 import { Button } from './ui/button';
 import { ArrowRight } from './brand-marks';
 const homeAudiences = [
- {path:'/for-institutions',name:'For institutions',headline:'Make career readiness an institutional capability.',copy:'Coordinate AI interviews, understand competency gaps and guide development across departments and batches.'},
+ {path:'/for-institutions',name:'For institutions',headline:'Make career readiness an institutional capability.',copy:'Connect competency evidence with voluntary feedback themes, coaching relevance and progress across departments and batches.'},
  {path:'/for-employers',name:'For employers',headline:'Set consistent criteria across hiring teams.',copy:'Define what a role requires and give authorized hiring teams a shared basis for evaluation.'},
- {path:'/solutions/placement-command-center',name:'For placement officers',headline:'Bring readiness and placement coordination together.',copy:'Track preparation across batches, coordinate recruitment drives and review placement progress from one connected workspace.'},
+ {path:'/solutions/placement-command-center',name:'For placement officers',headline:'Bring readiness and placement coordination together.',copy:'Recognize preparation gaps, coordinate drives and mentor support, and track follow-ups against agreed dates and completion evidence.'},
  {path:'/for-employers',name:'For recruiters',headline:'Carry reviewer notes from one round to the next.',copy:'Coordinate interviews, record outstanding questions and follow candidate progression through each round.'}
 ];
 
@@ -20,6 +21,7 @@ export function HomePage({ onDemo: bookDemo }) {
       <ModuleBento />
       <CareerInnovations />
       <AutonomousInitiatives />
+      <PostInterviewSection />
       <section id="audiences" aria-labelledby="home-audiences-title">
         <Reveal className="home-audiences">
           <div className="eyebrow">DIFFERENT PERSPECTIVES. SHARED PROGRESS.</div>

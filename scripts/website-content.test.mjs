@@ -3,6 +3,29 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 const read = route => readFile(`dist/${route ? `${route}/` : ''}index.html`, 'utf8');
+test('post-interview cards reach rendered feature sections before audiences', async () => {
+ const home = await read('');
+ const feature = await read('placement-sentiment-360');
+ assert.ok(home.indexOf('id="post-interview-title"') > home.indexOf('id="solutions"'));
+ assert.ok(home.indexOf('id="post-interview-title"') < home.indexOf('id="audiences"'));
+ for (const anchor of ['experience', 'cohorts', 'coaching', 'progress']) {
+  assert.ok(home.includes(`href="/placement-sentiment-360#${anchor}"`));
+  assert.ok(feature.includes(`id="${anchor}"`));
+ }
+ assert.match(feature, /href="\/book-demo"/);
+ assert.match(feature, /rel="canonical" href="https:\/\/vcampus.si\/placement-sentiment-360"/);
+ assert.doesNotMatch(feature, /Executive Pulse|role="tablist"|<canvas/);
+ for (const html of [home, feature]) assert.equal((html.match(/id="footer-faq"/g) || []).length, 1);
+ assert.match(feature, /never use it to rank, reject or disadvantage candidates/);
+});
+
+test('related solution pages link to sentiment without exposing private feedback as hiring evidence', async () => {
+ for (const route of ['ai-interviews', 'ai-assessments', 'ai-career-coach', 'candidate-scorecard', 'placement-command-center', 'recruitment-intelligence']) {
+  assert.match(await read(`solutions/${route}`), /href="\/placement-sentiment-360"/);
+ }
+ assert.match(await read('solutions/candidate-scorecard'), /Keep voluntary sentiment, motivation check-ins and sensitive comments out of recruiter-facing profiles/);
+ assert.match(await read('solutions/ai-career-coach'), /student acknowledgment/);
+});
 test('student career workflow presents all eleven stages in order with playback controls', async () => {
  const html = await read('career-intelligence');
  const workflow=html.match(/<ol[^>]*class="career-workflow-stages"[^>]*>([\s\S]*?)<\/ol>/)?.[1];

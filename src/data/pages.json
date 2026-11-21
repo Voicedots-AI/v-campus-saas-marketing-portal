@@ -106,6 +106,14 @@
           "Compare repeated assessments using consistent criteria where appropriate. Distinguish demonstrated progress from areas that need more evidence or further practice."
         ],
         "features": []
+      },
+      {
+        "heading": "Separate experience from demonstrated readiness",
+        "paragraphs": [
+          "A student may report feeling confident without demonstrating every required competency, or report uncertainty while providing strong evidence. Interpret voluntary experience feedback separately from rubric-based assessment and ReadyScore.",
+          "Confidence and preparedness ratings are self-reports, not inferred emotions or personality traits. Readiness findings remain linked to observable responses and defined criteria."
+        ],
+        "features": []
       }
     ],
     "cta": "Discuss Your Assessment Requirements",
@@ -133,6 +141,14 @@
         "paragraphs": [
           "Bring relevant response evidence into competency reports. Show what was demonstrated, where responses were incomplete and which areas deserve further practice. Connect feedback with targeted coaching and reassessment.",
           "AI findings support human evaluation. Reviewers retain responsibility for interpreting interview evidence and making selection decisions."
+        ],
+        "features": []
+      },
+      {
+        "heading": "Listen after the interview",
+        "paragraphs": [
+          "Where enabled, invite students to share voluntary ratings and optional comments on clarity, fairness, role relevance, feedback quality, self-reported confidence and preparedness. Explain collection and access rules before asking for feedback.",
+          "Use recurring experience themes to improve future interviews. Keep these responses separate from assessment evidence and hiring suitability."
         ],
         "features": []
       }
@@ -224,11 +240,30 @@
           "Compare the original interview with later attempts against the same criteria. Institutions can configure up to three reattempts and use the results to plan support. Placement eligibility remains an institutional decision."
         ],
         "features": []
+      },
+      {
+        "heading": "Understand whether guidance is useful",
+        "paragraphs": [
+          "Where configured, invite students to rate coaching clarity, relevance and usefulness. Optional before-and-after motivation check-ins describe how prepared they feel to act; participation is voluntary.",
+          "Keep guidance ratings, motivation, practice participation and comparable assessment results separate. A relationship between coaching participation and improvement does not prove causation."
+        ],
+        "features": []
+      },
+      {
+        "heading": "Give every support action a next step",
+        "paragraphs": [
+          "Extend below-target support through five steps: discover the evidence gap, guide targeted practice, connect a mentor, follow up and reassess against comparable criteria. Placement teams or mentors review the pathway."
+        ],
+        "features": [
+          "Focused practice - Recommend role-specific interview practice, resume improvement, communication training or technical revision.",
+          "Accountable follow-up - Agree an owner, target date and student acknowledgment; track replies, completion evidence and unresolved actions.",
+          "Progress verification - Review completed activities, remaining gaps and progress toward the configured readiness target."
+        ]
       }
     ],
     "cta": "Discover Personalized Career Coaching",
-    "seoTitle": "AI Career Coach for Students | v campus",
-    "seoDescription": "Connect AI interview evidence with student-led coaching, personalized practice, up to three institutional reattempts and contextual placement readiness."
+    "seoTitle": "AI Career Coach for Institutional Readiness | V Campus",
+    "seoDescription": "Help institutional teams connect interview evidence, skill gaps, optional AI coaching, personalized practice and comparable reassessments for career readiness."
   },
   {
     "name": "Candidate Scorecard",
@@ -264,11 +299,19 @@
           "Distinguish assessed responses, participant-provided information and separately verified records when interpreting a score."
         ],
         "features": []
+      },
+      {
+        "heading": "Show progress while protecting private feedback",
+        "paragraphs": [
+          "Within authorized institutional access, connect personal goals, assigned practice, mentor follow-ups, completion evidence and comparable reassessment history. Students and mentors can review the development steps relevant to their role.",
+          "Keep voluntary sentiment, motivation check-ins and sensitive comments out of recruiter-facing profiles. Approved sharing should contain relevant candidate evidence rather than private support information."
+        ],
+        "features": []
       }
     ],
     "cta": "Explore the Candidate Scorecard",
-    "seoTitle": "Candidate Scorecard and Readiness | v campus",
-    "seoDescription": "Bring resume insights, interview findings, competencies and development progress into a structured candidate profile."
+    "seoTitle": "Candidate Scorecard & Competency Evidence | V Campus",
+    "seoDescription": "Review resume insights, interview evidence, competencies and development progress in a candidate scorecard with permission-controlled sharing for hiring teams."
   },
   {
     "name": "Placement Command Center",
@@ -311,11 +354,20 @@
           "Predictive readiness indicators are for planning and require validation against outcomes and monitoring for fairness. They do not determine access to opportunities or guarantee placement."
         ],
         "features": []
+      },
+      {
+        "heading": "Connect student experience with post-interview support",
+        "paragraphs": [
+          "Placement Sentiment 360° extends the placement workflow with voluntary feedback on clarity, fairness, role relevance, feedback quality, self-reported confidence and preparedness. Use recurring themes to improve preparation and interview quality.",
+          "Compare cumulative and selected-drive results by batch year, degree and department, subject to configuration. Include response counts, response rates, date scope and sample sizes; compare like-for-like cohorts and suppress small groups.",
+          "Connect approved readiness gaps to mentor-owned practice, follow-up dates, acknowledgment and completion evidence. Keep identifiable comments out of leadership summaries and sensitive feedback out of recruitment decisions."
+        ],
+        "features": []
       }
     ],
     "cta": "View the Placement Command Center",
     "seoTitle": "Placement Command Center | v campus",
-    "seoDescription": "Review student readiness, recruitment activity, offers and placement status across campuses, departments and batches."
+    "seoDescription": "Coordinate career readiness, placement drives, mentor follow-ups and recruitment progress across campuses, departments and batches with V Campus."
   },
   {
     "name": "Recruitment Intelligence",
@@ -350,6 +402,14 @@
         "paragraphs": [
           "Give recruiters a consistent place to review profiles, interview findings and assessment results. Use human review to consider role context and information that an automated assessment may not capture.",
           "Authorized reviewers decide shortlisting and progression through each round."
+        ],
+        "features": []
+      },
+      {
+        "heading": "Keep student support feedback outside hiring evaluation",
+        "paragraphs": [
+          "Voluntary interview-experience feedback and motivation check-ins help institutions improve support. They must not be used to rank, reject or disadvantage candidates, or be exposed as recruiter-facing suitability signals.",
+          "Recruiters review authorized competency evidence and role-relevant records. People remain responsible for selection and eligibility decisions."
         ],
         "features": []
       }

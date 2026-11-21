@@ -31,6 +31,9 @@ export function ImplementationPage(){return <main id="main"><PageHead title="Imp
  'ERP/SIS integration via approved APIs and structured imports (Excel/CSV); mapped student, staff, department and batch master data.',
  'Role-based access, SSO where supported, least-privilege permissions and audit trails.',
  'Student consent, privacy notices, data retention controls, export/delete processes and recruiter-sharing permissions.',
+ 'Voluntary experience feedback and motivation check-ins, with clear collection notices, correction requests and withdrawal of non-essential consent.',
+ 'Tenant isolation, minimum group sizes, small-cohort suppression and safe exports; keep identifiable comments out of leadership summaries and sensitive feedback out of recruiter-facing profiles.',
+ 'Map approved placement-drive records, InterviewIQ attempts, ReadyScore assessments, CoachAI sessions and mentor assignments to existing academic and student records where supported.',
  'Assessment validity, language fairness, accessibility, human review, appeal/correction workflows and model monitoring.',
  'No automated rejection or high-stakes selection based solely on AI-generated scores or inferred psychological traits.',
 ].map(text=><li key={text}>{text}</li>)}</ul><Link to="/contact" className="text-link">Discuss your governance requirements <ArrowRight/></Link></div></section><PageCTA title="Start with your institutional priorities." copy="Discuss modules, cohorts, reporting and approved connections in a focused demonstration." label="Discuss Your Implementation Scope"/></main>}

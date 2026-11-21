@@ -9,7 +9,7 @@ export function HeroIntro({onDemo}) {
  return <div className="hero-intro">
   <div className="hero-intro-content">
   <motion.div className="eyebrow" {...entrance(.05,12)}>V CAMPUS | Campus to Corporate AI</motion.div>
-  <motion.h1 className="hero-positioning-title" {...entrance(.2,30)}><span className="hero-degree">360°</span> AI Interview Intelligence &amp; Career Readiness</motion.h1>
+  <motion.h1 className="hero-positioning-title" {...entrance(.2,30)}><span className="hero-degree">360°</span> AI Interview, Competency Analysis and Behavioural Insights</motion.h1>
   <motion.h2 className="hero-sub" {...entrance(.5)}>Beyond AI Interviews. The Future of Career Intelligence.</motion.h2>
   <motion.p className="intro" {...entrance(.65)}>One intelligent ecosystem that discovers student potential, develops competencies, delivers personalized interview coaching, measures career readiness and connects students with career opportunities.</motion.p>
   <motion.p className="hero-promise" {...entrance(.75)}>From Student Potential to Professional Excellence.</motion.p>

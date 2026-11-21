@@ -1,15 +1,30 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { COMPANY_NAME } from '../data/company';
+import pages from '../data/pages.json';
 
-export function PageHead({ title = 'v campus | 360° AI Interviews & Competency Analysis', description = 'v campus helps institutions and employers connect 360° AI interviews, competency analysis and behavioural insights with career readiness and candidate evaluation.', noindex = false }) {
+export function PageHead({ title = 'V Campus | AI Interviews for Institutions & Employers', description = 'Connect 360° AI interviews, competency analysis and behavioural insights with career readiness, coaching and human-led hiring for institutions and employers.', socialTitle = title, socialDescription = description, noindex = false }) {
   const { pathname } = useLocation();
   const base = 'https://vcampus.si';
   const url = base + (pathname.replace(/\/+$/, '') || '/');
+  const image = `${base}/media/vcampus-explainer-poster.jpg`;
+  const imageAlt = 'V Campus: students prepare, institutions guide career readiness and recruiters review evidence.';
+  const modulePage = pages.find(page => page.path === pathname);
+  const breadcrumbs = pathname === '/placement-sentiment-360' ? [
+    { name: 'Home', item: `${base}/` },
+    { name: 'Placement Intelligence', item: `${base}/solutions/placement-command-center` },
+    { name: 'Placement Sentiment 360°', item: url },
+  ] : modulePage && !noindex ? [
+    { name: 'Home', item: `${base}/` },
+    ...(pathname === '/platform' ? [] : [{ name: 'Platform', item: `${base}/platform` }]),
+    { name: modulePage.name, item: url },
+  ] : null;
   const graph = [
-    { '@type': 'Organization', '@id': `${base}/#organization`, name: COMPANY_NAME, url: base },
+    { '@type': 'Organization', '@id': `${base}/#organization`, name: COMPANY_NAME, url: base, logo: { '@type': 'ImageObject', url: `${base}/vcampus-logo.jpg` } },
     { '@type': 'WebSite', '@id': `${base}/#website`, name: 'v campus', alternateName: ['vcampus', 'V Campus'], url: `${base}/`, publisher: { '@id': `${base}/#organization` } },
-    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${base}/#website` }, inLanguage: 'en' },
+    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${base}/#website` }, inLanguage: 'en', primaryImageOfPage: { '@id': `${base}/#sharing-image` }, ...(breadcrumbs ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}) },
+    { '@type': 'ImageObject', '@id': `${base}/#sharing-image`, url: image, width: 1920, height: 1080, caption: imageAlt },
+    ...(breadcrumbs ? [{ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })) }] : []),
   ];
   return <Helmet>
     <title>{title}</title>
@@ -18,14 +33,21 @@ export function PageHead({ title = 'v campus | 360° AI Interviews & Competency 
     <link rel="canonical" href={url}/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="v campus"/>
-    <meta property="og:title" content={title}/>
-    <meta property="og:description" content={description}/>
+    <meta property="og:title" content={socialTitle}/>
+    <meta property="og:description" content={socialDescription}/>
     <meta property="og:url" content={url}/>
-    <meta property="og:image" content={`${base}/media/vcampus-explainer-poster.jpg`}/>
+    <meta property="og:locale" content="en_IN"/>
+    <meta property="og:image" content={image}/>
+    <meta property="og:image:secure_url" content={image}/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content="1920"/>
+    <meta property="og:image:height" content="1080"/>
+    <meta property="og:image:alt" content={imageAlt}/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content={title}/>
-    <meta name="twitter:description" content={description}/>
-    <meta name="twitter:image" content={`${base}/media/vcampus-explainer-poster.jpg`}/>
+    <meta name="twitter:title" content={socialTitle}/>
+    <meta name="twitter:description" content={socialDescription}/>
+    <meta name="twitter:image" content={image}/>
+    <meta name="twitter:image:alt" content={imageAlt}/>
     <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
   </Helmet>;
 }

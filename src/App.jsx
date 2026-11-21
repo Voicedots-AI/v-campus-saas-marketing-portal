@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/layout';
 import { HomePage } from './components/home-page';
+import { PlacementSentimentPage } from './components/placement-sentiment';
 import { CareerIntelligencePage } from './components/career-intelligence-page';
 import { modules } from './data/modules';
 import pages from './data/pages.json';
@@ -14,6 +15,7 @@ import './components/ai-studio.css';
 export default function App(){
  return <><Layout modules={modules} pages={pages}>{({onDemo,onPolicy})=><Routes>
   <Route path="/" element={<HomePage onDemo={onDemo}/>}/>
+  <Route path="/placement-sentiment-360" element={<PlacementSentimentPage/>}/>
   {pages.map(page=><Route key={page.path} path={page.path} element={<ModulePageLayout page={page} onDemo={onDemo}/>}/>)}
   {audiences.map(page=><Route key={page.path} path={page.path} element={<AudiencePage page={page}/>}/>)}
   <Route path="/career-intelligence" element={<CareerIntelligencePage onDemo={onDemo}/>}/>

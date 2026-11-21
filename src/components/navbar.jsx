@@ -78,6 +78,7 @@ export const Navbar = forwardRef(function Navbar({ modules, pages, onDemo }, for
    {open === studio ? renderLinks(studioLinks) : open === 'Solutions' ? <><div className="nav-solution-groups">{solutionGroups.map(group => <section className="nav-solution-group" key={group.name} aria-label={group.name}>
     <h2>{group.name}</h2>
     {group.indices.map(i => { const [name, description, Icon] = modules[i]; return <Link className="nav-module" to={pages[i + 1].path} key={name} onClick={close}><span className={`nav-brand-icon nav-brand-${i % 4}`}><Icon size={26}/></span><div><strong>{name}</strong><p>{description}</p></div></Link>; })}
+    {group.name === 'Placement & recruitment' && <Link className="nav-module-child" to="/placement-sentiment-360" onClick={close}>Placement Sentiment 360°</Link>}
    </section>)}</div><section className="nav-solution-audiences" aria-labelledby="solution-audiences-title"><h2 id="solution-audiences-title">Solutions for every role</h2>{renderLinks(solutionAudienceLinks)}</section></> : renderLinks(open === 'Resources' ? resourceLinks : companyLinks)}
    <button type="button" className="nav-panel-close" aria-label="Close dropdown" onClick={() => { triggers.current[open]?.focus(); setOpen(null); }}><X/></button>
   </motion.div>}</AnimatePresence>

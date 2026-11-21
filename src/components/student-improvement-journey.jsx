@@ -20,6 +20,7 @@ export function StudentImprovementJourney({ compact = false }) {
      <li key={title}><h3>{title}</h3><p>{description}</p></li>
     ))}
    </ol>
+   <p>Listen to voluntary student feedback. Understand the competency evidence. Act through focused practice and mentor support, then reassess progress.</p>
    <Link className="student-journey-link" to="/career-intelligence#student-improvement">Explore the full career journey <ArrowRight size={17}/></Link>
   </section>
  );
