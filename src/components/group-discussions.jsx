@@ -57,9 +57,8 @@ function DiscussionJourney() {
 }
 
 function DiscussionRoom() {
-  return <figure className="gd-room" aria-labelledby="gd-room-caption">
-    <img className="gd-room-image" src="/images/ai-group-discussion-preview.jpeg" alt="Illustrative AI group discussion interface with four students, an AI moderator, discussion topic, transcript and assessment panels" width="1175" height="663"/>
-    <figcaption id="gd-room-caption">Illustrative discussion room · Sample participants, scores and outcomes. Progression requires human review.</figcaption>
+  return <figure className="gd-room gd-room-bare" aria-label="Illustrative discussion room">
+    <img className="gd-room-image" src="/images/ai-group-discussion-clean.png" alt="Illustrative AI group discussion interface with four students, an AI moderator, discussion topic, transcript and assessment panels" width="1672" height="941"/>
   </figure>;
 }
 export function GroupDiscussionSpotlight() {

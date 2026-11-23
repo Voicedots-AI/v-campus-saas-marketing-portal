@@ -11,6 +11,8 @@
 .gd-scope { font-size: .8125rem; max-width: 76ch; margin-top: 24px; }
 .gd-room { margin: 0; border: 1px solid var(--border); background: var(--card); border-radius: 16px; padding: 20px; box-shadow: 0 20px 60px #174fa312; min-width: 0; }
 .gd-room-image { display: block; width: 100%; height: auto; border-radius: 10px; }
+.gd-room.gd-room-bare { border: 0; padding: 0; background: transparent; box-shadow: none; border-radius: 0; }
+.gd-room-bare .gd-room-image { border-radius: 0; }
 .gd-room figcaption { font-size: .6875rem; color: var(--muted-foreground); margin-top: 16px; }
 .gd-rounds { list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 0; margin: 48px 0 0; border-top: 1px solid var(--border); }
 .gd-rounds li { position: relative; padding: 24px 24px 0 0; font-size: .875rem; font-weight: 600; }
