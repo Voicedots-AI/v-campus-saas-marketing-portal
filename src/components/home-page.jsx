@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { HeroIntro } from './hero-intro';
 import { PostInterviewSection } from './placement-sentiment';
+import { GroupDiscussionSpotlight } from './group-discussions';
 import { AutonomousInitiatives, CareerInnovations } from './career-innovations';
 import { ModuleBento } from './module-bento';
 import { Button } from './ui/button';
@@ -19,6 +20,7 @@ export function HomePage({ onDemo: bookDemo }) {
     <main id="main">
       <section className="hero"><HeroIntro onDemo={bookDemo} /></section>
       <ModuleBento />
+      <GroupDiscussionSpotlight />
       <CareerInnovations />
       <AutonomousInitiatives />
       <PostInterviewSection />

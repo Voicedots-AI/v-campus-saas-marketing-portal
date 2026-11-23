@@ -7,6 +7,7 @@ import { Card } from './ui/card';
 import { ArrowRight } from './brand-marks';
 import { ModuleShowcase, ModuleJourney, moduleDesigns, EvidenceExample, InterviewFormats, CoachSchedule } from './module-showcase';
 import './module-pages.css';
+import { GroupDiscussionModuleSection } from './group-discussions';
 
 export function ModulePageLayout({page,onDemo}) {
  const reduced=useReducedMotion();
@@ -21,6 +22,7 @@ export function ModulePageLayout({page,onDemo}) {
  {design.kind==='coach'&&<CoachSchedule/>}
  {page.path==='/platform'&&<div className="section platform-governance-link"><Link to="/implementation#governance">Explore integrations, access and governance <ArrowRight/></Link></div>}
  <EvidenceExample kind={design.kind}/>
+ {page.path==='/solutions/recruitment-intelligence' ? <GroupDiscussionModuleSection/> : ['/solutions/ai-interviews','/solutions/ai-assessments','/solutions/candidate-scorecard','/solutions/placement-command-center'].includes(page.path)&&<div className="module-sentiment-link"><Link className="sentiment-text-link" to="/solutions/ai-group-discussions">Explore AI Group Discussion Intelligence</Link></div>}
  {['/solutions/ai-career-coach','/solutions/ai-interviews','/solutions/ai-assessments','/solutions/candidate-scorecard','/solutions/placement-command-center','/solutions/recruitment-intelligence'].includes(page.path)&&<div className="module-sentiment-link"><Link className="sentiment-text-link" to="/placement-sentiment-360">Explore Placement Sentiment 360° and CoachAI progress</Link></div>}
  <div className="product-sections" id="module-details">{page.sections.map((section,i)=><section className={'product-section '+(section.features.length?'module-capabilities':'module-editorial')+(i%2?' tinted':'')} key={section.heading}><div className="module-section-heading"><div className="section-number">{String(i+1).padStart(2,'0')} / {page.name}</div><h2>{section.heading}</h2></div><div className="module-section-body"><div className="product-copy">{section.paragraphs.map(p=><p key={p}>{p}</p>)}</div>{section.features.length>0&&<div className="feature-grid">{section.features.map((feature,j)=>{const parts=feature.split(' — ');return <Card key={feature} className="feature-card"><span className="feature-number">{String(j+1).padStart(2,'0')}</span><div>{parts.length>1?<><h3>{parts[0]}</h3><p>{parts.slice(1).join(' — ')}</p></>:<p>{feature}</p>}</div></Card>})}</div>}</div></section>)}</div>
  {page.path==='/platform'&&<section className="section solutions"><div className="eyebrow">EXPLORE THE ECOSYSTEM</div><h2>Connected modules.<br/>A continuous career journey.</h2><div className="feature-grid">{pages.slice(1).map((module,i)=><Card className="feature-card" key={module.path}><span className="feature-number">0{i+1}</span><h3><Link to={module.path}>{module.name}</Link></h3><p>{module.intro}</p><Link className="explore" to={module.path}>Explore module <ArrowRight/></Link></Card>)}</div></section>}
