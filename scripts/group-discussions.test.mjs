@@ -9,7 +9,8 @@ test('group discussion page is discoverable from the homepage, related modules a
  for (const path of ['', 'solutions/recruitment-intelligence', 'solutions/ai-interviews', 'solutions/ai-assessments', 'solutions/candidate-scorecard', 'solutions/placement-command-center']) {
   const html = await read(path);
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
-  assert.ok(main?.includes(`href="${route}"`), `Missing contextual link on /${path}`);
+  const target = path === 'solutions/recruitment-intelligence' ? `${route}#management` : route;
+  assert.ok(main?.includes(`href="${target}"`), `Missing contextual link on /${path}`);
  }
  assert.ok((await readFile('dist/sitemap.xml', 'utf8')).includes(`https://vcampus.si${route}`));
 });

@@ -22,6 +22,11 @@
 .gd-spotlight .gd-rounds li { padding: 12px 0; }
 .gd-spotlight .gd-round-arrow { right: 8px; top: 32px; }
 .gd-module-section p { max-width: 75ch; }
+.gd-management { scroll-margin-top: calc(var(--nav-height) + 24px); }
+.gd-management-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; }
+.gd-management-items { display: grid; gap: 24px; }
+.gd-management-items h3 { font-size: 1.125rem; margin-bottom: 8px; }
+.gd-management-items p { font-size: .9375rem; margin: 0; }
 .gd-section-heading { max-width: 760px; margin-bottom: 32px; }
 .gd-section-heading h2 { margin-block: 12px 20px; }
 .gd-highlights { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 32px 24px; }
@@ -52,7 +57,7 @@
 .gd-faq { max-width: 1000px !important; }
 .gd-journey { scroll-margin-top: calc(var(--nav-height) + 24px); }
 @media(max-width: 1000px) {
- .gd-hero-grid, .gd-spotlight { grid-template-columns: 1fr; }
+ .gd-hero-grid, .gd-spotlight, .gd-management-grid { grid-template-columns: 1fr; }
  .gd-hero-grid { gap: 32px; }
  .gd-room { max-width: 700px; }
  .gd-highlights, .gd-detail-columns { grid-template-columns: repeat(2,minmax(0,1fr)); }
