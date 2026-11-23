@@ -12,6 +12,8 @@ const screens = [
   { slug: 'ats-fit-assessment', title: 'ATS Fit Assessment', width: 1586, height: 992 },
   { slug: 'candidate-assessment-scorecard', title: 'Candidate Assessment Scorecard', width: 1058, height: 1342 },
   { slug: 'student-assessment-intelligence', title: 'Student Assessment Intelligence', width: 1280, height: 795 },
+  { slug: 'ai-group-discussion', title: 'AI-Moderated Group Discussion', width: 1096, height: 708 },
+  { slug: 'ai-interview-workspace', title: 'AI Interview Workspace', width: 1146, height: 640 },
 ];
 
 export function DashboardPreview() {

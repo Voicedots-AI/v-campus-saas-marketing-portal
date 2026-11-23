@@ -50,18 +50,10 @@ function DiscussionJourney() {
 
 function DiscussionRoom() {
   return <figure className="gd-room" aria-labelledby="gd-room-caption">
-    <div className="gd-room-top"><span>ROUND 02 / GROUP DISCUSSION</span><span className="gd-room-time">20:00 <small>sample timer</small></span></div>
-    <div className="gd-room-topic"><span className="eyebrow">SOFTWARE ENGINEER · SAMPLE ROLE</span><h3>How should a team balance delivery speed with product quality?</h3></div>
-    <div className="gd-participants">
-      <div className="gd-participant gd-moderator"><img src="/images/interview-practice.webp" alt="Illustrative human-like AI moderator" width="1100" height="733"/><span>AI Moderator <small>Guiding the discussion</small></span></div>
-      {['Aarav', 'Meera', 'Riya'].map((name, i) => <div className={`gd-participant gd-student gd-student-${i}`} key={name}><UserRound size={72}/><span>{name} <small>{i === 0 ? 'Speaking in example' : 'Joined in example'}</small></span></div>)}
-    </div>
-    <div className="gd-room-prompt"><Mic size={24}/><p><strong>A question for the group</strong>What trade-off would you make, and how would you build on your teammate’s idea?</p></div>
-    <div className="gd-room-status"><span>Topic & rules</span><span>Attributed transcript</span><span>Participation evidence</span></div>
-    <figcaption id="gd-room-caption">Illustrative discussion room · Sample participants and topic</figcaption>
+    <img className="gd-room-image" src="/images/ai-group-discussion-preview.jpeg" alt="Illustrative AI group discussion interface with four students, an AI moderator, discussion topic, transcript and assessment panels" width="1175" height="663"/>
+    <figcaption id="gd-room-caption">Illustrative discussion room · Sample participants, scores and outcomes. Progression requires human review.</figcaption>
   </figure>;
 }
-
 export function GroupDiscussionSpotlight() {
   return <section className="section gd-spotlight" aria-labelledby="gd-spotlight-title"><div className="gd-spotlight-copy"><div className="eyebrow">THE NEXT ROUND OF READINESS</div><h2 id="gd-spotlight-title">From interviews to intelligent group discussions.</h2><p>Bring shortlisted students into job-specific, AI-moderated conversations. Connect individual interview evidence with how students listen, reason and collaborate.</p><div className="gd-tags"><span>3–5 students</span><span>20/30 minutes</span><span>Job-specific topics</span></div><Link className="gd-text-link" to={discussionPath}>Explore AI Group Discussions <ArrowRight/></Link></div><DiscussionJourney/></section>;
 }
