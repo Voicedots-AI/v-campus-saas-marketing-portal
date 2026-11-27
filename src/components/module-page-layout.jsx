@@ -8,6 +8,7 @@ import { ArrowRight } from './brand-marks';
 import { ModuleShowcase, ModuleJourney, moduleDesigns, EvidenceExample, InterviewFormats, CoachSchedule } from './module-showcase';
 import './module-pages.css';
 import { GroupDiscussionModuleSection } from './group-discussions';
+import { DevelopmentFramework, PortfolioCatalogue, PortfolioConnections } from './portfolio';
 
 export function ModulePageLayout({page,onDemo}) {
  const reduced=useReducedMotion();
@@ -22,6 +23,12 @@ export function ModulePageLayout({page,onDemo}) {
  {design.kind==='coach'&&<CoachSchedule/>}
  {page.path==='/platform'&&<div className="section platform-governance-link"><Link to="/implementation#governance">Explore integrations, access and governance <ArrowRight/></Link></div>}
  <EvidenceExample kind={design.kind}/>
+ {['/solutions/ai-assessments','/solutions/competency-intelligence','/solutions/candidate-scorecard'].includes(page.path)&&<DevelopmentFramework/>}
+ {page.path==='/platform'&&<PortfolioCatalogue hub/>}
+ {page.path==='/solutions/ai-interviews'&&<PortfolioCatalogue groups={['interviews']}/>}
+ {page.path==='/solutions/ai-assessments'&&<PortfolioCatalogue groups={['assessment']}/>}
+ {page.path==='/solutions/ai-career-coach'&&<><PortfolioCatalogue groups={['coaching']}/><PortfolioConnections paths={['mentoring']}/></>}
+ {['/solutions/recruitment-intelligence','/solutions/placement-command-center'].includes(page.path)&&<><PortfolioCatalogue groups={['placement']}/><PortfolioConnections paths={['employers','communication','management']}/></>}
  {page.path==='/solutions/recruitment-intelligence' ? <GroupDiscussionModuleSection/> : ['/solutions/ai-interviews','/solutions/ai-assessments','/solutions/candidate-scorecard','/solutions/placement-command-center'].includes(page.path)&&<div className="module-sentiment-link"><Link className="sentiment-text-link" to="/solutions/ai-group-discussions">Explore AI Group Discussion Intelligence</Link></div>}
  {['/solutions/ai-career-coach','/solutions/ai-interviews','/solutions/ai-assessments','/solutions/candidate-scorecard','/solutions/placement-command-center','/solutions/recruitment-intelligence'].includes(page.path)&&<div className="module-sentiment-link"><Link className="sentiment-text-link" to="/placement-sentiment-360">Explore Placement Sentiment 360° and CoachAI progress</Link></div>}
  <div className="product-sections" id="module-details">{page.sections.map((section,i)=><section className={'product-section '+(section.features.length?'module-capabilities':'module-editorial')+(i%2?' tinted':'')} key={section.heading}><div className="module-section-heading"><div className="section-number">{String(i+1).padStart(2,'0')} / {page.name}</div><h2>{section.heading}</h2></div><div className="module-section-body"><div className="product-copy">{section.paragraphs.map(p=><p key={p}>{p}</p>)}</div>{section.features.length>0&&<div className="feature-grid">{section.features.map((feature,j)=>{const parts=feature.split(' — ');return <Card key={feature} className="feature-card"><span className="feature-number">{String(j+1).padStart(2,'0')}</span><div>{parts.length>1?<><h3>{parts[0]}</h3><p>{parts.slice(1).join(' — ')}</p></>:<p>{feature}</p>}</div></Card>})}</div>}</div></section>)}</div>

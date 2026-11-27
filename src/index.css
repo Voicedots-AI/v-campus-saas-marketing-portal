@@ -188,3 +188,10 @@ header svg,.mega svg,.button svg{flex-shrink:0}
  .nav-solution-group h2{font-size:13px;margin-bottom:8px}
  .nav-mega-simple .nav-role-grid{grid-template-columns:1fr;padding:12px 24px;gap:0}
 }
+/* Keep the shared closing CTA readable when its heading wraps. */
+.closing.page-cta{padding:72px 5%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.closing.page-cta>.eyebrow{margin:0 0 24px;line-height:1.5}
+.closing.page-cta>h2{max-width:1000px;margin:0 0 20px;line-height:1.25}
+.closing.page-cta>p{max-width:740px;margin:0 0 32px;line-height:1.8}
+.closing.page-cta>.button{max-width:100%;white-space:normal;line-height:1.5}
+@media(max-width:600px){.closing.page-cta{padding:52px 6%}.closing.page-cta>.eyebrow{margin-bottom:20px}.closing.page-cta>h2{margin-bottom:18px}.closing.page-cta>p{margin-bottom:28px}}

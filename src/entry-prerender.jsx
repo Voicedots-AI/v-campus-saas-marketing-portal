@@ -4,8 +4,9 @@ import { HelmetProvider } from 'react-helmet-async';
 import App from './App';
 import pages from './data/pages.json';
 import { audiences } from './data/site-content';
+import { portfolioDestinations } from './data/portfolio';
 
-export const routes = ['/', ...pages.map(p => p.path), ...audiences.map(p => p.path), '/solutions/ai-group-discussions', '/placement-sentiment-360', '/career-intelligence', '/about', '/implementation', '/blogs', '/resources', '/contact', '/book-demo'];
+export const routes = ['/', ...pages.map(p => p.path), ...audiences.map(p => p.path), ...portfolioDestinations.map(p=>p.path), '/solutions/ai-group-discussions', '/placement-sentiment-360', '/career-intelligence', '/about', '/implementation', '/blogs', '/resources', '/contact', '/book-demo'];
 export function render(url) {
   const context = {};
   const body = renderToString(<HelmetProvider context={context}><StaticRouter location={url}><App/></StaticRouter></HelmetProvider>);

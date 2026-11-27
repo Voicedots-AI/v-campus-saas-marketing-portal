@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { HeroIntro } from './hero-intro';
 import { PostInterviewSection } from './placement-sentiment';
 import { GroupDiscussionSpotlight } from './group-discussions';
+import { DevelopmentFramework, MedicalSpotlight } from './portfolio';
 import { AutonomousInitiatives, CareerInnovations } from './career-innovations';
 import { ModuleBento } from './module-bento';
 import { Button } from './ui/button';
@@ -20,10 +21,13 @@ export function HomePage({ onDemo: bookDemo }) {
     <main id="main">
       <section className="hero"><HeroIntro onDemo={bookDemo} /></section>
       <ModuleBento />
+      <DevelopmentFramework compact />
       <GroupDiscussionSpotlight />
       <CareerInnovations />
       <AutonomousInitiatives />
       <PostInterviewSection />
+      <MedicalSpotlight />
+      <div className="section"><Link className="portfolio-link" to="/platform#portfolio">Explore the full institutional portfolio <ArrowRight/></Link></div>
       <section id="audiences" aria-labelledby="home-audiences-title">
         <Reveal className="home-audiences">
           <div className="eyebrow">DIFFERENT PERSPECTIVES. SHARED PROGRESS.</div>
@@ -45,7 +49,7 @@ export function HomePage({ onDemo: bookDemo }) {
         </Reveal>
       </section>
       <section className="closing home-closing" aria-labelledby="home-closing-title">
-        <h2 id="home-closing-title">See who’s ready.<br /><span>Know what to do next.</span></h2>
+        <h2 id="home-closing-title">One Student.<br /><span>Complete Development Intelligence.</span></h2>
         <p>See how V Campus turns interview evidence into focused coaching and gives placement and hiring teams a clearer view of candidate readiness.</p>
         <Button onClick={bookDemo}>Schedule a 30-Minute Demo <ArrowRight size={18} /></Button>
       </section>

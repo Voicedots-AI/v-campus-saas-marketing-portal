@@ -10,10 +10,10 @@ const stages = [
  ['AI interview', 'Practise a role-relevant conversation with contextual questions and follow-ups.', 'Practise the conversation.', Mic],
  ['Evidence-based assessment', 'Review observable response evidence against defined criteria. Keep the reasoning behind the feedback visible.', 'See what supports the feedback.', Brain],
  ['Skill gap analysis', 'Compare the evidence with role requirements to identify strengths, gaps and areas needing further review.', 'Find what to work on next.', Compass],
- ['AI coaching', 'Translate development priorities into a practical plan, with focused practice and a schedule the student chooses.', 'Make practice part of the plan.', Sparkles],
+ ['AI coaching', 'Translate development priorities into a practical plan, with focused practice, mentor conversations, agreed tasks and a schedule the student chooses.', 'Make practice part of the plan.', Sparkles],
  ['Reassessment', 'Revisit relevant assessments and interview practice to understand what has changed over time.', 'See what changed after practice.', Brain],
  ['Career readiness', 'Bring preparation and assessment evidence together. Readiness guides support; it does not determine placement eligibility.', 'Bring the evidence together.', UserRound],
- ['Placement workflows', 'Coordinate opportunities, recruitment rounds and candidate review through institution-managed workflows.', 'Connect preparation to opportunities.', Briefcase],
+ ['Placement workflows', 'Connect an approved interview shortlist to AI-moderated group discussions, technical and HR rounds, and human-reviewed placement decisions.', 'Connect preparation to opportunities.', Briefcase],
  ['Outcome insights', 'Review participation, development and placement activity to inform future institutional support.', 'Use outcomes to improve support.', LayoutDashboard],
 ];
 

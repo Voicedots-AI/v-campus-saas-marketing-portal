@@ -2,13 +2,14 @@ import { forwardRef, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Button } from './ui/button';
-import { ChevronDown, Menu, X } from './brand-marks';
+import { ChevronDown, Menu, X, Brain } from './brand-marks';
 
 const studio = 'Intelligence';
 const studioLinks = [
  ['Platform', 'Explore the v campus platform.', '/platform'],
  ['AI Interview', 'Explore mock and live interviews, role simulations and assessment evidence.', '/solutions/ai-interviews'],
  ['Career Intelligence', 'Explore CareerTwin, ReadyScore, CareerPass and role alignment.', '/career-intelligence']
+ ,['Institutional Portfolio', 'Explore administration, mentoring, employer relationships and communication.', '/platform#portfolio']
 ];
 const solutionGroups = [
  { name: 'Preparation', indices: [0, 1, 2] },
@@ -78,6 +79,7 @@ export const Navbar = forwardRef(function Navbar({ modules, pages, onDemo }, for
    {open === studio ? renderLinks(studioLinks) : open === 'Solutions' ? <><div className="nav-solution-groups">{solutionGroups.map(group => <section className="nav-solution-group" key={group.name} aria-label={group.name}>
     <h2>{group.name}</h2>
     {group.indices.map(i => { const [name, description, Icon] = modules[i]; return <Link className="nav-module" to={pages[i + 1].path} key={name} onClick={close}><span className={`nav-brand-icon nav-brand-${i % 4}`}><Icon size={26}/></span><div><strong>{name}</strong><p>{description}</p></div></Link>; })}
+    {group.name === 'Evidence & coaching' && <Link className="nav-module" to="/solutions/medscore-720" onClick={close}><span className="nav-brand-icon nav-brand-1"><Brain size={26}/></span><div><strong>Medical Colleges · MedScore 720°</strong><p>Competency, professional conduct and student development for medical education.</p></div></Link>}
     {group.name === 'Placement & recruitment' && <><Link className="nav-module-child" to="/solutions/ai-group-discussions" onClick={close}>AI Group Discussion Intelligence</Link><Link className="nav-module-child" to="/placement-sentiment-360" onClick={close}>Placement Sentiment 360°</Link></>}
    </section>)}</div><section className="nav-solution-audiences" aria-labelledby="solution-audiences-title"><h2 id="solution-audiences-title">Solutions for every role</h2>{renderLinks(solutionAudienceLinks)}</section></> : renderLinks(open === 'Resources' ? resourceLinks : companyLinks)}
    <button type="button" className="nav-panel-close" aria-label="Close dropdown" onClick={() => { triggers.current[open]?.focus(); setOpen(null); }}><X/></button>

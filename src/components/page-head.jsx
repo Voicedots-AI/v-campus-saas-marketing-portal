@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { COMPANY_NAME } from '../data/company';
 import pages from '../data/pages.json';
+import { portfolioDestinations } from '../data/portfolio';
 
 export function PageHead({ title = 'V Campus | AI Interviews for Institutions & Employers', description = 'Connect 360° AI interviews, competency analysis and behavioural insights with career readiness, coaching and human-led hiring for institutions and employers.', socialTitle = title, socialDescription = description, noindex = false }) {
   const { pathname } = useLocation();
@@ -9,7 +10,7 @@ export function PageHead({ title = 'V Campus | AI Interviews for Institutions & 
   const url = base + (pathname.replace(/\/+$/, '') || '/');
   const image = `${base}/media/vcampus-explainer-poster.jpg`;
   const imageAlt = 'V Campus: students prepare, institutions guide career readiness and recruiters review evidence.';
-  const modulePage = pages.find(page => page.path === pathname) || (pathname === '/solutions/ai-group-discussions' ? { name: 'AI Group Discussions' } : null);
+  const modulePage = pages.find(page => page.path === pathname) || portfolioDestinations.find(page=>page.path===pathname) || (pathname === '/solutions/ai-group-discussions' ? { name: 'AI Group Discussions' } : null);
   const breadcrumbs = pathname === '/placement-sentiment-360' ? [
     { name: 'Home', item: `${base}/` },
     { name: 'Placement Intelligence', item: `${base}/solutions/placement-command-center` },

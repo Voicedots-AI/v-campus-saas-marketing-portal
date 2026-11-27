@@ -53,3 +53,8 @@
 @media (max-width: 600px) {
   .career-workflow-node-line { font-size: 13px; }
 }
+/* The connected path remains decorative; ordered buttons carry the journey. */
+.career-workflow-map{background:var(--background)}
+.career-workflow-track{stroke:var(--brand-green);stroke-width:4;opacity:.45}
+.career-workflow-signal{stroke:var(--sales-link);stroke-width:4}
+@media(min-width:601px){.career-workflow-stages>li:nth-child(odd) .career-workflow-stage{transform:translateY(-10px)}.career-workflow-stages>li:nth-child(even) .career-workflow-stage{transform:translateY(10px)}.career-workflow-stage{background:var(--background);box-shadow:none;border-radius:8px}}
