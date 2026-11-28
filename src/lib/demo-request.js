@@ -1,4 +1,5 @@
-export const DEMO_RECIPIENT = 'voicedotsio@gmail.com';
+import { CONTACT_EMAIL } from '../data/company.js';
+export const DEMO_RECIPIENT = CONTACT_EMAIL;
 export const DEMO_ENDPOINT = `https://formsubmit.co/ajax/${DEMO_RECIPIENT}`;
 
 export class DemoRequestError extends Error {

@@ -61,7 +61,7 @@ test('contact enquiries send the actual message and type to the same recipient',
 test('request uses only the fixed recipient and preserves reply email', async () => {
   for (const success of [true, 'true']) {
     await sendDemoRequest(enquiry(), async (url, options) => {
-      assert.equal(url, 'https://formsubmit.co/ajax/voicedotsio@gmail.com');
+      assert.equal(url, 'https://formsubmit.co/ajax/mohasina@voicedots.ai');
       assert.equal(url, DEMO_ENDPOINT);
       assert.equal(options.method, 'POST');
       assert.equal(JSON.parse(options.body).email, 'test@example.com');
@@ -86,7 +86,7 @@ test('activation response explains the required owner action for the current web
     error => error instanceof DemoRequestError
       && error.code === 'activation_required'
       && error.message.includes('this website address')
-      && error.message.includes('voicedotsio@gmail.com')
+      && error.message.includes('mohasina@voicedots.ai')
       && error.message.includes('Activate Form'),
   );
 });
