@@ -41,59 +41,53 @@ test('optional fields have readable defaults and marketing consent is opt-in', (
   assert.equal(payload['Contact consent'], 'No');
 });
 
-test('contact enquiries send the actual message and type to the same recipient', async () => {
-  const values = enquiry();
-  values.set('enquiryType', 'Employer participation');
-  const payload = contactPayload(values);
-  assert.equal(payload.Message, 'Discuss assessment workflows.');
-  assert.equal(payload['Enquiry type'], 'Employer participation');
-  assert.equal(payload._subject, 'v campus — contact enquiry');
-  assert.equal(payload['Contact consent'], 'Yes');
-  assert.equal(payload.Duration, undefined);
-  await sendContactRequest(values, async (url, options) => {
-    assert.equal(url, DEMO_ENDPOINT);
-    assert.deepEqual(JSON.parse(options.body), payload);
-    return Response.json({ success: 'true' });
-  });
-  await assert.rejects(sendContactRequest(values, async () => Response.json({ success: 'false' })));
+test('contact draft retains the message, type and fixed recipient without a network request', async () => {
+ const values=enquiry(); values.set('enquiryType','Employer participation');
+ const result=await sendContactRequest(values,()=>{throw new Error('Draft must not send');},'');
+ assert.equal(result.mode,'draft');
+ const url=new URL(result.mailto);
+ assert.equal(url.pathname,'mohasina@voicedots.ai');
+ assert.equal(url.searchParams.get('subject'),'v campus — contact enquiry');
+ assert.match(url.searchParams.get('body'),/Message: Discuss assessment workflows\./);
+ assert.match(result.body,/Enquiry type: Employer participation/);
+ assert.match(result.body,/\r\n/);
 });
 
-test('request uses only the fixed recipient and preserves reply email', async () => {
-  for (const success of [true, 'true']) {
-    await sendDemoRequest(enquiry(), async (url, options) => {
-      assert.equal(url, 'https://formsubmit.co/ajax/mohasina@voicedots.ai');
-      assert.equal(url, DEMO_ENDPOINT);
-      assert.equal(options.method, 'POST');
-      assert.equal(JSON.parse(options.body).email, 'test@example.com');
-      assert.ok(options.signal instanceof AbortSignal);
-      return Response.json({ success });
-    });
-  }
+test('demo draft encodes special characters and preserves full content', async () => {
+ const values=enquiry(); const message='A&B + growth? #720°\nதமிழ் and café 😃';
+ values.set('requirements',message);values.set('fullName','A & B');
+ const result=await sendDemoRequest(values,()=>{throw new Error('No network');},'');
+ const url=new URL(result.mailto);
+ assert.equal(url.pathname,'mohasina@voicedots.ai');
+ assert.equal(url.searchParams.get('body'),result.body);
+ assert.ok(result.body.includes(message));assert.ok(result.body.includes('name: A & B'));
+ assert.equal(url.searchParams.get('subject'),'v campus — 30-minute demo request');
+ assert.match(result.body,/Solutions of interest: AI Interviews, Competency Intelligence/);
+ assert.match(result.body,/Preferred time: 14:30/);
 });
 
-test('activation-required, provider rejection, and missing success never count as sent', async () => {
-  for (const body of [
-    { success: 'false', message: 'This form needs Activation.' },
-    { success: false }, {}, { success: 'unexpected' },
-  ]) {
-    await assert.rejects(sendDemoRequest(enquiry(), async () => Response.json(body)));
-  }
+const endpoint='https://formspree.io/f/testform';
+test('configured Formspree sends both forms and requires a positive response', async () => {
+ for(const send of [sendDemoRequest,sendContactRequest]){
+  const result=await send(enquiry(),async(url,options)=>{
+   assert.equal(url,endpoint);assert.equal(options.method,'POST');
+   assert.equal(options.headers.Accept,'application/json');
+   assert.equal(JSON.parse(options.body).email,'test@example.com');
+   assert.ok(options.signal instanceof AbortSignal);return Response.json({ok:true});
+  },endpoint);
+  assert.equal(result.mode,'submitted');
+ }
 });
 
-test('activation response explains the required owner action for the current website address', async () => {
-  await assert.rejects(
-    sendDemoRequest(enquiry(), async () => Response.json({ success: 'false', message: 'This form needs Activation.' })),
-    error => error instanceof DemoRequestError
-      && error.code === 'activation_required'
-      && error.message.includes('this website address')
-      && error.message.includes('mohasina@voicedots.ai')
-      && error.message.includes('Activate Form'),
-  );
+test('invalid endpoints never receive visitor data',async()=>{
+ for(const url of ['https://example.com/f/test','http://formspree.io/f/test','https://formspree.io.evil.test/f/test','https://formspree.io/f/FORM_ID','https://formspree.io/f/']){
+  await assert.rejects(sendDemoRequest(enquiry(),()=>{throw Error('Must not send');},url), e=>e instanceof DemoRequestError&&e.code==='configuration');
+ }
 });
 
-test('HTTP errors, malformed responses, network errors and timeouts allow failure handling', async () => {
-  await assert.rejects(sendDemoRequest(enquiry(), async () => Response.json({ success: true }, { status: 500 })));
-  await assert.rejects(sendDemoRequest(enquiry(), async () => new Response('<html>Service unavailable</html>')));
-  await assert.rejects(sendDemoRequest(enquiry(), async () => { throw new TypeError('Network unavailable'); }));
-  await assert.rejects(sendDemoRequest(enquiry(), async () => { throw new DOMException('Timed out', 'TimeoutError'); }));
+test('provider rejection, rate limits, malformed data and network failures stay failures',async()=>{
+ for(const response of [Response.json({ok:false}),Response.json({}),Response.json({ok:true},{status:429}),new Response('<html>Error</html>')])
+  await assert.rejects(sendDemoRequest(enquiry(),async()=>response,endpoint));
+ for(const error of [new TypeError('Network unavailable'),new DOMException('Timeout','TimeoutError')])
+  await assert.rejects(sendDemoRequest(enquiry(),async()=>{throw error},endpoint));
 });

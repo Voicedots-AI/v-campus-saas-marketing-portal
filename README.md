@@ -45,22 +45,9 @@ The website targets **institutions and employers**, with **360° AI Interview, C
 
 ## Delivery boundaries
 
-The `/book-demo` form validates in the browser and posts demo requests to FormSubmit for forwarding to `voicedotsio@gmail.com`. The `/contact` form uses the same recipient and delivery service, with a distinct contact-enquiry subject and the actual enquiry type/message. Policy controls clearly identify pending legal content. All dashboard/student metrics are illustrative. No live SaaS records or hiring decisions are implemented here.
+This is a marketing website. Dashboard/student metrics are illustrative; no live SaaS records or hiring decisions are implemented. A demo enquiry does not reserve a calendar slot. The previous FormSubmit delivery path is retired in this local update.
 
-The site is deployed on Vercel: [https://vcampus.si](https://vcampus.si). The GitHub repository is connected for future deployments. Filesystem-first routing preserves static media and falls back to index.html for React routes; homepage, Platform, AI Assessments and the narrated MP4 returned HTTP 200. Email delivery requires recipient activation for the website address. Final legal/contact details and operational claims remain review items; the custom domain is vcampus.si.
+### Enquiry delivery
+Without `VITE_FORMSPREE_ENDPOINT`, contact and demo forms validate the visitor's details and prepare a `mailto:` draft addressed to mohasina@voicedots.ai. The visitor chooses Open email draft, then reviews and presses Send in their email app. The site does not claim delivery. The draft can be reopened, edited, or copied if an email app is unavailable.
 
-## Demo request email
-
-The fixed recipient is `voicedotsio@gmail.com` in `src/lib/demo-request.js`. FormSubmit receives the submitted details and sends a table-format email; the visitor email becomes the reply address. The request includes selected solutions, scheduling preferences with timezone, requirements, and separate contact/marketing consent. No API key is embedded in the website.
-
-Before launch, click **Activate Form** in the FormSubmit email sent to the recipient inbox. Activation is required for each website address before requests can be delivered. Development addresses such as `localhost:5173` and `127.0.0.1:5174` may require their own activation even when production is active. Keep one stable development URL, submit there, then activate the latest matching FormSubmit email and retry on that same URL. A success message is shown only when FormSubmit reports success; rejected requests and network failures preserve entries and offer retry/direct email. A demo request does not reserve a calendar slot.
-
-Verify with `node --test scripts/demo-request.test.js scripts/enquiry-validation.test.js` and `npm run build`. On 23 October 2026, seven automated tests passed and the production build passed. The first live request returned an activation-required response. After the recipient confirmed activation, the live retest returned HTTP 200 with `success: "true"` and `The form was submitted successfully.` This confirms provider acceptance; inbox receipt was not independently inspected. Browser UI verification was unavailable because the in-app browser could not reach the local dev server.
-
-A follow-up live origin check on 23 October 2026 confirmed that the production origin was accepted while `http://localhost:5173` and `http://127.0.0.1:5174` returned activation-required responses. The UI now distinguishes this response from ordinary delivery failures and explains the owner activation step.
-
-The contact preview was replaced with real delivery on 23 October 2026. Both forms wait for provider acceptance before showing success. A live test using the production `/contact` referrer returned `success: "true"`.
-
-Published both delivery forms to production at `https://vcampus.si` on 23 October 2026 (deployment `dpl_8XFFFX2mRDGZXY8aVHUXNVQj2kCQ`). Both published routes returned HTTP 200; the deployed bundle contains `Send My Enquiry` and the contact-email subject, with no old preview-completion message. A real browser check confirmed required-field validation. FormSubmit still requires activation for `vcampus.si`, although the older Vercel origin is already activated; the domain activation email was triggered.
-
-After the owner activated `vcampus.si`, both published forms were tested through the browser on 23 October 2026. Contact displayed **Your enquiry has been submitted.** and the 30-minute demo displayed **Your demo request has been submitted.** after the real requests completed. Required-field validation was also verified. These are successful provider submissions; mailbox receipt was not independently inspected.
+To enable direct submission later, create a Formspree form for V Campus and verify its receiving address in Formspree. Set `VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/<actual-form-id>` in the build environment, rebuild and deploy. Do not configure a placeholder endpoint. Formspree controls the recipient; confirm it is mohasina@voicedots.ai before enabling it. Verify a real enquiry reaches the inbox after deployment. No endpoint is configured by this change; provider handling is covered with mocked tests only. No email account, DNS, mailbox contents or existing email data are modified.

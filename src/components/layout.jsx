@@ -8,7 +8,7 @@ import { Button } from './ui/button';
 import { Component as SiteBackground } from './ui/background-snippets';
 import * as Dialog from './ui/dialog';
 import { X } from './brand-marks';
-import { DEMO_RECIPIENT } from '../lib/demo-request';
+import { DEMO_RECIPIENT, DIRECT_SUBMISSION } from '../lib/demo-request';
 
 export function Layout({modules,pages,children}) {
  const location=useLocation(),navigate=useNavigate();
@@ -47,7 +47,7 @@ export function Layout({modules,pages,children}) {
    <Dialog.Portal><Dialog.Overlay/><Dialog.Content onCloseAutoFocus={event=>{event.preventDefault();const opener=openerRef.current;if(opener?.getClientRects().length)opener.focus();else headerRef.current?.querySelector('[data-nav-trigger]')?.focus()}}>
     <Dialog.Close className="dialog-close" aria-label="Close"><X/></Dialog.Close>
     <div className="eyebrow">V CAMPUS</div><Dialog.Title>{policy}</Dialog.Title>
-    <Dialog.Description>v campus is operated by {COMPANY_NAME}. Final {policy} content is awaiting approval. Contact and demo requests are sent through FormSubmit to {DEMO_RECIPIENT}. For questions about your enquiry, email this address.</Dialog.Description>
+    <Dialog.Description>v campus is operated by {COMPANY_NAME}. Final {policy} content is awaiting approval. {DIRECT_SUBMISSION?'Contact and demo requests are submitted through Formspree.':'Contact and demo forms prepare an email draft that you review and send using your email app.'} Our enquiry address is {DEMO_RECIPIENT}. For questions about your enquiry, email this address.</Dialog.Description>
     <Dialog.Close asChild><Button variant="outline">Continue exploring</Button></Dialog.Close>
    </Dialog.Content></Dialog.Portal>
   </Dialog.Root>
