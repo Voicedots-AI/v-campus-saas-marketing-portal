@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { HeroIntro } from './hero-intro';
+import { PlacementAgentSpotlight } from './placement-agent';
 import { PostInterviewSection } from './placement-sentiment';
 import { GroupDiscussionSpotlight } from './group-discussions';
 import { DevelopmentFramework, MedicalSpotlight } from './portfolio';
@@ -20,6 +21,7 @@ export function HomePage({ onDemo: bookDemo }) {
   return (
     <main id="main">
       <section className="hero"><HeroIntro onDemo={bookDemo} /></section>
+      <PlacementAgentSpotlight />
       <ModuleBento />
       <DevelopmentFramework compact />
       <GroupDiscussionSpotlight />

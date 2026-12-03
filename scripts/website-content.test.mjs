@@ -86,7 +86,7 @@ test('homepage presents all twelve innovations after the six pillars', async () 
  const innovations = html.match(/<section id="career-innovations"[\s\S]*?(?=<section class="section autonomous-initiatives")/)?.[0];
  assert.ok(innovations);
  assert.match(innovations, /<h2 id="career-innovations-title">Super Intelligence<\/h2>[\s\S]*?class="innovation-grid"[\s\S]*?id="student-improvement"/);
- assert.match(html, /<section class="hero">[\s\S]*?<\/section>\s*<section id="solutions"/);
+ assert.match(html, /<section class="hero">[\s\S]*?<\/section>\s*<section class="placement-agent-spotlight"[\s\S]*?href="\/solutions\/placement-intelligence"[\s\S]*?<\/section>\s*<section id="solutions"/);
  assert.ok(html.indexOf('id="solutions"') < html.indexOf('id="career-innovations"'));
  assert.equal((innovations.match(/class="innovation-card"/g) || []).length, 12);
  for (const name of ['CareerTwin','ReadyScore','InterviewIQ','CoachAI','PlacementIQ','CareerPass','Job Description-to-Interview Intelligence','AI Skill Gap Forecasting','Multilingual Interview Coach','Recruiter Simulation Studio','Faculty &amp; Mentor Intervention Engine','Career Outcome Intelligence']) assert.ok(innovations.includes(name), name);

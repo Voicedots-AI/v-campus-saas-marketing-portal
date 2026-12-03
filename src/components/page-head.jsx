@@ -4,14 +4,14 @@ import { COMPANY_NAME } from '../data/company';
 import pages from '../data/pages.json';
 import { portfolioDestinations } from '../data/portfolio';
 
-export function PageHead({ title = 'V Campus | AI Interviews for Institutions & Employers', description = 'Connect 360° AI interviews, competency analysis and behavioural insights with career readiness, coaching and human-led hiring for institutions and employers.', socialTitle = title, socialDescription = description, noindex = false }) {
+export function PageHead({ title = 'V Campus | AI Interviews for Institutions & Employers', description = 'Connect 360° AI interviews, competency analysis and behavioural insights with student readiness, placement intelligence and human-led recruitment.', socialTitle = title, socialDescription = description, socialImage = '/media/vcampus-explainer-poster.jpg', socialImageAlt = 'V Campus: students prepare, institutions guide career readiness and recruiters review evidence.', socialImageWidth = 1920, socialImageHeight = 1080, breadcrumbItems, noindex = false }) {
   const { pathname } = useLocation();
   const base = 'https://vcampus.si';
   const url = base + (pathname.replace(/\/+$/, '') || '/');
-  const image = `${base}/media/vcampus-explainer-poster.jpg`;
-  const imageAlt = 'V Campus: students prepare, institutions guide career readiness and recruiters review evidence.';
+  const image = `${base}${socialImage}`;
+  const imageAlt = socialImageAlt;
   const modulePage = pages.find(page => page.path === pathname) || portfolioDestinations.find(page=>page.path===pathname) || (pathname === '/solutions/ai-group-discussions' ? { name: 'AI Group Discussions' } : null);
-  const breadcrumbs = pathname === '/placement-sentiment-360' ? [
+  const breadcrumbs = breadcrumbItems ? breadcrumbItems.map(({name, path}) => ({name, item: `${base}${path}`})) : pathname === '/placement-sentiment-360' ? [
     { name: 'Home', item: `${base}/` },
     { name: 'Placement Intelligence', item: `${base}/solutions/placement-command-center` },
     { name: 'Placement Sentiment 360°', item: url },
@@ -24,7 +24,7 @@ export function PageHead({ title = 'V Campus | AI Interviews for Institutions & 
     { '@type': 'Organization', '@id': `${base}/#organization`, name: COMPANY_NAME, url: base, logo: { '@type': 'ImageObject', url: `${base}/vcampus-logo.jpg` } },
     { '@type': 'WebSite', '@id': `${base}/#website`, name: 'v campus', alternateName: ['vcampus', 'V Campus'], url: `${base}/`, publisher: { '@id': `${base}/#organization` } },
     { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${base}/#website` }, inLanguage: 'en', primaryImageOfPage: { '@id': `${base}/#sharing-image` }, ...(breadcrumbs ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}) },
-    { '@type': 'ImageObject', '@id': `${base}/#sharing-image`, url: image, width: 1920, height: 1080, caption: imageAlt },
+    { '@type': 'ImageObject', '@id': `${base}/#sharing-image`, url: image, width: socialImageWidth, height: socialImageHeight, caption: imageAlt },
     ...(breadcrumbs ? [{ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })) }] : []),
   ];
   return <Helmet>
@@ -41,8 +41,8 @@ export function PageHead({ title = 'V Campus | AI Interviews for Institutions & 
     <meta property="og:image" content={image}/>
     <meta property="og:image:secure_url" content={image}/>
     <meta property="og:image:type" content="image/jpeg"/>
-    <meta property="og:image:width" content="1920"/>
-    <meta property="og:image:height" content="1080"/>
+    <meta property="og:image:width" content={socialImageWidth}/>
+    <meta property="og:image:height" content={socialImageHeight}/>
     <meta property="og:image:alt" content={imageAlt}/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content={socialTitle}/>
