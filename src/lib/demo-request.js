@@ -1,7 +1,8 @@
-import { CONTACT_EMAIL } from '../data/company.js';
+import { CONTACT_EMAIL, WEB3FORMS_ACCESS_KEY } from '../data/company.js';
 export const DEMO_RECIPIENT = CONTACT_EMAIL;
-export const DEMO_ENDPOINT = import.meta.env?.VITE_FORMSPREE_ENDPOINT?.trim() || '';
-export const DIRECT_SUBMISSION = Boolean(DEMO_ENDPOINT);
+export const DEMO_ENDPOINT = 'https://api.web3forms.com/submit';
+export const DEMO_ACCESS_KEY = WEB3FORMS_ACCESS_KEY;
+export const DIRECT_SUBMISSION = Boolean(DEMO_ACCESS_KEY);
 
 export class DemoRequestError extends Error {
   constructor(code, message) {
@@ -48,12 +49,12 @@ export function contactPayload(values) {
   };
 }
 
-export function sendDemoRequest(values, fetcher = fetch, endpoint = DEMO_ENDPOINT) {
-  return sendPayload(demoPayload(values), fetcher, endpoint);
+export function sendDemoRequest(values, fetcher = fetch, accessKey = DEMO_ACCESS_KEY) {
+  return sendPayload(demoPayload(values), fetcher, accessKey);
 }
 
-export function sendContactRequest(values, fetcher = fetch, endpoint = DEMO_ENDPOINT) {
-  return sendPayload(contactPayload(values), fetcher, endpoint);
+export function sendContactRequest(values, fetcher = fetch, accessKey = DEMO_ACCESS_KEY) {
+  return sendPayload(contactPayload(values), fetcher, accessKey);
 }
 
 export function emailDraft(payload) {
@@ -67,19 +68,20 @@ export function emailDraft(payload) {
   };
 }
 
-async function sendPayload(payload, fetcher, endpoint) {
-  if (!endpoint) return emailDraft(payload);
-  if (!/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint)) {
+async function sendPayload(payload, fetcher, accessKey) {
+  if (!accessKey) return emailDraft(payload);
+  if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(accessKey)) {
     throw new DemoRequestError('configuration', 'The enquiry service is not configured correctly. Please email our team directly.');
   }
-  const response = await fetcher(endpoint, {
+  const { _subject, Message, Requirements, ...fields } = payload;
+  const response = await fetcher(DEMO_ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ ...fields, access_key: accessKey, subject: _subject, from_name: 'V Campus website', message: Message || Requirements || 'Not provided' }),
     signal: AbortSignal.timeout(20000),
   });
   const data = await response.json();
-  if (!response.ok || data.ok !== true) {
+  if (!response.ok || data.success !== true) {
     throw new DemoRequestError('rejected', 'Your request was not accepted. Please retry or email our team directly.');
   }
   return { mode: 'submitted' };
