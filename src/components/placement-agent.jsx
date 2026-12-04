@@ -59,7 +59,7 @@ export function PlacementAgentSpotlight() {
   return <section className="placement-agent-spotlight" aria-labelledby="placement-agent-spotlight-title">
     <div className="placement-agent-mark"><Briefcase size={34}/></div>
     <div className="placement-agent-spotlight-copy">
-      <div className="placement-agent-label">INTRODUCING PLACEMENTAGENT <span>Coming soon</span></div>
+      <div className="placement-agent-label">INTRODUCING PLACEMENTAGENT</div>
       <h2 id="placement-agent-spotlight-title">Your Autonomous AI Placement Officer.</h2>
       <p>Connect student readiness, employer engagement and recruitment follow-ups. One intelligent workflow, with your placement team in control.</p>
     </div>
@@ -83,7 +83,7 @@ export function PlacementAgentPage() {
       breadcrumbItems={[{name:'Home', path:'/'}, {name:'Solutions', path:'/platform'}, {name:'PlacementAgent', path:placementAgentPath}]}/>
     <section className="placement-agent-intro section">
       <nav className="placement-agent-breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/platform">Solutions</Link><span>/</span><span>PlacementAgent</span></nav>
-      <div className="placement-agent-label">PLACEMENTAGENT <span>Coming soon</span></div>
+      <div className="placement-agent-label">PLACEMENTAGENT</div>
       <h1>Meet Your Autonomous<br/>AI Placement Officer.</h1>
       <p className="placement-agent-lead">Beyond placement management.<br/>Intelligent placement execution.</p>
       <p>Connect student aspirations, career preparation, employer relationships and recruitment operations. PlacementAgent is designed to help institutions identify what needs to happen next, coordinate authorized actions and monitor progress from onboarding to employment confirmation.</p>

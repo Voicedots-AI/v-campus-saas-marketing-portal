@@ -1,7 +1,6 @@
 .placement-agent-spotlight { display:flex; align-items:center; gap:24px; width:min(1400px, 90%); margin:12px auto 24px; padding:28px 32px; border:1px solid var(--border); border-left:4px solid var(--sales-link); border-radius:12px; background:var(--sales-wash); }
 .placement-agent-mark { flex-shrink:0; display:grid; place-items:center; width:64px; height:64px; border-radius:12px; color:var(--sales-link); background:var(--card); }
 .placement-agent-label { display:flex; align-items:center; flex-wrap:wrap; gap:12px; color:var(--sales-link); font-size:12px; font-weight:600; letter-spacing:.1em; }
-.placement-agent-label span { padding:4px 9px; border:1px solid var(--border); border-radius:4px; background:var(--card); color:var(--muted-foreground); font-size:11px; letter-spacing:.02em; }
 .placement-agent-spotlight-copy { flex:1; min-width:0; }
 .placement-agent-spotlight h2 { margin:8px 0; font-size:clamp(23px,2.2vw,32px); line-height:1.2; letter-spacing:-.025em; color:var(--foreground); }
 .placement-agent-spotlight p { margin:0; max-width:740px; color:var(--muted-foreground); font-size:15px; line-height:1.6; }
