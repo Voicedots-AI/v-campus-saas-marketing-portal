@@ -1,4 +1,4 @@
-import { COMPANY_NAME, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from '../data/company';
+import { COMPANY_NAME, CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from '../data/company';
 import { Link } from 'react-router-dom';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './ui/accordion';
 import { faqs } from '../data/site-content';
@@ -24,7 +24,7 @@ export function Footer({onPolicy}) {
    </section>
   </div>
   <div className="footer-brand"><Link to="/" aria-label="v campus home"><img src="/vcampus-logo.jpg" alt="v campus" width="768" height="282"/></Link><p>Campus to Corporate AI</p><small>AI interviews, competency analysis and behavioural insights<br/>for institutions and employers.</small></div>
-  {columns.map(([heading,links])=><div key={heading}><h4>{heading}</h4>{links.map(([label,to])=>/^(tel|mailto):/.test(to)?<a key={to} href={to}>{label}</a>:<Link key={to} to={to}>{label}</Link>)}</div>)}
+  {columns.map(([heading,links])=><div key={heading}><h4>{heading}</h4>{links.map(([label,to])=>/^(tel|mailto):/.test(to)?<a key={to} href={to}>{label}</a>:<Link key={to} to={to}>{label}</Link>)}{heading==='Connect'&&<address className="contact-address">{CONTACT_ADDRESS}</address>}</div>)}
   <div className="footer-bottom"><span>© {new Date().getFullYear()} {COMPANY_NAME}. All rights reserved.</span><div>{['Privacy Notice','Terms of Use','Cookie Notice'].map(label=><button key={label} onClick={()=>onPolicy(label)}>{label}</button>)}</div></div>
  </footer>;
 }

@@ -64,7 +64,7 @@ export function DashboardPreview() {
       >
         <button className="dashboard-preview-arrow dashboard-preview-previous" type="button" aria-label="Previous dashboard preview" onClick={() => changeScreen(-1)}>‹</button>
         <div className="dashboard-preview-frame">
-          <img src={imagePath} width={width} height={height} fetchpriority={selected === 0 ? 'high' : 'auto'} alt={`${title} ${concept ? "illustrative concept preview" : "screenshot"}`} />
+          <img src={imagePath} width={width} height={height} fetchpriority={selected === 0 ? 'high' : 'auto'} alt={`${title} ${concept ? "dashboard screenshot" : "screenshot"}`} />
         </div>
         <button className="dashboard-preview-arrow dashboard-preview-next" type="button" aria-label="Next dashboard preview" onClick={() => changeScreen(1)}>›</button>
         {!reducedMotion && (
@@ -73,7 +73,6 @@ export function DashboardPreview() {
           </button>
         )}
       </div>
-      {concept && <figcaption className="dashboard-concept-caption">PlacementAgent · Illustrative concept preview · Coming soon</figcaption>}
       <span className="sr-only" aria-live={playing ? 'off' : 'polite'}>{title}, preview {selected + 1} of {screens.length}</span>
     </figure>
   );

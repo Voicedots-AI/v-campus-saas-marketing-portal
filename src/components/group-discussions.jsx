@@ -47,7 +47,7 @@ const faqs = [
   ['How are students selected for an AI Group Discussion?', 'Students shortlisted from the first-level interview can move into the next round within the same placement drive, subject to authorized confirmation.'],
   ['Can we choose three, four or five participants?', 'Placement teams can configure groups of 3, 4 or 5 students and review allocations before confirmation. Students who cannot yet be grouped should be flagged for regrouping or later scheduling.'],
   ['How are discussion topics chosen?', 'Role-relevant topics are proposed from the employer’s job description and assessment requirements. An authorized coordinator can review, approve or replace the topic.'],
-  ['How long does each group discussion last?', 'The proposed workflow supports 20- or 30-minute sessions, with scheduling, invitations and reminders coordinated through the placement drive. Confirm availability for your deployment.'],
+  ['How long does each group discussion last?', 'The workflow supports 20- or 30-minute sessions, with scheduling, invitations and reminders coordinated through the placement drive. Confirm availability for your deployment.'],
   ['What happens after the session?', 'An individual GD scorecard complements the existing interview assessment. Authorized teams review and release the evidence, development guidance and next steps through the secure student portal.'],
   ['Does AI decide who progresses to the next round?', 'No. AI supports moderation and evidence organization. Authorized institutions and recruiters remain responsible for progression and recruitment decisions.'],
 ];
