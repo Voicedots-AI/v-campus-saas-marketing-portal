@@ -1,3 +1,5 @@
+import { CareerFeaturePage } from './components/career-ecosystem';
+import { careerFeatures } from './data/career-ecosystem';
 import { Analytics } from '@vercel/analytics/react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/layout';
@@ -19,6 +21,7 @@ import './components/ai-studio.css';
 export default function App(){
  return <><Layout modules={modules} pages={pages}>{({onDemo,onPolicy})=><Routes>
   <Route path="/" element={<HomePage onDemo={onDemo}/>}/>
+  {careerFeatures.map(feature=><Route key={feature.path} path={feature.path} element={<CareerFeaturePage feature={feature}/>}/>)}
   <Route path={placementAgentPath} element={<PlacementAgentPage/>}/>
   <Route path="/placement-sentiment-360" element={<PlacementSentimentPage/>}/>
   <Route path="/solutions/ai-group-discussions" element={<GroupDiscussionsPage/>}/>

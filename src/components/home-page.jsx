@@ -1,3 +1,4 @@
+import { CareerFeatureCards } from './career-ecosystem';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { HeroIntro } from './hero-intro';
@@ -21,6 +22,7 @@ export function HomePage({ onDemo: bookDemo }) {
   return (
     <main id="main">
       <section className="hero"><HeroIntro onDemo={bookDemo} /></section>
+      <CareerFeatureCards />
       <PlacementAgentSpotlight />
       <ModuleBento />
       <DevelopmentFramework compact />
