@@ -4,7 +4,7 @@ import { COMPANY_NAME } from '../data/company';
 import pages from '../data/pages.json';
 import { portfolioDestinations } from '../data/portfolio';
 
-export function PageHead({ title = 'V Campus | AI Interviews for Institutions & Employers', description = 'Connect 360° AI interviews, competency analysis and behavioural insights with student readiness, placement intelligence and human-led recruitment.', socialTitle = title, socialDescription = description, socialImage = '/media/vcampus-explainer-poster.jpg', socialImageAlt = 'V Campus: students prepare, institutions guide career readiness and recruiters review evidence.', socialImageWidth = 1920, socialImageHeight = 1080, breadcrumbItems, noindex = false }) {
+export function PageHead({ title = 'VCampus | AI Placement Platform for Colleges & Employers', description = 'VCampus connects 360° AI interviews, competency analysis and behavioural insights with campus placements and human-led recruitment.', socialTitle = title, socialDescription = description, socialImage = '/media/vcampus-explainer-poster.jpg', socialImageAlt = 'V Campus: students prepare, institutions guide career readiness and recruiters review evidence.', socialImageWidth = 1920, socialImageHeight = 1080, breadcrumbItems, noindex = false }) {
   const { pathname } = useLocation();
   const base = 'https://vcampus.si';
   const url = base + (pathname.replace(/\/+$/, '') || '/');
@@ -22,7 +22,7 @@ export function PageHead({ title = 'V Campus | AI Interviews for Institutions & 
   ] : null;
   const graph = [
     { '@type': 'Organization', '@id': `${base}/#organization`, name: COMPANY_NAME, url: base, logo: { '@type': 'ImageObject', url: `${base}/vcampus-logo.jpg` } },
-    { '@type': 'WebSite', '@id': `${base}/#website`, name: 'v campus', alternateName: ['vcampus', 'V Campus'], url: `${base}/`, publisher: { '@id': `${base}/#organization` } },
+    { '@type': 'WebSite', '@id': `${base}/#website`, name: 'VCampus', alternateName: ['V Campus', 'vcampus.si'], url: `${base}/`, publisher: { '@id': `${base}/#organization` } },
     { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${base}/#website` }, inLanguage: 'en', primaryImageOfPage: { '@id': `${base}/#sharing-image` }, ...(breadcrumbs ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}) },
     { '@type': 'ImageObject', '@id': `${base}/#sharing-image`, url: image, width: socialImageWidth, height: socialImageHeight, caption: imageAlt },
     ...(breadcrumbs ? [{ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })) }] : []),
@@ -33,7 +33,7 @@ export function PageHead({ title = 'V Campus | AI Interviews for Institutions & 
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}/>
     <link rel="canonical" href={url}/>
     <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="v campus"/>
+    <meta property="og:site_name" content="VCampus"/>
     <meta property="og:title" content={socialTitle}/>
     <meta property="og:description" content={socialDescription}/>
     <meta property="og:url" content={url}/>
