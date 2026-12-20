@@ -8,5 +8,6 @@ import './index.css';
 import './pages.css';
 import './ui-theme.css';
 import './sales-theme.css';
+import './typography.css';
 import './lib/qa-diagnostics';
 ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><HelmetProvider><BrowserRouter><App/></BrowserRouter></HelmetProvider></React.StrictMode>);

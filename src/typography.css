@@ -1,0 +1,31 @@
+@font-face {
+  font-family: Geist;
+  src: url('/fonts/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root { font-family: Geist, system-ui, sans-serif; font-size: 100%; }
+body { font-size: 17px; }
+button, input, select, textarea { font-family: inherit; }
+main p, main li { font-size: 17px; line-height: 1.8; }
+main h2 { font-size: clamp(28px, 3vw, 44px); font-weight: 600; line-height: 1.16; letter-spacing: -.04em; }
+main h1 { font-size: clamp(40px, 5.7vw, 76px); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; }
+main .hero-intro h1.hero-positioning-title { font-size: clamp(40px, 3.85vw, 62px); font-weight: 650; line-height: 1.12; letter-spacing: -.045em; }
+main .hero-intro h2.hero-sub { font-size: clamp(19px, 1.6vw, 23px); font-weight: 550; line-height: 1.45; letter-spacing: -.02em; }
+main :is(.editorial-hero, .ce-intro-detail, .placement-agent-intro, .med-cover-copy) p { font-size: 18px; }
+main :is(.ce-card h2, .module-card h3) { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+main :is(.ce-feature-grid, .ce-role-grid) h3 { font-size: 19px; font-weight: 600; }
+.site-navbar :is(.site-nav-links a, .nav-trigger, .nav-demo), .button { font-size: 16px; }
+.global-footer :is(h4, a, p, small, button, .footer-bottom) { font-size: 16px; }
+.global-footer h4 { font-weight: 650; }
+.enquiry-page :is(.form-grid label, .form-consents label, button[type=submit]) { font-size: 18px; line-height: 1.6; }
+.enquiry-page :is(input, select, textarea) { font-size: 17px; }
+main .enquiry-page :is(.field-help, .privacy-preview, .form-submit-note),
+main.enquiry-page :is(.field-help, .privacy-preview, .form-submit-note) { font-size: 16px; }
+@media (max-width: 1200px) { main .hero-intro h1.hero-positioning-title { font-size: 43px; } }
+@media (max-width: 900px) { main .hero-intro h1.hero-positioning-title { font-size: clamp(43px, 8vw, 58px); } }
+@media (max-width: 600px) {
+  main .hero-intro h1.hero-positioning-title { font-size: clamp(33px, 8.7vw, 48px); }
+  main .hero-intro h2.hero-sub { font-size: 20px; }
+  .site-navbar .nav-demo { font-size: 14px; }
+}
