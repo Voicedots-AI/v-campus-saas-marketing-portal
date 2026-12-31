@@ -16,8 +16,8 @@ test('all portfolio destinations have crawlable content, governance and organiza
  for(const page of portfolioDestinations){
   const html=await readFile(`dist${page.path}/index.html`,'utf8');
   assert.match(html,/<h1[\s>]/);
-  assert.ok(html.includes(`https://vcampus.si${page.path}`));
-  assert.ok(sitemap.includes(`https://vcampus.si${page.path}`));
+  assert.ok(html.includes(`https://www.vcampus.si${page.path}`));
+  assert.ok(sitemap.includes(`https://www.vcampus.si${page.path}`));
   assert.ok(html.includes('href="/book-demo"'));
   assert.ok(html.includes('href="/implementation#governance"'));
   for(const group of portfolio.filter(g=>page.groups.includes(g.id))) for(const [title] of group.features) assert.ok(html.includes(title.replaceAll('&','&amp;')),`${page.path}: ${title}`);

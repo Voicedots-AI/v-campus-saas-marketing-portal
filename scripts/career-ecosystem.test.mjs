@@ -15,7 +15,7 @@ test('dedicated pages include the complete document feature sets and crawlable S
   const html=decode(await readFile(`dist${f.path}/index.html`,'utf8'));
   for(const [heading,copy] of f.features){assert.ok(html.includes(heading),heading);assert.ok(html.includes(copy),heading);}
   assert.ok(html.includes(f.title));assert.ok(html.includes(f.description));
-  assert.ok(html.includes(`https://vcampus.si${f.path}`));assert.ok(sitemap.includes(`https://vcampus.si${f.path}`));
+  assert.ok(html.includes(`https://www.vcampus.si${f.path}`));assert.ok(sitemap.includes(`https://www.vcampus.si${f.path}`));
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
   if(f.id!=='mentor') assert.ok(html.includes(f.image));
   if(f.id==='mentor') assert.ok(!html.includes('THE MENTOR WORKSPACE'));

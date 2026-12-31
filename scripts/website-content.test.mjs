@@ -13,7 +13,7 @@ test('post-interview cards reach rendered feature sections before audiences', as
   assert.ok(feature.includes(`id="${anchor}"`));
  }
  assert.match(feature, /href="\/book-demo"/);
- assert.match(feature, /rel="canonical" href="https:\/\/vcampus.si\/placement-sentiment-360"/);
+ assert.match(feature, /rel="canonical" href="https:\/\/www\.vcampus.si\/placement-sentiment-360"/);
  assert.doesNotMatch(feature, /Executive Pulse|role="tablist"|<canvas/);
  for (const html of [home, feature]) assert.equal((html.match(/id="footer-faq"/g) || []).length, 1);
  assert.match(feature, /never use it to rank, reject or disadvantage candidates/);
@@ -109,6 +109,6 @@ test('Intelligence destinations render distinct content at their canonical route
  assert.match(await read('solutions/ai-interviews'), /class="interview-formats"/);
  assert.match(await read('solutions/ai-career-coach'), /id="coach-schedule-title"/);
  const career = await read('career-intelligence');
- assert.match(career, /rel="canonical" href="https:\/\/vcampus\.si\/career-intelligence"/);
+ assert.match(career, /rel="canonical" href="https:\/\/www\.vcampus\.si\/career-intelligence"/);
  for (const capability of ['CareerTwin', 'ReadyScore', 'CareerPass', 'Role alignment']) assert.ok(career.includes(capability), capability);
 });

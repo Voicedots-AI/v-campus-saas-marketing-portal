@@ -6,7 +6,7 @@ import { portfolioDestinations } from '../data/portfolio';
 
 export function PageHead({ title = 'VCampus | AI Placement Platform for Colleges & Employers', description = 'VCampus connects 360° AI interviews, competency analysis and behavioural insights with campus placements and human-led recruitment.', socialTitle = title, socialDescription = description, socialImage = '/media/vcampus-explainer-poster.jpg', socialImageAlt = 'V Campus: students prepare, institutions guide career readiness and recruiters review evidence.', socialImageWidth = 1920, socialImageHeight = 1080, breadcrumbItems, noindex = false }) {
   const { pathname } = useLocation();
-  const base = 'https://vcampus.si';
+  const base = 'https://www.vcampus.si';
   const url = base + (pathname.replace(/\/+$/, '') || '/');
   const image = `${base}${socialImage}`;
   const imageAlt = socialImageAlt;

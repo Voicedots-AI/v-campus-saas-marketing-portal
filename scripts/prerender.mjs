@@ -14,7 +14,7 @@ try {
     await writeFile(destination, template.replace('</head>', () => `${head}</head>`).replace('<div id="root"></div>', () => `<div id="root">${body}</div>`));
   }
   const urls = routes.filter(route => !['/blogs', '/resources'].includes(route));
-  await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(route => `  <url><loc>https://vcampus.si${route}</loc></url>`).join('\n')}\n</urlset>\n`);
+  await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(route => `  <url><loc>https://www.vcampus.si${route}</loc></url>`).join('\n')}\n</urlset>\n`);
   console.log(`Prerendered ${routes.length} pages, a 404 page and sitemap.xml.`);
 } finally {
   await server.close();

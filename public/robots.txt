@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vcampus.si/sitemap.xml
+Sitemap: https://www.vcampus.si/sitemap.xml

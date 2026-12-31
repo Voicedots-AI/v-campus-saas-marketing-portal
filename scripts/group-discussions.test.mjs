@@ -12,7 +12,7 @@ test('group discussion page is discoverable from the homepage, related modules a
   const target = path === 'solutions/recruitment-intelligence' ? `${route}#management` : route;
   assert.ok(main?.includes(`href="${target}"`), `Missing contextual link on /${path}`);
  }
- assert.ok((await readFile('dist/sitemap.xml', 'utf8')).includes(`https://vcampus.si${route}`));
+ assert.ok((await readFile('dist/sitemap.xml', 'utf8')).includes(`https://www.vcampus.si${route}`));
 });
 
 test('group discussion copy renders without JavaScript and keeps illustrative evidence distinct', async () => {
