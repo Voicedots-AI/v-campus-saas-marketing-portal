@@ -26,8 +26,9 @@ export function DashboardPreview() {
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [loadedScreen, setLoadedScreen] = useState(null);
   const finished = selected === screens.length - 1;
-  const playing = inView && !paused && !hovered && !finished && !reducedMotion;
+  const playing = inView && loadedScreen === screens[selected].slug && !paused && !hovered && !finished && !reducedMotion;
 
   useEffect(() => {
     if (!playing) return;
@@ -37,7 +38,9 @@ export function DashboardPreview() {
     return () => window.clearTimeout(timer);
   }, [selected, playing]);
   const { slug, title, width, height, concept } = screens[selected];
-  const imagePath = concept ? `/images/placement-agent/${slug}.webp` : `/images/dashboard-previews/${slug}.png`;
+  const firstScreen = selected === 0;
+  const imagePath = firstScreen ? '/images/dashboard-previews/ai-interview-panel-1600.webp' : concept ? `/images/placement-agent/${slug}.webp` : `/images/dashboard-previews/${slug}.png`;
+  const srcSet = firstScreen ? [480, 800, 1200, 1600].map(size => `/images/dashboard-previews/ai-interview-panel-${size}.webp ${size}w`).join(', ') : undefined;
 
   function changeScreen(direction) {
     setPaused(true);
@@ -64,7 +67,7 @@ export function DashboardPreview() {
       >
         <button className="dashboard-preview-arrow dashboard-preview-previous" type="button" aria-label="Previous dashboard preview" onClick={() => changeScreen(-1)}>‹</button>
         <div className="dashboard-preview-frame">
-          <img src={imagePath} width={width} height={height} fetchpriority={selected === 0 ? 'high' : 'auto'} alt={`${title} ${concept ? "dashboard screenshot" : "screenshot"}`} />
+          <img key={slug} src={imagePath} srcSet={srcSet} sizes={firstScreen ? '(max-width: 900px) 90vw, (min-width: 1867px) 780px, 42vw' : undefined} width={width} height={height} loading="eager" fetchpriority={firstScreen ? 'high' : 'auto'} onLoad={() => setLoadedScreen(slug)} alt={`${title} ${concept ? "dashboard screenshot" : "screenshot"}`} />
         </div>
         <button className="dashboard-preview-arrow dashboard-preview-next" type="button" aria-label="Next dashboard preview" onClick={() => changeScreen(1)}>›</button>
         {!reducedMotion && (

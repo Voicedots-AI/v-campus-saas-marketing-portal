@@ -3,11 +3,12 @@ import { useLocation } from 'react-router-dom';
 import { COMPANY_NAME } from '../data/company';
 import pages from '../data/pages.json';
 import { portfolioDestinations } from '../data/portfolio';
+import { SITE_ORIGIN, canonicalUrl } from '../data/seo';
 
 export function PageHead({ title = 'VCampus | AI Placement Platform for Colleges & Employers', description = 'VCampus connects 360° AI interviews, competency analysis and behavioural insights with campus placements and human-led recruitment.', socialTitle = title, socialDescription = description, socialImage = '/media/vcampus-explainer-poster.jpg', socialImageAlt = 'V Campus: students prepare, institutions guide career readiness and recruiters review evidence.', socialImageWidth = 1920, socialImageHeight = 1080, breadcrumbItems, noindex = false }) {
   const { pathname } = useLocation();
-  const base = 'https://www.vcampus.si';
-  const url = base + (pathname.replace(/\/+$/, '') || '/');
+  const base = SITE_ORIGIN;
+  const url = canonicalUrl(pathname);
   const image = `${base}${socialImage}`;
   const imageAlt = socialImageAlt;
   const modulePage = pages.find(page => page.path === pathname) || portfolioDestinations.find(page=>page.path===pathname) || (pathname === '/solutions/ai-group-discussions' ? { name: 'AI Group Discussions' } : null);

@@ -7,6 +7,7 @@ test('all sitemap URLs have crawlable HTML and unique, matching metadata', async
   const sitemap = await read('sitemap.xml');
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
   assert.ok(urls.length > 10);
+  assert.equal(new Set(urls).size, urls.length, 'Sitemap URLs must be unique');
   const titles = new Set();
   for (const url of urls) {
     assert.equal(new URL(url).origin, 'https://www.vcampus.si');
@@ -41,8 +42,27 @@ test('all sitemap URLs have crawlable HTML and unique, matching metadata', async
   }
 });
 test('empty collections and error page are not indexed', async () => {
+  const sitemap = await read('sitemap.xml');
   for (const file of ['blogs/index.html', 'resources/index.html', '404.html']) {
     assert.match(await read(file), /content="noindex, follow"/);
+    const pathname = file === '404.html' ? '/404' : `/${file.split('/')[0]}`;
+    assert.ok(!sitemap.includes(`<loc>https://www.vcampus.si${pathname}</loc>`));
+  }
+});
+test('homepage exposes responsive, high-priority hero image in initial HTML', async () => {
+  const html = await read('index.html');
+  const hero = html.match(/<img[^>]+ai-interview-panel-1600\.webp[^>]*>/)?.[0];
+  assert.ok(hero, 'Hero image must be discoverable without JavaScript');
+  assert.match(hero, /fetchpriority="high"/i);
+  assert.match(hero, /loading="eager"/);
+  assert.match(hero, /width="1600" height="900"/);
+  assert.match(hero, /sizes="[^"]+"/);
+  const original = await readFile('public/images/dashboard-previews/ai-interview-panel.png');
+  for (const width of [480, 800, 1200, 1600]) {
+    assert.ok(hero.includes(`ai-interview-panel-${width}.webp ${width}w`));
+    const image = await readFile(`dist/images/dashboard-previews/ai-interview-panel-${width}.webp`);
+    assert.ok(image.length < original.length / 2, `${width}px derivative exceeds image budget`);
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
   }
 });
 test('robots advertises sitemap and production config declares a 404 fallback', async () => {
