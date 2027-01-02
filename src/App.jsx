@@ -15,6 +15,7 @@ import pages from './data/pages.json';
 import { audiences } from './data/site-content';
 import { AudiencePage, AboutPage, ImplementationPage, ResourcesPage, BlogsPage } from './components/site-pages';
 import { EnquiryPage } from './components/enquiry-page';
+import { CareersPage, CareerJobPage } from './components/careers';
 import { ModulePageLayout, NotFound } from './components/module-page-layout';
 import './components/ai-studio.css';
 
@@ -34,6 +35,8 @@ export default function App(){
   <Route path="/faq" element={<Navigate to="/#footer-faq" replace/>}/>
   <Route path="/blogs" element={<BlogsPage/>}/>
   <Route path="/resources" element={<ResourcesPage/>}/>
+  <Route path="/careers" element={<CareersPage/>}/>
+  <Route path="/careers/:slug" element={<CareerJobPage/>}/>
   <Route path="/contact" element={<EnquiryPage key="contact" onPolicy={()=>onPolicy()}/>}/>
   <Route path="/book-demo" element={<EnquiryPage key="demo" demo onPolicy={()=>onPolicy()}/>}/>
   <Route path="*" element={<NotFound/>}/>
