@@ -4,7 +4,7 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './
 import { faqs } from '../data/site-content';
 import './footer-knowledge.css';
 
-const columns=[['Platform',[['Platform overview','/platform'],['All solutions','/#solutions'],['For institutions','/for-institutions'],['For employers','/for-employers']]],['Company',[['About v campus','/about'],['Implementation','/implementation'],['Resources','/resources'],['Blogs','/blogs'],['Frequently asked questions','#footer-faq']]],['Connect',[['Book a demonstration','/book-demo'],['Contact us','/contact'],[CONTACT_PHONE,CONTACT_PHONE_HREF],[CONTACT_EMAIL,'mailto:'+CONTACT_EMAIL]]]];
+const columns=[['Platform',[['Platform overview','/platform'],['All solutions','/#solutions'],['For institutions','/for-institutions'],['For employers','/for-employers']]],['Company',[['About v campus','/about'],['Implementation','/implementation'],['Resources','/resources'],['Blogs','/blogs'],['Careers','/careers'],['Frequently asked questions','#footer-faq']]],['Connect',[['Book a demonstration','/book-demo'],['Contact us','/contact'],[CONTACT_PHONE,CONTACT_PHONE_HREF],[CONTACT_EMAIL,'mailto:'+CONTACT_EMAIL]]]];
 
 export function Footer({onPolicy}) {
  return <footer className="global-footer">
